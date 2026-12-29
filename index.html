@@ -76,10 +76,11 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #tvlv{flex:1;display:flex;gap:1.2vw;min-height:0;position:relative}
 #tvside{order:-1;width:30vw;flex:none;display:flex;flex-direction:column;gap:1.1vh;min-height:0;overflow:hidden}
 .tvsh{display:flex;justify-content:space-between;align-items:center;font-size:2.3vh;font-weight:800;letter-spacing:.08em;color:#9db3a9;margin-top:.6vh}.tvsh b{background:#1d2c27;border-radius:99px;padding:.2vh 1.2vh;color:#eaf3ef}
-.tvc{flex:none;display:grid;grid-template-columns:4.6vh 1fr;gap:1vw;align-items:center;background:#13211c;border:.3vh solid #24352f;border-left:1vh solid var(--c);border-radius:1.4vh;padding:.9vh 1vw;cursor:pointer}
+.tvc{flex:none;display:grid;grid-template-columns:5.4vh 1fr;gap:1vw;align-items:center;background:#13211c;border:.3vh solid #24352f;border-left:1vh solid var(--c);border-radius:1.4vh;padding:.9vh 1vw;cursor:pointer}
 .tvc.on{border-color:var(--c);background:#1b3027;box-shadow:0 0 0 .3vh var(--c)}
 .tvc em{font-style:normal;font-weight:800;font-size:2.6vh;width:4.4vh;height:4.4vh;border-radius:50%;background:var(--c);color:#06130d;display:flex;align-items:center;justify-content:center}
-.tvc b{font-size:2.5vh;display:block;line-height:1.15}.tvc span{font-size:2.2vh;color:#d4e3db;display:block;line-height:1.2}.tvc small{font-size:1.9vh;color:#9db3a9;display:block;line-height:1.25}
+.tvc b{font-size:2.5vh;display:block;line-height:1.15}.tvc em.ic{background:#fff;border:.45vh solid var(--c);position:relative;width:5.2vh;height:5.2vh;box-sizing:border-box}.qk .qh{font-size:12px;color:var(--mu);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.05em}.qg{display:flex;gap:6px;flex-wrap:wrap}.qb{flex:1 1 auto;border:2px solid var(--bd);background:var(--sf2);color:var(--tx);padding:12px 10px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.qb.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 24%,var(--sf2));color:#fff}details.mo{margin-top:14px}details.mo summary{cursor:pointer;color:var(--mu);padding:8px 0}
+.tvc em.ic svg{width:62%;height:62%}.tvc em.ic b.tn{position:absolute;right:-1vh;top:-1vh;min-width:2.4vh;height:2.4vh;border-radius:1.2vh;background:#06130d;color:#fff;font-size:1.7vh;line-height:2.1vh;text-align:center;border:.25vh solid #fff;padding:0 .4vh;box-sizing:border-box}.tvx{margin-top:.5vh;background:#24352f;color:#d4e3db;border:1px solid #3a4f47;border-radius:1vh;font-size:1.6vh;padding:.3vh 1vh;cursor:pointer}#tv.idle .tvx{display:none}.tvc span{font-size:2.2vh;color:#d4e3db;display:block;line-height:1.2}.tvc small{font-size:1.9vh;color:#9db3a9;display:block;line-height:1.25}
 .tvp2,.tvmore{font-size:2.3vh;color:#9db3a9;margin:.4vh 0}.tvfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:2.3vh;color:#9db3a9}
 .tvall{font:inherit;font-weight:700;background:#1fb97f;color:#06130d;border:0;border-radius:1vh;padding:1vh 1.6vw;cursor:pointer}
 .tvm{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 "Segoe UI",Arial,sans-serif;color:#06130d;border:3px solid #fff;box-sizing:border-box}
@@ -159,7 +160,7 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
         <aside class="card panel" id="panel"></aside>
       </div>
     <div id="v-cfg" class="card" hidden>
-      <p><small>Versão do programa: <b>19</b> (ícones coloridos por tipo de obra, CEP, busca no mapa)</small></p>
+      <p><small>Versão do programa: <b>21</b> (painel de obra só com botões, ícones coloridos, TV só com localizadas)</small></p>
       <h3>Mapa</h3><p>Mapa de satélite com nomes de ruas (Esri), gratuito e sem chave. É preciso internet.</p>
       <h3>Solicitações e vereadores</h3>
       <label>Meu nome (aparece nas solicitações que eu criar)<input type="text" id="cfgMeu"></label>
@@ -303,8 +304,8 @@ function locOrigem(d){
   if(d.lq=="cep")return{n:2,t:"Pelo CEP "+d.cep+" informado "+FONTE(d)+" (aproximado, nível da rua)"};
   if(d.lq=="bairro")return{n:1,t:"Só o bairro: o ponto está no centro do bairro e NÃO é o local da obra"};
   return{n:2,t:"Pelo nome da rua escrito "+FONTE(d)+" (aproximado)"}}
-function infoHtml(d,semTitulo){const o=locOrigem(d),end=[d.r,d.b&&d.b!="Sem bairro"?d.b:""].filter(Boolean).join(" · ");
-  return `<div class="info">${semTitulo?"":`<b>${esc(d.fn)}</b><br>`}${d.prot?`Protocolo: <b>${esc(d.prot)}</b><br>`:""}Serviço: ${esc(d.fn)} · ${S[d.s][0]}${d.abert?" · aberto em "+fd(d.abert):""}<br>Endereço: ${esc(end||"não informado")}${d.ref?`<br>${d.fonteEnd=="chat"?"Mensagem do morador no chat":"Referência"}: <i>${esc(d.ref)}</i>`:""}${d.desc?`<br>Descrição do morador: ${esc(d.desc)}`:""}${DUP[d.id]?`<br><b style="color:#f2b01e">${DUP[d.id]} chamados abertos neste mesmo local</b>`:""}<br><span class="lq${o.n}">Localização: ${o.t}</span></div>`}
+function infoHtml(d,semTitulo){const o=locOrigem(d),end=[ptxt(d.r),d.b&&d.b!="Sem bairro"?d.b:""].filter(Boolean).join(" · ");
+  return `<div class="info">${semTitulo?"":`<b>${esc(d.fn)}</b><br>`}${d.prot?`Protocolo: <b>${esc(d.prot)}</b><br>`:""}Serviço: ${esc(d.fn)} · ${S[d.s][0]}${d.abert?" · aberto em "+fd(d.abert):""}<br>Endereço: ${esc(end||"não informado")}${ptxt(d.ref)?`<br>${d.fonteEnd=="chat"?"Chat do morador":"Referência"}: <i>${esc(d.ref)}</i>`:""}${ptxt(d.desc)?`<br>Descrição do morador: ${esc(d.desc)}`:""}${DUP[d.id]?`<br><b style="color:#f2b01e">${DUP[d.id]} chamados abertos neste mesmo local</b>`:""}<br><span class="lq${o.n}">Localização: ${o.t}</span></div>`}
 let POPX=null,REDR=false,LASTSEL=null;
 function mapInfo(){const l=flt(),com=l.filter(d=>d.lat!=null),sem=l.length-com.length,c=n=>com.filter(d=>locOrigem(d).n==n).length;
   $("mapInfo").innerHTML=`<b>${com.length}</b> de ${l.length} obras estão no mapa: ${c(2)} pelo nome da rua (aproximado), ${c(1)} só pelo bairro, ${c(3)} marcadas à mão. <b style="color:#f2b01e">${sem} sem localização</b> (não aparecem no mapa). <button class="btn sm" id="miSem">Ver as sem localização</button> <button class="btn sm" id="miCsv">Exportar pontos (CSV)</button><br><small>O Cuiabá Smart não informa coordenadas: o local vem do endereço escrito (programação, chat do chamado ou formulário). Clique num ponto para ver protocolo, serviço, chat e como ele foi localizado.</small>`;
@@ -389,22 +390,33 @@ function drawMarkers(){
     m.on("click",()=>{POPX=null;sel=d.id;draft=null;render()});MK.push(m)});
   if(draft)DM=L.marker([draft.lat,draft.lng],{icon:ic("+","#1fb97f",["#fff",3],28)}).addTo(MAP);
 }
+const ptxt=s=>{s=String(s||"").trim();return /[a-zà-ú0-9]{2}/i.test(s)&&!/^(n[aã]o informad|sem |n\/a|nenhum)/i.test(s)?s:""};
+function setSit(o,k){if(o.s==k)return;if(k=="c"){o.s="c";o.conc=today();o.ag=null;o.agh=""}else{o.s=k;o.conc=null}save();render();if(TVon)tvDraw()}
 function panel(){
   const o=draft||DB.find(x=>x.id==sel),p=$("panel");
-  if(!o){p.innerHTML="<h3>Como usar</h3><p>1. Clique em Importar programação diária e escolha a planilha do dia.</p><p>2. Filtre por situação, bairro ou mídia e olhe os pontos coloridos no mapa.</p><p>3. Clique num ponto ou numa linha para editar, marcar como divulgada no Instagram e anexar fotos.</p><p>4. Use Resumo para apresentação.</p>";return}
+  if(!o){p.innerHTML="<h3>Como usar</h3><p>1. Clique em Importar programação diária e escolha a planilha do dia.</p><p>2. Filtre por situação, bairro ou mídia e olhe os pontos coloridos no mapa.</p><p>3. Clique num ponto ou numa linha: o painel mostra os botões para marcar situação, prioridade e se está acontecendo agora.</p><p>4. Use Resumo para apresentação.</p>";return}
   const sl=(id,ob,v)=>`<select id="${id}">${Object.keys(ob).map(k=>`<option value="${k}"${k==v?" selected":""}>${Array.isArray(ob[k])?ob[k][0]:ob[k]}</option>`).join("")}</select>`;
   const tx=(id,lb,v)=>`<label>${lb}<input type="text" id="${id}" value="${esc(v)}"></label>`;
-  p.innerHTML=`<h3>${draft?"Nova solicitação":esc(o.fn)}</h3>${draft?"":infoHtml(o,1)}${!draft&&o.lat==null?'<p style="color:#f2b01e">Sem local no mapa.</p><button class="btn sm" id="plc">Marcar no mapa</button>':""}${o.ap?'<p style="color:#f2b01e">Local aproximado. Confira no mapa e, se precisar, use Marcar no mapa.</p><button class="btn sm" id="plc">Marcar no mapa</button>':""}${o.dias&&o.dias.length?`<p><small>Na programação em ${o.dias.length} dia(s). Último: ${fd(o.ult)}</small></p>`:""}${tx("eN","Serviço / função (usado nos filtros)",o.fn).replace("<input","<input list=\"fnl\"")}${tx("eV","Descrição",o.serv)}<label>Origem${sl("eO",ORIG,o.orig||"me")}</label>${tx("eU","Solicitante (nome do vereador ou o seu)",o.sol)}${tx("eRf","Ponto de referência",o.ref)}${tx("eDs","Descrição do morador",o.desc)}${tx("eR","Rua ou avenida",o.r)}${tx("eB","Bairro",o.b)}<label>Situação${sl("eS",S,o.s)}</label><label>Prioridade${sl("eP",PR,o.pri)}</label><label>Prazo previsto<input type="date" id="eZ" value="${o.prazo||""}"></label>${tx("eQ","Coord. da equipe ou empreiteira",o.eq)}${tx("eF","Fiscal",o.fis)}${tx("eK","Contato",o.ct)}<label>Custo estimado (R$)<input type="number" id="eC" min="0" step="0.01" value="${o.custo||""}"></label><label style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="checkbox" id="eM"${o.midia?" checked":""}> Divulgada no Instagram da prefeitura</label><label>Fotos do local (pode escolher várias)<input type="file" id="eFt" accept="image/*" multiple></label><div class="gal" id="eGl"></div><label>Foto do ANTES (aparece no mapa da TV)<input type="file" id="eA" accept="image/*"></label>${o.fa?`<img class="th" src="${o.fa}" alt="Foto antes">`:""}<label>Foto do DEPOIS (aparece no mapa da TV)<input type="file" id="eD" accept="image/*"></label>${o.fd?`<img class="th" src="${o.fd}" alt="Foto depois">`:""}<div class="row">${draft?"":`<button class="btn ${o.s=="c"?"":"pri"}" id="cc">${o.s=="c"?"Reabrir obra":"Marcar como concluído"}</button>`}${draft||o.s=="c"?"":`<button class="btn agb2${agora(o)?" on":""}" id="agp">${agora(o)?"● Acontecendo agora (clique para parar)":"▶ Marcar como acontecendo agora"}</button>`}${draft?"":`<button class="btn" id="offp">${o.off?"Ativar esta obra":"Desativar esta obra"}</button>`}</div><div class="row"><button class="btn pri" id="ok">Salvar</button><button class="btn" id="no">Fechar</button>${draft?"":'<button class="btn" id="del">Excluir</button>'}</div>`;
+  const campos=`${tx("eN","Serviço / função (usado nos filtros)",o.fn).replace("<input","<input list=\"fnl\"")}${tx("eV","Descrição",o.serv)}${draft?`<label>Origem${sl("eO",ORIG,o.orig||"me")}</label>${tx("eU","Solicitante (nome do vereador ou o seu)",o.sol)}`:""}${tx("eR","Rua ou avenida",ptxt(o.r))}${tx("eB","Bairro",o.b)}${tx("eRf","Ponto de referência",ptxt(o.ref))}${tx("eDs","Descrição do morador",o.desc)}${draft?`<label>Situação${sl("eS",S,o.s)}</label><label>Prioridade${sl("eP",PR,o.pri)}</label>`:""}<label>Prazo previsto<input type="date" id="eZ" value="${o.prazo||""}"></label>${tx("eQ","Equipe",o.eq)}${tx("eF","Fiscal",o.fis)}<label>Fotos do local (pode escolher várias)<input type="file" id="eFt" accept="image/*" multiple></label><div class="gal" id="eGl"></div><label>Foto do ANTES (aparece no mapa da TV)<input type="file" id="eA" accept="image/*"></label>${o.fa?`<img class="th" src="${o.fa}" alt="Foto antes">`:""}<label>Foto do DEPOIS (aparece no mapa da TV)<input type="file" id="eD" accept="image/*"></label>${o.fd?`<img class="th" src="${o.fd}" alt="Foto depois">`:""}`;
+  const bt=(cls,att,txt,c)=>`<button class="qb ${cls}" ${att} style="--c:${c}">${txt}</button>`;
+  const rapido=draft?"":`<div class="qk"><div class="qh">Situação</div><div class="qg">${["p","a","c"].map(k=>bt("qs"+(o.s==k?" on":""),`data-k="${k}"`,S[k][0],S[k][1])).join("")}</div>
+    <div class="qh">Agora</div><div class="qg">${o.s=="c"?"":bt(agora(o)?"on":"",'id="qAg"',agora(o)?"● Acontecendo agora":"▶ Acontecendo agora","#29b6f6")}${bt(o.off?"":"on",'id="qOff"',o.off?"Desativada (clique para ativar)":"Obra ativa (clique para desativar)","#34c26f")}</div>
+    <div class="qh">Prioridade</div><div class="qg">${["b","m","a"].map(k=>bt("qp"+(o.pri==k?" on":""),`data-k="${k}"`,PR[k],k=="a"?"#ef5350":k=="m"?"#f2b01e":"#9db3a9")).join("")}</div>
+    <div class="qh">Divulgação</div><div class="qg">${bt(o.midia?"on":"",'id="qMd"',o.midia?"Divulgada no Instagram":"Não divulgada no Instagram","#c13584")}${o.lat==null||o.ap?bt("",'id="plc"',"📍 Marcar no mapa","#1fb97f"):""}</div></div>`;
+  p.innerHTML=`<h3 style="display:flex;gap:8px;align-items:center">${draft?"Nova solicitação":icoSvg(o.fn,30)+"<span>"+esc(o.fn)+"</span>"}</h3>${draft?"":infoHtml(o,1)}${rapido}${draft?campos+`<div class="row"><button class="btn pri" id="ok">Salvar</button><button class="btn" id="no">Fechar</button></div>`:`<details class="mo"><summary>Mais opções (editar dados, fotos, excluir)</summary>${campos}<div class="row"><button class="btn pri" id="ok">Salvar alterações</button>${o.lat!=null?"":""}<button class="btn" id="del">Excluir</button></div></details><div class="row"><button class="btn" id="no">Fechar</button></div>`}`;
   galDraw(o);
   if($("plc"))$("plc").onclick=()=>{placing=o.id;$("msg").textContent="Clique no mapa para marcar o local desta obra."};
+  p.querySelectorAll(".qs").forEach(b=>b.onclick=()=>setSit(o,b.dataset.k));
+  p.querySelectorAll(".qp").forEach(b=>b.onclick=()=>{o.pri=b.dataset.k;save();render()});
+  if($("qAg"))$("qAg").onclick=()=>toggleAg(o);
+  if($("qMd"))$("qMd").onclick=()=>{o.midia=o.midia?0:1;save();render()};
+  if($("qOff"))$("qOff").onclick=()=>{if(o.off)delete o.off;else{o.off=1;o.ag=null;o.agh=""}save();render();if(TVon)tvDraw()};
+  const gv=(id,k)=>{const e=$(id);return e?e.value:k};
   $("ok").onclick=async()=>{const a=await img($("eA").files[0]),b=await img($("eD").files[0]),nv=(await Promise.all([...$("eFt").files].map(f=>imgG(f,1000,.65)))).filter(Boolean);
-    {const ns=$("eS").value;if(ns=="c"&&o.s!="c")o.conc=today();if(ns!="c")o.conc=null}
-    Object.assign(o,{fn:$("eN").value.trim()||"Outros",orig:$("eO").value,sol:$("eU").value.trim(),ref:$("eRf").value,desc:$("eDs").value,serv:$("eV").value,r:$("eR").value,b:$("eB").value||"Sem bairro",s:$("eS").value,pri:$("eP").value,prazo:$("eZ").value,eq:$("eQ").value,fis:$("eF").value,ct:$("eK").value,custo:+$("eC").value||0,midia:$("eM").checked?1:0});
+    if(draft){const ns=$("eS").value;if(ns=="c")o.conc=today()}
+    Object.assign(o,{fn:$("eN").value.trim()||"Outros",orig:gv("eO",o.orig),sol:gv("eU",o.sol||"").trim(),ref:$("eRf").value,desc:$("eDs").value,serv:$("eV").value,r:$("eR").value,b:$("eB").value||"Sem bairro",s:gv("eS",o.s),pri:gv("eP",o.pri),prazo:$("eZ").value,eq:$("eQ").value,fis:$("eF").value});
     if(a)o.fa=a;if(b)o.fd=b;if(draft){o.id=Date.now();DB.push(o);sel=o.id;draft=null}if(nv.length)ftSet(o.id,(FT[o.id]||[]).concat(nv));save();render()};
   $("no").onclick=()=>{sel=null;draft=null;render()};
-  if($("cc"))$("cc").onclick=()=>toggleC(o);
-  if($("agp"))$("agp").onclick=()=>toggleAg(o);
-  if($("offp"))$("offp").onclick=()=>{if(o.off)delete o.off;else{o.off=1;o.ag=null;o.agh=""}save();render();if(TVon)tvDraw()};
   if($("del"))$("del").onclick=()=>{if($("del").dataset.c){ftSet(o.id,[]);DB=DB.filter(x=>x.id!=o.id);delete SNAP[o.id];TOMB.push({id:o.id,u:Date.now()});sel=null;save();render()}else{$("del").dataset.c=1;$("del").textContent="Confirmar exclusão"}};
 }
 const img=f=>new Promise(r=>{if(!f)return r(null);const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};im.src=fr.result};fr.readAsDataURL(f)});
@@ -418,7 +430,7 @@ function initMap(){
   m.innerHTML="";m.style.display="block";m.style.padding="0";
   MAP=L.map(m).setView([-15.601,-56.097],13);
   const E="https://server.arcgisonline.com/ArcGIS/rest/services/";
-  L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagens © Esri"}).addTo(MAP);
+  L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:17,maxZoom:19,attribution:"Imagens © Esri"}).addTo(MAP);
   L.tileLayer(E+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(MAP);
   L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(MAP);
   MAP.on("click",e=>{if(placing){const d=DB.find(x=>x.id==placing);if(d){d.lat=e.latlng.lat;d.lng=e.latlng.lng;d.ap=0;d.lq="manual"}placing=null;$("msg").textContent="";save();render();return}startDraft(e.latlng.lat,e.latlng.lng)});
@@ -460,7 +472,7 @@ async function cepBusca(cep){
   try{const r=await fetch("https://brasilapi.com.br/api/cep/v2/"+cep);if(r.ok){const j=await r.json(),c=j.location&&j.location.coordinates;return{r:j.street||"",b:j.neighborhood||"",lat:c&&c.latitude!=null?+c.latitude:null,lng:c&&c.longitude!=null?+c.longitude:null}}}catch(e){}
   try{const r=await fetch("https://viacep.com.br/ws/"+cep+"/json/");if(r.ok){const j=await r.json();if(!j.erro)return{r:j.logradouro||"",b:j.bairro||"",lat:null,lng:null}}}catch(e){}
   return null}
-const fora=d=>d.lat!=null&&d.ap&&!(d.lat>BB.a&&d.lat<BB.b&&d.lng>BB.c&&d.lng<BB.d);
+const fora=d=>d.lat!=null&&d.ap&&(!(d.lat>BB.a&&d.lat<BB.b&&d.lng>BB.c&&d.lng<BB.d)||(d.lq=="rua"&&!/[a-zà-ú]{3}/i.test(d.r||"")));
 async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0,cepOk=0;DB.forEach(d=>{if(fora(d)){d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.lq=""}});
   const q1=async q=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&viewbox=-56.35,-15.35,-55.8,-15.85&bounded=1&q=${encodeURIComponent(q)}`);if(!r.ok)throw new Error("erro "+r.status);const j=await r.json();return j.find(x=>+x.lat>-15.85&&+x.lat<-15.35&&+x.lon>-56.35&&+x.lon<-55.8)};
   const wait=()=>new Promise(r=>setTimeout(r,1100)),pend=()=>DB.filter(x=>x.lat==null&&!x.gt&&!x.off).length;
@@ -469,7 +481,7 @@ async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0,cepOk=0;
     let cc=null;
     if(d.cep&&!d.cepT){d.cepT=1;cc=await cepBusca(d.cep);if(cc){cepOk++;if(!d.r&&cc.r)d.r=cc.r;if((!d.b||d.b=="Sem bairro")&&cc.b)d.b=cc.b}}
     const rc=(d.r||"").replace(/\s*\(.*$/,"").replace(/^r\.?\s+/i,"Rua ").replace(/^av\.?\s+/i,"Avenida ").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").replace(/\s*,\s*(lateral|pr[óo]ximo|esquina|perto|em frente|ao lado).*$/i,"").replace(/\s+(esquina|esq\.?|cruzamento|cruz\.?)\s.*$/i,"").trim(),qs=[];
-    const bb=d.b&&d.b!="Sem bairro"?d.b:"",rua=rc&&(d.orig!="pr"||/^(av|rua|r\.|travessa|estrada|alameda|rodovia)/i.test(rc));
+    const bb=d.b&&d.b!="Sem bairro"?d.b:"",rua=/[a-zà-ú]{3}/i.test(rc)&&(d.orig!="pr"||/^(av|rua|r\.|travessa|estrada|alameda|rodovia)/i.test(rc));
     if(rua){qs.push(`${rc}, ${bb?bb+", ":""}Cuiabá, MT`);if(bb)qs.push(`${rc}, Cuiabá, MT`)}
     const nStreet=qs.length;if(bb)qs.push(`${bb}, Cuiabá, MT`);
     let hit=null,ix=-1;
@@ -852,7 +864,7 @@ function tvSlides(){
   return out}
 function tvInit(){if(!window.L)return false;
   if(!TVmap){TVmap=L.map("tvmap",{zoomControl:false,attributionControl:false});const E="https://server.arcgisonline.com/ArcGIS/rest/services/";
-    L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap)}
+    L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:17,maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap)}
   TVmap.invalidateSize();TVmk.forEach(m=>m.remove());TVmk=[];return true}
 function tvMapa(){TVsig="";if(!tvInit())return;const pts=DA().filter(d=>d.lat!=null);
   pts.forEach(d=>TVmk.push(L.marker([d.lat,d.lng],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],html:`<div style="width:26px;height:26px;border-radius:50%;background:${S[d.s][1]};border:3px solid #fff"></div>`})}).addTo(TVmap)));
@@ -860,7 +872,7 @@ function tvMapa(){TVsig="";if(!tvInit())return;const pts=DA().filter(d=>d.lat!=n
 /* mapa ao vivo: obras acontecendo agora + próximas, com zoom ao clicar */
 let TVfoc=null,TVfocT=null,TVsig="",TVlast=Date.now(),TVfix=true;try{TVfix=localStorage.getItem("cb_tvfix")!="0"}catch(e){}
 const tvLoc=d=>{const r=(d.r||"").replace(/\s*\(.*$/,"").trim(),b=d.b&&d.b!="Sem bairro"?d.b:"";return esc(r||b||"local não informado")+(r&&b?" · "+esc(b):"")};
-function tvProx(n){const dia=tvDia();return DA().filter(d=>d.s!="c"&&!agora(d)).map(d=>({d,s:((d.dias||[]).includes(dia)?60:0)+(d.os?100:0)+(late(d)?50:0)+(d.pri=="a"?30:d.pri=="m"?10:0)+(d.s=="a"?20:0)+(d.abert?Math.min(30,ida(d)/3):0)})).sort((a,b)=>b.s-a.s).slice(0,n||4).map(x=>x.d)}
+function tvProx(n){const dia=tvDia();return DA().filter(d=>d.s!="c"&&!agora(d)&&d.lat!=null).map(d=>({d,s:((d.dias||[]).includes(dia)?60:0)+(d.os?100:0)+(late(d)?50:0)+(d.pri=="a"?30:d.pri=="m"?10:0)+(d.s=="a"?20:0)+(d.abert?Math.min(30,ida(d)/3):0)})).sort((a,b)=>b.s-a.s).slice(0,n||4).map(x=>x.d)}
 let TVfoto=null,TVfp=0;
 const tvFotos=d=>[...(d.fa?[{s:d.fa,l:"Antes"}]:[]),...(d.fd?[{s:d.fd,l:"Depois"}]:[]),...((FT[d.id]||[]).map((s,i)=>({s,l:"Foto "+(i+1)})))];
 function tvFotoDraw(){const box=$("tvfoto"),d=TVfoto&&DB.find(x=>x.id==TVfoto),f=d?tvFotos(d):[];
@@ -876,7 +888,7 @@ function tvFit(l){const pts=l.filter(d=>d.lat!=null),all=pts.length?pts:DA().fil
   if(all.length)TVmap.fitBounds(all.map(d=>[d.lat,d.lng]),{maxZoom:16,padding:[70,70]});else TVmap.setView([-15.601,-56.097],12)}
 function tvLive(){
   const ag=DA().filter(agora),MA=4,nA=Math.min(ag.length,MA),px=tvProx(Math.min(4,Math.max(1,5-nA))),hoje=today();
-  const card=(d,n,k,tag)=>`<div class="tvc${TVfoc==d.id?" on":""}" data-id="${d.id}" style="--c:${k}"><em>${n}</em><div><b>${esc(d.fn)}</b><span>${tvLoc(d)}</span><small>${[d.eq?"Equipe: "+esc(d.eq):"",d.fis?esc(d.fis):"",tag,tvFotos(d).length?"📷 "+tvFotos(d).length:"",d.lat==null?"sem local no mapa":""].filter(Boolean).join(" · ")}</small></div></div>`;
+  const card=(d,n,k,tag)=>`<div class="tvc${TVfoc==d.id?" on":""}" data-id="${d.id}" style="--c:${k}"><em class="ic">${icoSvg(d.fn,30)}<b class="tn">${n}</b></em><div><b>${esc(d.fn)}</b><span>${tvLoc(d)}</span><small>${[d.eq?"Equipe: "+esc(d.eq):"",d.fis?esc(d.fis):"",tag,tvFotos(d).length?"📷 "+tvFotos(d).length:"",d.lat==null?"sem local no mapa":""].filter(Boolean).join(" · ")}</small><button class="tvx" data-id="${d.id}" title="Tirar esta obra do painel">Desativar</button></div></div>`;
   $("tvside").innerHTML=`<div class="tvsh"><span>EM EXECUÇÃO AGORA</span><b>${ag.length}</b></div>`+(ag.length?ag.slice(0,MA).map((d,i)=>card(d,i+1,"#29b6f6",d.agh?"desde "+d.agh:"")).join("")+(ag.length>MA?`<p class="tvmore">+ ${ag.length-MA} em execução</p>`:""):`<p class="tvp2">Nenhuma obra marcada como acontecendo agora.</p>`)
     +`<div class="tvsh"><span>PRÓXIMAS</span><b>${px.length}</b></div>`+(px.length?px.map((d,i)=>card(d,String.fromCharCode(65+i),S[d.s][1],d.os?"OS emitida":"")).join(""):`<p class="tvp2">Nada na fila.</p>`)
     +`<div class="tvfoot"><span>${DA().filter(d=>d.conc==hoje).length} concluídas hoje</span>${TVfoc?'<button class="tvall" id="tvAll">Ver todas</button>':'<small>clique numa obra para aproximar</small>'}</div>`;
@@ -898,7 +910,8 @@ function tvFocus(id){TVlast=Date.now();clearTimeout(TVfocT);TVfoto=null;
     if(d.lat==null){TVfoc=null}
     else{TVfoc=id;if(TVmap){if(TVmap.flyTo)TVmap.flyTo([d.lat,d.lng],18,{duration:.9});else TVmap.setView([d.lat,d.lng],18)}TVfocT=setTimeout(()=>tvFocus(null),40000)}}
   tvDraw()}
-$("tvside").addEventListener("click",e=>{const c=e.target.closest(".tvc");if(c)return tvFocus(+c.dataset.id);if(e.target.closest("#tvAll"))tvFocus(null)});
+$("tvside").addEventListener("click",e=>{const x=e.target.closest(".tvx");if(x){e.stopPropagation();const d=DB.find(o=>o.id==+x.dataset.id);if(d&&confirm("Desativar esta obra? Ela some do painel, da lista e do mapa (você pode reativar em Mostrar: desativadas)."))
+    {d.off=1;if(d.ag)d.ag="";if(TVfoc==d.id)TVfoc=null;save();render();tvDraw()}return}const c=e.target.closest(".tvc");if(c)return tvFocus(+c.dataset.id);if(e.target.closest("#tvAll"))tvFocus(null)});
 let TVidle=null;document.addEventListener("mousemove",()=>{if(!TVon)return;$("tv").classList.remove("idle");clearTimeout(TVidle);TVidle=setTimeout(()=>$("tv").classList.add("idle"),4000)});
 function tvDraw(){if(!TVon)return;const sl=tvSlides();TVi=((TVi%sl.length)+sl.length)%sl.length;const s=sl[TVi];
   $("tvT").textContent=s.t;$("tvF").innerHTML=sl.map((_,i)=>`<i class="${i==TVi?"on":""}"></i>`).join("");
