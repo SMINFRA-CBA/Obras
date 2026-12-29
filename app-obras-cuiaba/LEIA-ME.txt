@@ -1,0 +1,144 @@
+APLICATIVO OBRAS E OCORRENCIAS - PREFEITURA DE CUIABA
+
+Esta pasta e um aplicativo instalavel (PWA). Ele precisa ficar em um endereco https para poder ser instalado no celular ou no computador.
+
+COMO COLOCAR NO AR (gratis, sem cartao)
+1. Entre em netlify.com (ou outro servico de hospedagem de sites estaticos, como GitHub Pages ou Cloudflare Pages).
+2. Na Netlify, use a opcao de implantar arrastando a pasta: arraste ESTA PASTA inteira (ou o arquivo ZIP descompactado) para a area indicada.
+3. Eles vao gerar um endereco do tipo https://nome-qualquer.netlify.app . Esse e o endereco do seu aplicativo.
+   Observacao: qualquer pessoa com o endereco consegue abrir o aplicativo. Os dados das obras ficam apenas no aparelho de quem usa (ou na nuvem, se ligar a sincronizacao).
+
+COMO INSTALAR
+- Android ou computador (Chrome/Edge): abra o endereco e toque em "Instalar aplicativo" (botao no topo) ou no icone de instalar da barra de enderecos.
+- iPhone: abra o endereco no Safari, toque em Compartilhar e depois em Adicionar a Tela de Inicio. Use sempre o icone da tela inicial: os dados do icone sao separados dos dados do Safari (use Baixar copia de seguranca e Restaurar copia para levar de um para o outro). No iPhone, CSV e copia de seguranca abrem a janela de compartilhar para salvar em Arquivos.
+
+LEVANDO OS DADOS DA VERSAO ANTIGA
+Os dados ficam guardados por endereco, entao o aplicativo novo comeca vazio. Na versao antiga (arquivo .html), abra Configuracoes > Baixar copia de seguranca. No aplicativo novo, use Configuracoes > Restaurar copia.
+
+ATUALIZAR NO FUTURO
+Troque os arquivos no servico de hospedagem. Os aparelhos pegam a versao nova quando abrem o aplicativo com internet.
+
+SEM INTERNET
+Depois da primeira abertura, o aplicativo abre sem internet (lista, filtros, edicao, relatorios). O mapa e a busca de enderecos precisam de internet.
+
+PAINEL DE TV
+Abra o aplicativo na TV (ou ligue o computador na TV) e toque em Painel TV. Para abrir direto no painel, use o endereco do aplicativo seguido de #tv (exemplo: https://seu-endereco.netlify.app/#tv).
+Para a TV mostrar o que voce lanca em OUTRO aparelho, ligue a sincronizacao online em Configuracoes. Sem isso, a TV so acompanha o que for lancado no mesmo navegador (outra janela do mesmo computador).
+
+FOTOS DO LOCAL
+- Abra uma obra (clique na linha) e use "Fotos do local" para escolher uma ou varias fotos do celular ou do computador.
+  Elas aparecem em miniatura na lista; clique na miniatura para ampliar (setas para passar, Esc para fechar).
+- Na importacao de prints existe a coluna "Foto": marque para guardar a imagem do print como foto do local.
+  Marque so se o print nao mostra nome nem telefone do morador.
+- As fotos ficam guardadas no proprio aparelho (nao vao para a sincronizacao online). Entram na copia de seguranca
+  (Configuracoes > Salvar copia); para ver as fotos em outro aparelho, restaure a copia la.
+
+SINCRONIZACAO COM LOGIN (secretario, adjunto, TV)
+1. Crie conta gratis em supabase.com e um projeto (nao pede cartao). Anote a senha do banco.
+2. No projeto: SQL Editor > New query > cole o texto da caixa em Configuracoes > Sincronizacao online > Run.
+   (Esse texto cria a tabela e deixa so usuarios LOGADOS lerem e gravarem. Se voce ja tinha rodado a versao antiga,
+   rodar este de novo troca a regra antiga pela nova.)
+3. Authentication > Users > Add user > Create new user: informe e-mail e senha de cada pessoa
+   (voce, secretario, adjunto, e uma conta para a TV) e marque "Auto Confirm User".
+4. Authentication > Sign In / Providers (ou Settings): DESLIGUE "Allow new users to sign up".
+   Assim ninguem alem das contas criadas por voce consegue entrar.
+5. Settings > API (ou API Keys): copie a Project URL e a chave "anon public" (ou "publishable").
+6. Em CADA computador: Configuracoes > Sincronizacao online: cole URL e chave, "Salvar e sincronizar",
+   depois digite e-mail e senha e clique "Entrar". A senha nao fica guardada; o acesso renova sozinho.
+7. Computador da TV: entre com a conta da TV uma vez e abra o endereco do app terminado em #tv.
+Observacoes: todos os logados podem editar (nao ha perfil so de leitura). Para tirar o acesso de alguem, apague o
+usuario em Authentication > Users. Fotos nao sincronizam. Consulte a TI da prefeitura antes de usar dados reais.
+
+BUSCA POR NOME DO SOLICITANTE
+- Configuracoes > "Guardar o nome de todos os solicitantes" (desligado por padrao). Ligue e importe de novo o relatorio
+  do Cuiaba Smart: o nome vem da coluna "Requerente". Depois, a caixa Buscar encontra pelo nome e a lista mostra o nome.
+- E-mail e telefone nao sao guardados. O nome nao vai para a planilha CSV exportada, mas entra na copia de seguranca
+  e na sincronizacao online. "Apagar todos os nomes guardados" remove os nomes e mantem os chamados.
+- E dado pessoal (LGPD): use so se precisar e mantenha o acesso restrito.
+
+ACONTECENDO AGORA E MAPA AO VIVO NA TV
+- Na lista, o botao "▶ Agora" marca a obra que a equipe esta executando neste momento (tambem existe no painel da obra).
+  A marca vale so para o dia: some sozinha a meia-noite ou ao concluir a obra. Filtro: Alertas > Acontecendo agora.
+- Painel de TV: a primeira tela, "Obras ao vivo", mostra o mapa com as obras acontecendo agora (marcadores azuis numerados,
+  piscando) e as proximas (marcadores com letra), e ao lado os cartoes com servico, local, equipe, fiscal e horario de inicio.
+- Clique num cartao (ou no marcador) para aproximar o mapa naquela obra; clique de novo ou em "Ver todas" para voltar.
+  Sem uso, o zoom volta sozinho em 40 segundos.
+- "Proximas" = obras de maior prioridade: as da programacao do dia, com OS emitida, atrasadas, de prioridade alta e as mais antigas.
+- Em Configuracoes, "Deixar o mapa ao vivo fixo" (ligado por padrao) mantem essa tela fixa; as setas mostram as outras telas
+  e elas voltam sozinhas em 45 segundos. Desligado, as telas se alternam como antes.
+- Obra sem local no mapa aparece no cartao com "sem local no mapa"; marque o local para ela aparecer no mapa.
+
+ATIVAR E DESATIVAR OBRAS (RECOMECAR DO ZERO)
+- Obra desativada some do painel, da lista, do mapa, da TV, dos indicadores, das ordens de servico e dos resumos.
+  Ela NAO e apagada: fica guardada e entra na copia de seguranca.
+- Botao "Desativar todas as pendentes": esconde de uma vez todas as pendentes (pede confirmacao).
+- Para escolher: use as caixinhas na primeira coluna da lista (ou "Selecionar todas desta lista", que respeita os filtros,
+  ou "Selecionar so as pendentes") e depois "Desativar selecionadas" ou "Ativar selecionadas".
+- Para ver as desativadas e trazer de volta so algumas: filtro "Mostrar" > "Obras desativadas", marque as que quiser
+  e clique "Ativar selecionadas". "Todas" mostra ativas e desativadas juntas.
+- No painel de uma obra existe o botao "Desativar esta obra" / "Ativar esta obra".
+- Importar de novo o relatorio ou a programacao nao reativa obras desativadas; chamados novos entram ativos.
+
+FOTOS DO ANTES E DEPOIS NO MAPA DA TV
+- No painel da obra (clique na linha), use "Foto do ANTES" e "Foto do DEPOIS" (uma de cada) e, se quiser mais, "Fotos do local".
+- Na TV, ao clicar numa obra (cartao ou marcador) o mapa aproxima e aparece um iconezinho de camera ao lado do ponto,
+  com o numero de fotos. Clique nele para abrir a janela com Antes e Depois; clique numa foto para ampliar na tela cheia.
+- As fotos "Antes" e "Depois" vao junto com a obra na sincronizacao online; as de "Fotos do local" ficam so no aparelho.
+- A logo agora tem fundo transparente e se mistura com a cor de qualquer tela.
+
+DE ONDE VEM CADA PONTO DO MAPA
+- O Cuiabá Smart NAO informa coordenadas. O programa localiza cada obra pelo ENDERECO ESCRITO (nome da rua e bairro),
+  consultando o mapa aberto (OpenStreetMap). Por isso o ponto e APROXIMADO.
+- Fontes do endereco: programacao diaria (planilha), mensagem do morador no chat do chamado, formulario do chamado (import por print)
+  ou marcacao manual no mapa. Chamados do relatorio sem endereco escrito NAO aparecem no mapa (ficam como "sem localizacao").
+- Ao clicar num ponto (balao no mapa e quadro no painel) aparecem: protocolo, servico, situacao, endereco, mensagem do morador no chat
+  e "como foi localizado": pelo nome da rua (aproximado), so o bairro (ponto no centro do bairro, borda tracejada no mapa) ou marcado a mao.
+- A faixa acima do mapa mostra quantas obras estao no mapa, de que jeito foram localizadas e quantas estao sem localizacao.
+  "Exportar pontos (CSV)" gera a lista com protocolo, endereco, link do Google Maps e a origem de cada ponto.
+- Para um ponto exato: abra a obra, clique "Marcar no mapa" e clique no lugar certo.
+
+
+=====================================================================
+COLOCAR NO AR COM LOGIN OBRIGATORIO (para secretario e adjunto)
+=====================================================================
+Com isso, ao abrir o endereco o programa mostra SO a tela de e-mail e senha.
+
+1) Supabase (supabase.com, gratis, sem cartao): New project.
+2) SQL Editor: cole e execute o SQL que aparece em Configuracoes > Sincronizacao.
+3) Authentication > Providers > Email: DESLIGUE "Allow new users to sign up".
+4) Authentication > Users > Add user > Create new user: crie o e-mail/senha
+   do secretario, do adjunto e o seu (marque "Auto confirm user").
+5) Project Settings > API: copie "Project URL" e a chave "anon public".
+6) Abra o arquivo config.js (bloco de notas), cole url e key entre as aspas, salve.
+7) Netlify (app.netlify.com/drop): arraste a PASTA inteira. Pronto: o link ja pede login.
+   Para atualizar depois, arraste a pasta de novo no mesmo site.
+
+Observacoes: quem nao tem usuario nao ve nenhum dado (os dados ficam na nuvem
+protegidos por login). A chave "anon" nao e senha, pode ficar no config.js.
+Ao clicar em "Sair" os dados daquele aparelho sao apagados (continuam na nuvem).
+
+=====================================================================
+LOCALIZACAO DOS CHAMADOS DO SMART (importante)
+=====================================================================
+O relatorio exportado do Smart NAO traz o local da obra. As colunas "Endereco/
+Numero/Bairro/CEP" dele sao o cadastro do morador (casa dele), nao o buraco; por
+isso o programa NAO usa essas colunas. O local que aparece no Smart esta em
+"Respostas do formulario" (Endereco + Ponto de referencia) de cada chamado.
+Formas de trazer isso para o mapa:
+ - Importar prints de chamados (le o Endereco e o Ponto de referencia da imagem);
+ - Importar respostas do formulario: se o Smart permitir exportar as respostas
+   do modulo "Formularios" (menu lateral), importe esse arquivo (xlsx/csv) neste botao;
+ - Colar chamado.
+Depois de importar, o botao "Localizar pendentes" tenta de novo os que falharam.
+
+
+=====================================================================
+NOVIDADES (CEP, repetidos, busca, celular)
+=====================================================================
+- CEP: se o chamado (print, formulario ou chat) tiver CEP, o programa consulta o
+  CEP (BrasilAPI/ViaCEP), preenche rua e bairro e usa o ponto do CEP se a rua nao for achada.
+- Chamados repetidos: filtro Alertas > "Chamados repetidos no mesmo local" e o botao
+  "Prioridade pelos repetidos" (4 ou mais = alta; 2 ou 3 = no minimo media).
+- Aba Mapa: a caixa de busca procura primeiro nas SUAS obras (rua, bairro, protocolo).
+- Celular: menu fixo embaixo e botao "Filtros e busca".
+- Filtro Solicitante: Só vereadores / Só moradores / Minhas solicitacoes.
