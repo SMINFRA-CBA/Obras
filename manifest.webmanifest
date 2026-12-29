@@ -1,6 +1,7 @@
 {
  "name": "Obras e Ocorrências – Prefeitura de Cuiabá",
  "short_name": "Obras Cuiabá",
+ "id": "./",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
