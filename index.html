@@ -142,7 +142,7 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
         <button class="btn" id="clr">Limpar filtros</button><button class="btn" id="pronta">Prontas para divulgar</button><button class="btn" id="minhas">Minhas solicitações</button>
       </div></div>
       <div id="v-painel"><div class="card" id="v-lista">
-        <div class="row noprint" style="margin-top:0"><button class="btn pri" id="bimp">Importar programação diária (.xlsx)</button><input type="file" id="imp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bsm">Importar chamados Cuiabá Smart</button><button class="btn" id="bpc">Colar chamado</button><button class="btn" id="bpi">Importar prints de chamados</button><button class="btn" id="bfm">Importar respostas do formulário</button><button class="btn" id="bgeo">Localizar pendentes</button><button class="btn" id="bdup" title="Sobe a prioridade das obras que têm vários chamados no mesmo local">Prioridade pelos repetidos</button><input type="file" id="imf" accept=".xlsx,.xls,.csv" hidden><input type="file" id="ims" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="csv2">Exportar CSV</button><button class="btn" id="pr2">Imprimir ou PDF</button><span id="imp2" style="color:var(--am)"></span></div>
+        <div class="row noprint" style="margin-top:0"><button class="btn pri" id="bimp">Importar programação diária (.xlsx)</button><input type="file" id="imp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bsm">Importar chamados Cuiabá Smart</button><button class="btn" id="bpc">Colar chamado</button><button class="btn" id="bpi">Importar prints de chamados</button><button class="btn" id="bfm">Importar respostas do formulário</button><button class="btn" id="bce">Completar endereços</button><button class="btn" id="bgeo">Localizar pendentes</button><button class="btn" id="bdup" title="Sobe a prioridade das obras que têm vários chamados no mesmo local">Prioridade pelos repetidos</button><input type="file" id="imf" accept=".xlsx,.xls,.csv" hidden><input type="file" id="ims" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="csv2">Exportar CSV</button><button class="btn" id="pr2">Imprimir ou PDF</button><span id="imp2" style="color:var(--am)"></span></div>
         <div class="row noprint" id="bulk" style="margin:8px 0"><button class="btn sm" id="bAll" title="Marca todas as obras que aparecem na lista agora (respeita os filtros)">Selecionar todas desta lista</button><button class="btn sm" id="bPend">Selecionar só as pendentes</button><button class="btn sm" id="bNone">Limpar seleção</button><span id="bCnt" style="color:var(--mu)"></span><button class="btn sm" id="bOff">Desativar selecionadas</button><button class="btn sm pri" id="bOn">Ativar selecionadas</button><button class="btn sm" id="bOffP" title="Esconde todas as pendentes para recomeçar do zero">Desativar todas as pendentes</button></div>
         <div class="tw" id="lista"></div>
       </div></div>
@@ -160,7 +160,7 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
         <aside class="card panel" id="panel"></aside>
       </div>
     <div id="v-cfg" class="card" hidden>
-      <p><small>Versão do programa: <b>21</b> (painel de obra só com botões, ícones coloridos, TV só com localizadas)</small></p>
+      <p><small>Versão do programa: <b>22</b> (apagar na nuvem, completar endereços, mais rápido)</small></p>
       <h3>Mapa</h3><p>Mapa de satélite com nomes de ruas (Esri), gratuito e sem chave. É preciso internet.</p>
       <h3>Solicitações e vereadores</h3>
       <label>Meu nome (aparece nas solicitações que eu criar)<input type="text" id="cfgMeu"></label>
@@ -198,6 +198,7 @@ create policy "so_logados" on obras_cuiaba for all to authenticated using (true)
 <datalist id="fnl"></datalist>
 <div id="wa" hidden style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:min(680px,100%);max-height:92vh;overflow:auto"><h3 style="margin-top:0">Resumo para WhatsApp</h3><label>Incluir<select id="waS"><option value="u">Programação do último dia importado</option><option value="f">O que está no filtro agora</option></select></label><textarea id="waT" rows="16" style="width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font:inherit"></textarea><div class="row"><button class="btn pri" id="waO">Abrir WhatsApp</button><button class="btn" id="waC">Copiar texto</button><button class="btn" id="waX">Fechar</button><span id="waM" style="color:var(--am)"></span></div></div></div>
 <div id="pc" hidden style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:min(640px,100%);max-height:92vh;overflow:auto"><h3 style="margin-top:0">Colar chamado do Cuiabá Smart</h3><p><small>Abra o chamado, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole abaixo.</small></p><textarea id="pcT" rows="6" style="width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font:inherit"></textarea><div class="row"><button class="btn" id="pcL">Ler chamado</button></div><label>Protocolo<input type="text" id="pcP"></label><label>Endereço<input type="text" id="pcE"></label><label>Bairro (se souber)<input type="text" id="pcB"></label><label>Ponto de referência<input type="text" id="pcRf"></label><label>Descrição<input type="text" id="pcDs"></label><div class="row"><button class="btn pri" id="pcOk">Salvar e localizar no mapa</button><button class="btn" id="pcX">Fechar</button><span id="pcM" style="color:var(--am)"></span></div></div></div>
+<div id="ce" hidden style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:min(560px,100%);max-height:92vh;overflow:auto"><h3 style="margin-top:0">Completar endereços</h3><p id="ceN" style="color:var(--am)"></p><div id="ceI"></div><label>Rua ou avenida (com número, se tiver)<input type="text" id="ceR"></label><label>Bairro<input type="text" id="ceB"></label><label>CEP (opcional)<input type="text" id="ceC" inputmode="numeric" placeholder="78000-000"></label><div class="row"><button class="btn pri" id="ceS">Salvar e próxima</button><button class="btn" id="ceP">Pular</button><button class="btn" id="ceX">Fechar e localizar</button></div><p id="ceM" style="color:var(--am)"></p></div></div>
 <div id="pi" hidden style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px"><div class="card" style="width:min(1100px,100%);max-height:94vh;overflow:auto"><h3 style="margin-top:0">Importar prints de chamados</h3><p><small>Tire um print da tela do chamado mostrando <b>Respostas do formulário</b> e o campo <b>Criado em</b>. Não precisa aparecer o nome nem o telefone do morador. Escolha vários prints de uma vez; a leitura demora alguns segundos por print, então deixe a tela ligada.</small></p><input type="file" id="piF" accept="image/*" multiple hidden><div class="row" style="margin-top:0"><button class="btn pri" id="piE">Escolher prints</button><button class="btn" id="piS">Parar leitura</button><button class="btn pri" id="piOk" disabled>Salvar os marcados e localizar no mapa</button><button class="btn" id="piX">Fechar</button></div><p id="piM" style="color:var(--am)"></p><div id="piL"></div></div></div>
 <div id="lb" hidden><img id="lbI" alt="Foto do local"><div class="row"><button class="btn" id="lbP">‹ Anterior</button><span id="lbN" style="color:#fff;align-self:center"></span><button class="btn" id="lbX">Fechar</button><button class="btn" id="lbS">Próxima ›</button></div></div>
 <div id="tv" hidden><div class="tvh"><img id="tvLogo" alt=""><div class="tvt" id="tvT"></div><div class="sp"></div><div id="tvC"></div><span class="live">● AO VIVO</span><button class="btn sm" id="tvX">Sair</button></div><div class="tvb" id="tvB"></div><div id="tvlv" hidden><div id="tvside"></div><div id="tvmap"></div><div id="tvfoto" hidden></div></div><div class="tvf" id="tvF"></div></div>
@@ -247,11 +248,13 @@ function parseDt(v){if(v==null||v==="")return"";if(typeof v=="number")return new
 const stripHtml=s=>String(s==null?"":s).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
 function endChat(txt){const x=stripHtml(txt);if(x.length<6)return null;
   if(/qual seria o bairro|anexar a localiza|cronograma|equipe (ser[aá]|estar[aá])/i.test(x))return null;
-  const m=x.match(/\b(rua|r\.|av\.?|avenida|travessa|tv\.|alameda|estrada|rodovia)\s+([^,.;\n]{1,45})/i),b=x.match(/\bbairro\s+([^,.;\n]{2,35})/i);
-  if(!m&&!b)return null;
-  const cutw=s=>s.split(/\s+(?:que|até|ate|passando|vira|perto|próximo|proximo|em frente|esquina|lateral|bairro)\b/i)[0].trim();
+  let m=x.match(/\b(rua|r\.|av\.?|avenida|travessa|tv\.|alameda|estrada|rodovia)\s+([^,.;\n]{1,45})/i),b=x.match(/\bbairro\s+([^,.;\n]{2,35})/i);
+  if(m&&/^(sem|com|que|aqui|ali|toda|todo|inteira|est[aá]|[eé]|da|do|na|no|tem|j[aá]|esse|essa|este|nossa|nosso|principal|onde|fica|ficou|a|o)\b/i.test(m[2].trim()))m=null;
+  const b2=!b&&x.match(/\b(jardim|jd\.?|parque|residencial|vila|setor|loteamento|conjunto|cohab)\s+[A-Za-zÀ-ú]{3,}(?:\s+[A-ZÀ-Ú][a-zà-ú]{2,})?/);
+  if(!m&&!b&&!b2)return null;
+  const cutw=s=>s.split(/\s+(?:que|q|até|ate|passando|vira|perto|próximo|proximo|em frente|esquina|lateral|bairro|com|casa|lote|lt|quadra|qd|nº|n°|número|numero|está|esta|sendo|fica|foi)\b/i)[0].trim();
   const pre=m?m[1].replace(/^r\.$/i,"Rua").replace(/^av\.?$/i,"Av.").replace(/^tv\.$/i,"Travessa"):"";
-  return{r:m?(pre+" "+cutw(m[2])).trim():"",b:b?cutw(b[1]).split(/\s+(?:rua|avenida|av\.|travessa)\b/i)[0].trim():"",txt:x.slice(0,200)}}
+  return{r:m?(pre+" "+cutw(m[2])).trim():"",b:b?cutw(b[1]).split(/\s+(?:rua|avenida|av\.|travessa)\b/i)[0].trim():b2?b2[0].replace(/^jd\.?/i,"Jardim").trim():"",txt:x.slice(0,200)}}
 function parseSmart(rows){
   const hi=rows.findIndex(r=>r.some(c=>nz(c)=="protocolo"));
   if(hi<0)throw new Error("não achei a coluna Protocolo");
@@ -286,6 +289,7 @@ DB.forEach(d=>{if(!d.fn)d.fn=d.serv?fnDe(d.serv,d.r):(T[d.t]||"Outros")});
 DB.forEach(d=>{if(!d.orig)d.orig=d.k?"pr":"me"});
 let TOMB=[];try{TOMB=JSON.parse(localStorage.getItem("cb_tomb")||"[]")}catch(e){}
 let SB=null;try{SB=JSON.parse(localStorage.getItem("cb_sb")||"null")}catch(e){}
+let RESET=0;try{RESET=+localStorage.getItem("cb_reset")||0}catch(e){}
 const CFG=window.CB_CONFIG||{},GATE=!!(CFG.url&&CFG.key&&CFG.exigirLogin!==false);
 if(CFG.url&&CFG.key)SB={url:String(CFG.url).trim().replace(/\/+$/,""),key:String(CFG.key).trim()};
 let LIM=7;try{LIM=+localStorage.getItem("cb_lim")||7}catch(e){}
@@ -297,7 +301,7 @@ const ser=d=>JSON.stringify(d,(k,v)=>k=="u"?undefined:v);
 const SNAP={};DB.forEach(d=>{SNAP[d.id]=ser(d)});
 const longa=d=>d.s=="a"&&(d.dias||[]).length>=LIM;
 function goMap(id){sel=id;draft=null;show("mapa");const d=DB.find(x=>x.id==id);if(d&&d.lat==null){placing=id;$("msg").textContent="Clique no mapa para marcar o local desta obra."}render();if(MAP&&d&&d.lat!=null)MAP.setView([d.lat,d.lng],18)}
-const FONTE=d=>d.fonteEnd=="chat"?"no chat do chamado":d.fonteEnd=="form"?"no formulário do chamado":d.orig=="pr"?"na programação diária":d.prot?"no formulário do chamado (print)":"informado";
+const FONTE=d=>d.fonteEnd=="manual"?"digitado por você":d.fonteEnd=="chat"?"no chat do chamado":d.fonteEnd=="form"?"no formulário do chamado":d.orig=="pr"?"na programação diária":d.prot?"no formulário do chamado (print)":"informado";
 function locOrigem(d){
   if(d.lat==null)return{n:0,t:"Sem localização: não aparece no mapa"+((d.r||(d.b&&d.b!="Sem bairro"))?" (há endereço escrito, ainda não localizado)":" (endereço não informado)")};
   if(!d.ap)return{n:3,t:"Marcado à mão no mapa ou pelo GPS"};
@@ -332,6 +336,7 @@ function toggleAg(d){if(!d||d.s=="c")return;
   else{d.ag=today();d.agh=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});if(d.s=="p")d.s="a";if(d.lat==null)$("msg").textContent="Marcada como acontecendo agora, mas sem local no mapa: ela não aparece no mapa da TV até você marcar o local."}
   save();render();if(TVon)tvDraw()}
 function toggleC(d){if(d.s!="c"){d.s="c";d.conc=today();d.ag=null;d.agh=""}else{d.s="a";d.conc=null}save();render();if(TVon)tvDraw()}
+let rT=null;const renderSoon=()=>{if(rT)return;rT=setTimeout(()=>{rT=null;render()},350)};let LCAP=120;
 let MAP=null,MK=[],DM=null,sel=null,draft=null,cur=0,placing=null,gq=false;
 function persist(){try{localStorage.setItem("cb2",JSON.stringify(DB));localStorage.setItem("cb_tomb",JSON.stringify(TOMB));if(/^Memória cheia/.test($("msg").textContent))$("msg").textContent=""}catch(e){$("msg").textContent="Memória cheia: exporte o CSV e apague fotos antigas."}}
 function save(){DB.forEach(d=>{const j=ser(d);if(SNAP[d.id]!==j){d.u=Date.now();SNAP[d.id]=j}});persist();if(SB){clearTimeout(syT);syT=setTimeout(syncNuvem,3000)}}
@@ -345,7 +350,8 @@ function render(){
   {const cb={};DB.forEach(d=>{if(d.b)cb[d.b]=(cb[d.b]||0)+1});opts("fB",Object.keys(cb).sort((x,y)=>x.localeCompare(y,"pt-BR")).map(b=>[b,b+" ("+cb[b]+")"]),"Todos os bairros")}
   dupCalc();const l=flt(),n=l.length,pc=n?Math.round(cnt(l,"c")/n*100):0,sl=DA().filter(d=>d.lat==null).length;
   $("kpis").innerHTML=[["Total no filtro",n,"#1fb97f"],["Pendentes",cnt(l,"p"),S.p[1]],["Em andamento",cnt(l,"a"),S.a[1]],["Concluídos",`${cnt(l,"c")} (${pc}%)`,S.c[1]],["Atrasadas",l.filter(late).length,"#fff"],["Divulgadas no Instagram",`${l.filter(d=>d.midia).length} de ${n}`,"#c13584"]].map(k=>`<div class="kpi" style="--c:${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
-  $("lista").innerHTML=`<table><tr><th><input type="checkbox" id="selAll" title="Marcar ou desmarcar todas as desta lista"></th><th>Serviço</th><th>Local</th><th>Situação</th><th>Fiscal / contato</th><th>Coord. equipe</th><th>Mídia</th><th>Ação</th></tr>${l.map(d=>`<tr class="cl${d.off?" off":""}" data-id="${d.id}"><td><input type="checkbox" class="sk" data-id="${d.id}"${SEL.has(d.id)?" checked":""}></td><td>${d.off?'<small style="color:var(--am);font-weight:700">desativada</small><br>':""}<b>${esc(d.fn)}</b><br><small>${esc(d.serv)}</small><br><small>${ORIG[d.orig]||""}${d.sol?" · "+esc(d.sol):d.nm?" · "+esc(d.nm):""}${d.nf?" · 📷 "+d.nf:""}</small>${FT[d.id]&&FT[d.id][0]?`<img class="lt" src="${FT[d.id][0]}" alt="Foto do local">`:""}</td><td>${esc(d.r)}<br><small>${d.ref?esc(d.ref)+" · ":""}${esc(d.b)}${d.lat==null?' · <b style="color:#f2b01e">sem local</b>':d.ap?" · aproximado":""}${d.fonteEnd=="chat"?' · <b style="color:#f2b01e">endereço do chat</b>':""}</small>${DUP[d.id]?`<br><small style="color:#f2b01e;font-weight:700">${DUP[d.id]} chamados nesta rua</small>`:""}</td><td><span class="tag" style="background:${S[d.s][1]}">${S[d.s][0]}</span>${late(d)?' <b style="color:#ef5350">atrasada</b>':""}${agora(d)?' <b style="color:#29b6f6">● agora'+(d.agh?" desde "+d.agh:"")+'</b>':""}${d.dias&&d.dias.length>1?`<br><small${longa(d)?' style="color:#f2b01e;font-weight:700"':""}>${longa(d)?"⚠ ":""}${d.dias.length} programações</small>`:""}${d.abert&&d.s!="c"?`<br><small>aberto há ${ida(d)} dias</small>`:""}${d.conc?`<br><small>concluída em ${fd(d.conc)}</small>`:""}</td><td>${esc(d.fis)}<br><small>${esc(d.ct)}</small></td><td>${esc(d.eq)}</td><td><button class="btn sm mid${d.midia?" on":""}" data-id="${d.id}">${d.midia?"Divulgada":"Não divulgada"}</button></td><td style="white-space:nowrap">${d.s=="c"?"":`<button class="btn sm agb${agora(d)?" on":""}" data-id="${d.id}" title="Marcar que a equipe está nesta obra agora">${agora(d)?"● Agora":"▶ Agora"}</button> `}<button class="btn sm vm" data-id="${d.id}">${d.lat==null?"Marcar no mapa":"Ver no mapa"}</button> <button class="btn sm cc${d.s=="c"?"":" pri"}" data-id="${d.id}">${d.s=="c"?"Reabrir":"Concluir"}</button></td></tr>`).join("")||'<tr><td colspan="8">Nenhum registro. Clique em Importar programação diária.</td></tr>'}</table>`;
+  $("lista").innerHTML=`<table><tr><th><input type="checkbox" id="selAll" title="Marcar ou desmarcar todas as desta lista"></th><th>Serviço</th><th>Local</th><th>Situação</th><th>Fiscal / contato</th><th>Coord. equipe</th><th>Mídia</th><th>Ação</th></tr>${l.slice(0,LCAP).map(d=>`<tr class="cl${d.off?" off":""}" data-id="${d.id}"><td><input type="checkbox" class="sk" data-id="${d.id}"${SEL.has(d.id)?" checked":""}></td><td>${d.off?'<small style="color:var(--am);font-weight:700">desativada</small><br>':""}<b>${esc(d.fn)}</b><br><small>${esc(d.serv)}</small><br><small>${ORIG[d.orig]||""}${d.sol?" · "+esc(d.sol):d.nm?" · "+esc(d.nm):""}${d.nf?" · 📷 "+d.nf:""}</small>${FT[d.id]&&FT[d.id][0]?`<img class="lt" src="${FT[d.id][0]}" alt="Foto do local">`:""}</td><td>${esc(d.r)}<br><small>${d.ref?esc(d.ref)+" · ":""}${esc(d.b)}${d.lat==null?' · <b style="color:#f2b01e">sem local</b>':d.ap?" · aproximado":""}${d.fonteEnd=="chat"?' · <b style="color:#f2b01e">endereço do chat</b>':""}</small>${DUP[d.id]?`<br><small style="color:#f2b01e;font-weight:700">${DUP[d.id]} chamados nesta rua</small>`:""}</td><td><span class="tag" style="background:${S[d.s][1]}">${S[d.s][0]}</span>${late(d)?' <b style="color:#ef5350">atrasada</b>':""}${agora(d)?' <b style="color:#29b6f6">● agora'+(d.agh?" desde "+d.agh:"")+'</b>':""}${d.dias&&d.dias.length>1?`<br><small${longa(d)?' style="color:#f2b01e;font-weight:700"':""}>${longa(d)?"⚠ ":""}${d.dias.length} programações</small>`:""}${d.abert&&d.s!="c"?`<br><small>aberto há ${ida(d)} dias</small>`:""}${d.conc?`<br><small>concluída em ${fd(d.conc)}</small>`:""}</td><td>${esc(d.fis)}<br><small>${esc(d.ct)}</small></td><td>${esc(d.eq)}</td><td><button class="btn sm mid${d.midia?" on":""}" data-id="${d.id}">${d.midia?"Divulgada":"Não divulgada"}</button></td><td style="white-space:nowrap">${d.s=="c"?"":`<button class="btn sm agb${agora(d)?" on":""}" data-id="${d.id}" title="Marcar que a equipe está nesta obra agora">${agora(d)?"● Agora":"▶ Agora"}</button> `}<button class="btn sm vm" data-id="${d.id}">${d.lat==null?"Marcar no mapa":"Ver no mapa"}</button> <button class="btn sm cc${d.s=="c"?"":" pri"}" data-id="${d.id}">${d.s=="c"?"Reabrir":"Concluir"}</button></td></tr>`).join("")||'<tr><td colspan="8">Nenhum registro. Clique em Importar programação diária.</td></tr>'}</table>${l.length>LCAP?`<div style="text-align:center;margin:12px"><button class="btn pri" id="lmore">Mostrar mais (${LCAP} de ${l.length})</button></div>`:""}`;
+  if($("lmore"))$("lmore").onclick=()=>{LCAP+=200;render()};
   const sc=d=>{let s=0;const w=[];if(late(d)){s+=50;w.push("atrasada")}if(d.pri=="a"){s+=30;w.push("prioridade alta")}else if(d.pri=="m")s+=15;if(d.s=="p"){s+=20;w.push("pendente")}else s+=10;if(longa(d)){s+=15;w.push(d.dias.length+" programações em execução")}if(d.abert&&d.s!="c"){const a=ida(d);if(a>=30){s+=15;w.push("aberto há "+a+" dias")}else if(a>=15)s+=8}if(DUP[d.id]){s+=Math.min(24,(DUP[d.id]-1)*8);w.push(DUP[d.id]+" chamados na mesma rua")}return[s,w]};
   const pr=l.filter(d=>d.s!="c").map(d=>{const z=sc(d);return{d,s:z[0],w:z[1]}}).sort((x,y)=>y.s-x.s).slice(0,15);
   $("v-prio").innerHTML=`<h3 style="margin-top:0">Por onde começar</h3><p><small>Ordem sugerida entre as obras não concluídas do filtro atual: atrasadas, prioridade alta, pendentes e em execução há muito tempo vêm primeiro. Defina prazo e prioridade nas obras para a lista ficar mais precisa.</small></p><div class="tw"><table><tr><th>#</th><th>Serviço</th><th>Local</th><th>Motivo</th><th></th></tr>${pr.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.d.fn)}</b><br><small>${esc(x.d.fis)}</small></td><td>${esc(x.d.r)}<br><small>${esc(x.d.b)}</small></td><td>${x.w.join(", ")||"em andamento"}</td><td><button class="btn sm pv" data-id="${x.d.id}">${x.d.lat==null?"Marcar no mapa":"Ver no mapa"}</button> <button class="btn sm cc pri" data-id="${x.d.id}">Concluir</button></td></tr>`).join("")||'<tr><td colspan="5">Nada pendente neste filtro.</td></tr>'}</table></div>`;
@@ -452,6 +458,17 @@ $("bdup").onclick=()=>{dupCalc();const up=[];DA().filter(d=>d.s!="c"&&DUP[d.id])
   if(!confirm(`${gr} locais têm chamados repetidos. Vou subir a prioridade de ${up.length} obras: 4 ou mais chamados no local = ALTA; 2 ou 3 = no mínimo MÉDIA. Continuar?`))return;
   up.forEach(x=>x[0].pri=x[1]);save();render();$("msg").textContent=`Prioridade atualizada em ${up.length} obras (${gr} locais repetidos). Veja em Por onde começar.`};
 $("bFilt").onclick=()=>$("bFilt").nextElementSibling.classList.toggle("open");
+let CEL=[],CEi=0;
+function ceShow(){const d=CEL[CEi];$("ceM").textContent="";
+  if(!d){$("ce").hidden=true;save();render();geoQueue();$("msg").textContent="Endereços completados. Localizando no mapa...";return}
+  $("ceN").textContent=`Obra ${CEi+1} de ${CEL.length} sem local no mapa`;
+  $("ceI").innerHTML=infoHtml(d);$("ceR").value=ptxt(d.r);$("ceB").value=d.b&&d.b!="Sem bairro"?d.b:"";$("ceC").value=d.cep||"";$("ceR").focus()}
+$("bce").onclick=()=>{CEL=DA().filter(d=>d.lat==null).sort((x,y)=>(y.orig=="sm")-(x.orig=="sm")||String(y.abert||"").localeCompare(String(x.abert||"")));CEi=0;if(!CEL.length){$("msg").textContent="Todas as obras já têm local no mapa.";return}$("ce").hidden=false;ceShow()};
+$("ceS").onclick=()=>{const d=CEL[CEi],r=$("ceR").value.trim(),b=$("ceB").value.trim(),c=cepDe("cep "+$("ceC").value)||cepDe($("ceC").value);
+  if(!r&&!b&&!c){$("ceM").textContent="Digite a rua, o bairro ou o CEP (ou clique em Pular).";return}
+  if(r)d.r=r;if(b)d.b=b;if(c){d.cep=c;d.cepT=0}d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.fonteEnd="manual";d.ref=d.ref||"";CEi++;ceShow()};
+$("ceP").onclick=()=>{CEi++;ceShow()};
+$("ceX").onclick=()=>{$("ce").hidden=true;save();render();geoQueue()};
 $("bimp").onclick=()=>$("imp").click();
 $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{
@@ -480,7 +497,7 @@ async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0,cepOk=0;
     $("imp2").textContent=`Localizando no mapa (faltam ${pend()}): ${d.r||d.cep||d.b}...`;
     let cc=null;
     if(d.cep&&!d.cepT){d.cepT=1;cc=await cepBusca(d.cep);if(cc){cepOk++;if(!d.r&&cc.r)d.r=cc.r;if((!d.b||d.b=="Sem bairro")&&cc.b)d.b=cc.b}}
-    const rc=(d.r||"").replace(/\s*\(.*$/,"").replace(/^r\.?\s+/i,"Rua ").replace(/^av\.?\s+/i,"Avenida ").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").replace(/\s*,\s*(lateral|pr[óo]ximo|esquina|perto|em frente|ao lado).*$/i,"").replace(/\s+(esquina|esq\.?|cruzamento|cruz\.?)\s.*$/i,"").trim(),qs=[];
+    const rc=(d.r||"").replace(/\s*\(.*$/,"").replace(/^r\.?\s+/i,"Rua ").replace(/^av\.?\s+/i,"Avenida ").replace(/\s+(q|n|nº|n°|numero|número|casa|lote|lt|quadra|qd)\s.*$/i,"").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").replace(/\s*,\s*(lateral|pr[óo]ximo|esquina|perto|em frente|ao lado).*$/i,"").replace(/\s+(esquina|esq\.?|cruzamento|cruz\.?)\s.*$/i,"").trim(),qs=[];
     const bb=d.b&&d.b!="Sem bairro"?d.b:"",rua=/[a-zà-ú]{3}/i.test(rc)&&(d.orig!="pr"||/^(av|rua|r\.|travessa|estrada|alameda|rodovia)/i.test(rc));
     if(rua){qs.push(`${rc}, ${bb?bb+", ":""}Cuiabá, MT`);if(bb)qs.push(`${rc}, Cuiabá, MT`)}
     const nStreet=qs.length;if(bb)qs.push(`${bb}, Cuiabá, MT`);
@@ -491,13 +508,14 @@ async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0,cepOk=0;
     else if(cepPonto){d.lat=cc.lat;d.lng=cc.lng;d.ap=1;d.lq="cep";ok++}
     else if(hit){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="bairro";ok++}
     else{d.gt=1;nao++}
-    save();render()}
+    if((ok+nao)%10==0)save();renderSoon()}
+  save();
   gq=false;$("imp2").textContent="";fit();render();
   if(falhou)$("msg").textContent="Não consegui consultar o serviço de endereços ("+falhou+"). Verifique a internet e clique em \"Localizar pendentes\".";
   else if(ok+nao)$("msg").textContent=`Localização concluída: ${ok} pontos no mapa${cepOk?" ("+cepOk+" CEPs consultados)":""}, ${nao} sem endereço encontrado.`}
 setTimeout(()=>{if(DB.some(fora))geoQueue()},2500);
 $("bgeo")&&($("bgeo").onclick=()=>{DB.forEach(d=>{if(d.lat==null&&d.gt&&(d.r||d.cep||(d.b&&d.b!="Sem bairro")))d.gt=0});geoQueue()});
-["fT","fS","fB","fF","fM","fA","fO","fL","fV"].forEach(i=>$(i).onchange=()=>{sel=null;render();if(MAP&&!$("v-mapa").hidden)try{fit()}catch(e){}});$("fQ").oninput=()=>{sel=null;render()};$("pronta").onclick=()=>{$("fS").value="c";$("fM").value="n";render()};
+["fT","fS","fB","fF","fM","fA","fO","fL","fV"].forEach(i=>$(i).onchange=()=>{sel=null;LCAP=120;render();if(MAP&&!$("v-mapa").hidden)try{fit()}catch(e){}});$("fQ").oninput=()=>{sel=null;LCAP=120;render()};$("pronta").onclick=()=>{$("fS").value="c";$("fM").value="n";render()};
 $("clr").onclick=()=>{["fT","fS","fB","fF","fM","fA","fO","fL","fQ","fV"].forEach(i=>$(i).value="");render()};
 function show(v){const c=v=="cfg",m=v=="mapa";$("v-top").hidden=c;$("v-painel").hidden=v!="painel";$("v-prio").hidden=v!="prio";$("v-os").hidden=v!="os";$("v-ind").hidden=v!="ind";$("v-mapa").hidden=!m;$("v-cfg").hidden=!c;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));if(m){if(!MAP)initMap();else MAP.invalidateSize();render()}if(v=="os"||v=="ind")render()}
 document.querySelectorAll("nav a").forEach(a=>{a.onclick=()=>show(a.dataset.v);a.onkeydown=e=>{if(e.key=="Enter")show(a.dataset.v)}});
@@ -508,7 +526,17 @@ function csv(){const h="Função;Descrição;Rua;Bairro;Situação;Prioridade;Pr
   const rows=DB.map(d=>[d.fn,d.serv,d.r,d.b,S[d.s][0],PR[d.pri]||"",fd(d.prazo),d.eq,d.fis,d.ct,d.custo,d.midia?"Sim":"Não",fd(d.ult),fd(d.conc),ORIG[d.orig]||"",d.sol,d.prot,fd(d.abert),d.lat,d.lng,d.lat==null?"":`https://www.google.com/maps?q=${d.lat},${d.lng}`,locOrigem(d).t,d.ref||""].map(q).join(";"));
   baixar("\ufeff"+h+"\n"+rows.join("\n"),"text/csv","ocorrencias.csv")}
 $("csv").onclick=csv;$("csv2").onclick=csv;$("pr2").onclick=()=>window.print();
-$("wipe").onclick=()=>{if($("wipe").dataset.c){DB=[];sel=null;save();render();$("wipe").textContent="Apagar todos os dados";delete $("wipe").dataset.c}else{$("wipe").dataset.c=1;$("wipe").textContent="Clique de novo para confirmar"}};
+$("wipe").onclick=async()=>{
+  if(!$("wipe").dataset.c){$("wipe").dataset.c=1;$("wipe").textContent="Clique de novo para confirmar";return}
+  delete $("wipe").dataset.c;$("wipe").textContent="Apagar todos os dados";let nuvem=false;
+  if(SB&&SES&&confirm("Você está conectado à nuvem. Apagar TAMBÉM as obras da NUVEM e dos aparelhos do secretário e do adjunto? Não dá para desfazer. (Cancelar = apaga só neste aparelho, e as obras voltam da nuvem.)")){
+    try{const U=SB.url+"/rest/v1/obras_cuiaba",H={apikey:SB.key,Authorization:"Bearer "+await sbTok(),"Content-Type":"application/json"};
+      let r=await fetch(U+"?id=neq.__reset__",{method:"DELETE",headers:H});if(!r.ok)throw new Error("erro "+r.status);
+      const T=Date.now();r=await fetch(U,{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify([{id:"__reset__",dados:{reset:1},atualizado:T}])});if(!r.ok)throw new Error("erro "+r.status);
+      RESET=T;try{localStorage.setItem("cb_reset",String(T))}catch(e){}nuvem=true}
+    catch(e){$("msg").textContent="Não consegui apagar na nuvem ("+e.message+"). Nada foi apagado. Se for erro 403, rode no Supabase: grant delete on table public.obras_cuiaba to authenticated;";return}}
+  DB=[];TOMB=[];sel=null;Object.keys(SNAP).forEach(k=>delete SNAP[k]);Object.keys(FT).forEach(k=>ftSet(k,[]));persist();render();
+  $("msg").textContent=nuvem?"Tudo apagado, neste aparelho e na nuvem. O secretário e o adjunto ficam zerados quando abrirem o programa.":"Apagado só neste aparelho."+(SB?" A nuvem não foi apagada: as obras voltam na próxima sincronização.":"")};
 /* slides */
 const bars=(kf,names,L)=>names.map(n=>{const l=(L||DB).filter(d=>kf(d)==n[0]),t=l.length||1;return`<div class="hb"><span>${esc(n[1])}</span><div class="tr">${["c","a","p"].map(k=>`<i style="width:${cnt(l,k)/t*100}%;background:${S[k][1]}"></i>`).join("")}</div><span>${Math.round(cnt(l,"c")/t*100)}%</span></div>`}).join("");
 function slides(){
@@ -575,7 +603,8 @@ async function syncNuvem(){if(!SB)return;
     H={apikey:SB.key,Authorization:"Bearer "+await sbTok(),"Content-Type":"application/json"};
     const meta=[];for(let off=0;;off+=1000){const r=await fetch(U+"?select=id,atualizado&order=id.asc&limit=1000&offset="+off,{headers:H});if(!r.ok)throw new Error("erro "+r.status);const a=await r.json();meta.push(...a);if(a.length<1000)break}
     const rm={};let ch=0;meta.forEach(x=>{rm[String(x.id)]=x});
-    const falta=meta.filter(x=>{const id=String(x.id),loc=DB.find(d=>String(d.id)==id),tb=TOMB.find(z=>String(z.id)==id),lu=loc?(loc.u||0):tb?tb.u:0;return +x.atualizado>lu}).map(x=>String(x.id)),rem=[];
+    {const rs=rm["__reset__"];if(rs&&+rs.atualizado>RESET){RESET=+rs.atualizado;try{localStorage.setItem("cb_reset",String(RESET))}catch(e){}DB=[];TOMB=[];Object.keys(SNAP).forEach(k=>delete SNAP[k]);Object.keys(FT).forEach(k=>delete FT[k]);ch++}}
+    const falta=meta.filter(x=>{const id=String(x.id),loc=DB.find(d=>String(d.id)==id),tb=TOMB.find(z=>String(z.id)==id),lu=loc?(loc.u||0):tb?tb.u:0;return String(x.id)!="__reset__"&&+x.atualizado>lu}).map(x=>String(x.id)),rem=[];
     const cks=[];for(let i=0;i<falta.length;i+=80)cks.push(falta.slice(i,i+80));
     for(let i=0;i<cks.length;i+=4){(await Promise.all(cks.slice(i,i+4).map(async c=>{const w=await fetch(U+"?select=id,dados,atualizado&id=in.("+c.map(x=>'"'+x+'"').join(",")+")",{headers:H});if(!w.ok)throw new Error("erro "+w.status);return w.json()}))).forEach(a=>rem.push(...a))}
     $("syncSt").textContent="Sincronizando... ("+rem.length+" recebidas)";

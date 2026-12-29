@@ -142,3 +142,22 @@ NOVIDADES (CEP, repetidos, busca, celular)
 - Aba Mapa: a caixa de busca procura primeiro nas SUAS obras (rua, bairro, protocolo).
 - Celular: menu fixo embaixo e botao "Filtros e busca".
 - Filtro Solicitante: Só vereadores / Só moradores / Minhas solicitacoes.
+
+
+=====================================================================
+APAGAR TUDO / COMECAR DO ZERO (com nuvem)
+=====================================================================
+Configuracoes > "Apagar todos os dados" (clique 2 vezes). Se voce estiver conectado
+a nuvem, o programa pergunta se quer apagar TAMBEM na nuvem. Se sim, as obras somem
+da nuvem e do secretario/adjunto na proxima vez que abrirem. Se voce apagar so no
+aparelho, a nuvem devolve tudo na proxima sincronizacao (era isso que acontecia).
+Para poder apagar na nuvem, o Supabase precisa deste SQL (rode uma vez):
+  grant select, insert, update, delete on table public.obras_cuiaba to authenticated;
+
+=====================================================================
+ENDERECOS DOS CHAMADOS
+=====================================================================
+O relatorio do Smart so traz a ULTIMA mensagem de cada chamado, e a maioria nao tem
+endereco. Para completar: (1) "Importar prints de chamados" (le o formulario e o chat);
+(2) "Completar endereços": fila que mostra cada chamado sem local e voce digita rua,
+bairro ou CEP; (3) CEP no chat/formulario e consultado automaticamente.
