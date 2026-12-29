@@ -55,6 +55,9 @@ small{color:var(--mu)}.th{width:100%;border-radius:6px;margin-top:4px}
 .sf{display:flex;align-items:center;gap:12px;padding:12px 5vw;border-top:1px solid #24352f}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}.main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.ba{grid-template-columns:1fr}}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}main{min-width:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav{position:fixed!important;left:0;right:0;bottom:0;z-index:800;background:var(--sf);border-top:1px solid var(--bd);flex-wrap:nowrap!important;overflow-x:auto;padding:6px 8px;gap:6px;margin:0}nav a{flex:0 0 auto;white-space:nowrap;padding:10px 14px}body{padding-bottom:70px}
+#lista table,#lista tbody,#lista tr,#lista td{display:block;width:100%}#lista tr:first-child{display:none}#lista tr{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:10px}#lista td{border:0;padding:3px 0}.bar:not(.open){display:none}#bFilt{display:inline-block!important}.kpi{padding:8px}.hero p:nth-of-type(1){display:none}}
+#bFilt{display:none}
 @media(max-width:700px){#piL table,#piL tbody,#piL tr,#piL td{display:block;width:100%}#piL tr:first-child{display:none}#piL tr{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:10px}#piL td{border:0;padding:4px 0}#piL td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mu)}#piL input[type=text]{min-width:0!important;width:100%}select,input,textarea{font-size:16px}header{padding:6px 10px}.btn{font-size:14px}header img{height:42px}.wrap{padding:10px;gap:12px}#map{height:62vh}.hero h1{font-size:22px}.btn{padding:8px 10px}.kpi b{font-size:22px}}
 html{-webkit-text-size-adjust:100%}.btn{touch-action:manipulation}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -129,15 +132,16 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
     <section class="hero"><h1>Painel de Obras e Ocorrências</h1><p>Importe a programação diária, filtre e escolha por onde começar usando as abas Por onde começar e Mapa.</p><p id="msg" style="color:var(--am)"></p></section>
     <div id="v-top">
       <div class="kpis" id="kpis"></div>
+      <button class="btn sm" id="bFilt" style="margin:6px 0">Filtros e busca</button>
       <div class="bar">
         <label>Buscar<input type="text" id="fQ" placeholder="rua, bairro, serviço, fiscal, nome"></label><label>Serviço<select id="fT"></select></label>
         <label>Situação<select id="fS"></select></label>
         <label>Bairro<select id="fB"></select></label><label>Fiscal<select id="fF"></select></label><label>Origem<select id="fO"></select></label><label>Solicitante<select id="fL"></select></label>
-        <label>Mídia (Instagram)<select id="fM"><option value="">Todas</option><option value="s">Divulgadas</option><option value="n">Não divulgadas</option></select></label><label>Alertas<select id="fA"><option value="">Todos</option><option value="l">Atrasadas</option><option value="e">Em execução há muito tempo</option><option value="s">Sem local no mapa</option><option value="g">Acontecendo agora</option></select></label><label>Mostrar<select id="fV"><option value="">Obras ativas</option><option value="x">Obras desativadas</option><option value="t">Todas</option></select></label>
+        <label>Mídia (Instagram)<select id="fM"><option value="">Todas</option><option value="s">Divulgadas</option><option value="n">Não divulgadas</option></select></label><label>Alertas<select id="fA"><option value="">Todos</option><option value="r">Chamados repetidos no mesmo local</option><option value="l">Atrasadas</option><option value="e">Em execução há muito tempo</option><option value="s">Sem local no mapa</option><option value="g">Acontecendo agora</option></select></label><label>Mostrar<select id="fV"><option value="">Obras ativas</option><option value="x">Obras desativadas</option><option value="t">Todas</option></select></label>
         <button class="btn" id="clr">Limpar filtros</button><button class="btn" id="pronta">Prontas para divulgar</button><button class="btn" id="minhas">Minhas solicitações</button>
       </div></div>
       <div id="v-painel"><div class="card" id="v-lista">
-        <div class="row noprint" style="margin-top:0"><button class="btn pri" id="bimp">Importar programação diária (.xlsx)</button><input type="file" id="imp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bsm">Importar chamados Cuiabá Smart</button><button class="btn" id="bpc">Colar chamado</button><button class="btn" id="bpi">Importar prints de chamados</button><button class="btn" id="bfm">Importar respostas do formulário</button><button class="btn" id="bgeo">Localizar pendentes</button><input type="file" id="imf" accept=".xlsx,.xls,.csv" hidden><input type="file" id="ims" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="csv2">Exportar CSV</button><button class="btn" id="pr2">Imprimir ou PDF</button><span id="imp2" style="color:var(--am)"></span></div>
+        <div class="row noprint" style="margin-top:0"><button class="btn pri" id="bimp">Importar programação diária (.xlsx)</button><input type="file" id="imp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bsm">Importar chamados Cuiabá Smart</button><button class="btn" id="bpc">Colar chamado</button><button class="btn" id="bpi">Importar prints de chamados</button><button class="btn" id="bfm">Importar respostas do formulário</button><button class="btn" id="bgeo">Localizar pendentes</button><button class="btn" id="bdup" title="Sobe a prioridade das obras que têm vários chamados no mesmo local">Prioridade pelos repetidos</button><input type="file" id="imf" accept=".xlsx,.xls,.csv" hidden><input type="file" id="ims" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="csv2">Exportar CSV</button><button class="btn" id="pr2">Imprimir ou PDF</button><span id="imp2" style="color:var(--am)"></span></div>
         <div class="row noprint" id="bulk" style="margin:8px 0"><button class="btn sm" id="bAll" title="Marca todas as obras que aparecem na lista agora (respeita os filtros)">Selecionar todas desta lista</button><button class="btn sm" id="bPend">Selecionar só as pendentes</button><button class="btn sm" id="bNone">Limpar seleção</button><span id="bCnt" style="color:var(--mu)"></span><button class="btn sm" id="bOff">Desativar selecionadas</button><button class="btn sm pri" id="bOn">Ativar selecionadas</button><button class="btn sm" id="bOffP" title="Esconde todas as pendentes para recomeçar do zero">Desativar todas as pendentes</button></div>
         <div class="tw" id="lista"></div>
       </div></div>
@@ -147,9 +151,10 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
       <div id="v-mapa" class="main" hidden>
         <div class="card">
           <div class="row" style="margin-top:0"><input type="text" id="busca" placeholder="Buscar endereço em Cuiabá" style="flex:1;min-width:180px"><button class="btn sm" id="bb">Buscar</button><button class="btn sm" id="gps">Usar minha localização</button></div>
+          <div id="busR" class="noprint"></div>
           <div id="mapInfo" class="info"></div>
           <div id="map">Carregando o mapa...</div>
-          <div class="leg"><span><i class="dot" style="background:var(--rd)"></i>Pendente</span><span><i class="dot" style="background:var(--am)"></i>Em andamento</span><span><i class="dot" style="background:var(--ok)"></i>Concluído</span><span>Contorno preto = atrasada</span><span id="leg2">Sigla no ponto = serviço</span><span>Nomes das ruas aparecem ao aproximar</span></div>
+          <div class="leg"><span><i class="dot" style="background:var(--rd)"></i>Pendente</span><span><i class="dot" style="background:var(--am)"></i>Em andamento</span><span><i class="dot" style="background:var(--ok)"></i>Concluído</span><span>Contorno preto = atrasada</span><span id="leg2" style="display:flex;flex-wrap:wrap;gap:4px 0">O desenho no ponto mostra o tipo de serviço</span><span>Nomes das ruas aparecem ao aproximar</span></div>
         </div>
         <aside class="card panel" id="panel"></aside>
       </div>
@@ -251,6 +256,7 @@ function parseSmart(rows){
   const H=rows[hi].map(nz),ex=k=>H.findIndex(h=>h==k),cP=ex("protocolo"),cA=ex("assunto"),cR=(()=>{let i=ex("requerente");if(i<0)i=H.findIndex(h=>h.includes("requerente")||h.includes("solicitante")||h=="nome"||h=="cidadao"||h=="munícipe"||h=="municipe");return i})(),cS=ex("status"),cD=ex("data de abertura"),cH=ex("hora de abertura"),cU=H.findIndex(h=>h.includes("ultimo tramite")),cM=ex("ultima mensagem"),cMP=ex("ultima mensagem enviada por");
   return rows.slice(hi+1).filter(r=>String(r[cP]||"").trim()).map(r=>({prot:String(r[cP]).trim(),assunto:String(r[cA]||"").replace(/\s*-\s*$/,"").trim(),req:String(r[cR]||""),st:String(r[cS]||""),ab:parseDt(r[cD]),hr:String(r[cH]==null?"":r[cH]).trim().slice(0,5),ut:parseDt(r[cU]),um:cM<0?"":String(r[cM]||""),ump:cMP<0?"":nz(r[cMP])}));
 }
+function cepDe(s){s=String(s||"");const m=s.match(/\bcep\W{0,3}(\d{2}\.?\d{3})\s?-?\s?(\d{3})\b/i)||s.match(/\b(78\d{3})\s?-\s?(\d{3})\b/)||s.match(/\b(78\d{3})(\d{3})\b/);return m?m[1].replace(".","")+m[2]:""}
 function parseChamado(txt){
   const L=String(txt).replace(/\r/g,"").split("\n").map(s=>s.trim()),full=L.join("\n");
   const prot=(full.match(/\b(20\d{16,18})\b/)||[])[1]||"";
@@ -268,7 +274,7 @@ function parseChamado(txt){
     for(let j=i+1;j<B.length&&(multi||!out.length);j++){if(lab(B[j]))break;let x=B[j];if(!x||junk(x))continue;if(part&&out.length==(rest?1:0)&&/^solicita/.test(nz(x)))x=x.replace(/^\S+\s*/,"");if(x)out.push(x)}
     return out.join(" ")}return""};
   const ih=L.findIndex(l=>/historico de interac/.test(nz(l))),chat=ih<0?null:endChat(L.slice(ih+1).filter(x=>x&&!junk(x)).join(" "));
-  return{prot,chat,ab:dt.ab,hr:dt.hr,assunto:cut(grab("ass")).replace(/\s*-\s*$/,""),req:cut(grab("nome")),end:cut(grab("end")),ref:cut(grab("ref")),desc:grab("desc",true)};
+  return{prot,chat,cep:cepDe(full),ab:dt.ab,hr:dt.hr,assunto:cut(grab("ass")).replace(/\s*-\s*$/,""),req:cut(grab("nome")),end:cut(grab("end")),ref:cut(grab("ref")),desc:grab("desc",true)};
 }
 /*/P*/
 const AB={"Limpeza de BL":"BL","Tapa-buraco":"TB","Massa fria":"MA","Patrolamento":"PA","Dreno profundo":"DP","Capa asfáltica":"CA","Meio-fio e sarjeta":"MF","Calçada":"CL","Travessia e ponte":"TR","Muro":"MU","Manutenção de bueiros":"MB","Drenagem":"DR","Pavimentação":"PV"};
@@ -293,10 +299,11 @@ const FONTE=d=>d.fonteEnd=="chat"?"no chat do chamado":d.fonteEnd=="form"?"no fo
 function locOrigem(d){
   if(d.lat==null)return{n:0,t:"Sem localização: não aparece no mapa"+((d.r||(d.b&&d.b!="Sem bairro"))?" (há endereço escrito, ainda não localizado)":" (endereço não informado)")};
   if(!d.ap)return{n:3,t:"Marcado à mão no mapa ou pelo GPS"};
+  if(d.lq=="cep")return{n:2,t:"Pelo CEP "+d.cep+" informado "+FONTE(d)+" (aproximado, nível da rua)"};
   if(d.lq=="bairro")return{n:1,t:"Só o bairro: o ponto está no centro do bairro e NÃO é o local da obra"};
   return{n:2,t:"Pelo nome da rua escrito "+FONTE(d)+" (aproximado)"}}
 function infoHtml(d,semTitulo){const o=locOrigem(d),end=[d.r,d.b&&d.b!="Sem bairro"?d.b:""].filter(Boolean).join(" · ");
-  return `<div class="info">${semTitulo?"":`<b>${esc(d.fn)}</b><br>`}${d.prot?`Protocolo: <b>${esc(d.prot)}</b><br>`:""}Serviço: ${esc(d.fn)} · ${S[d.s][0]}${d.abert?" · aberto em "+fd(d.abert):""}<br>Endereço: ${esc(end||"não informado")}${d.ref?`<br>${d.fonteEnd=="chat"?"Mensagem do morador no chat":"Referência"}: <i>${esc(d.ref)}</i>`:""}${d.desc?`<br>Descrição do morador: ${esc(d.desc)}`:""}<br><span class="lq${o.n}">Localização: ${o.t}</span></div>`}
+  return `<div class="info">${semTitulo?"":`<b>${esc(d.fn)}</b><br>`}${d.prot?`Protocolo: <b>${esc(d.prot)}</b><br>`:""}Serviço: ${esc(d.fn)} · ${S[d.s][0]}${d.abert?" · aberto em "+fd(d.abert):""}<br>Endereço: ${esc(end||"não informado")}${d.ref?`<br>${d.fonteEnd=="chat"?"Mensagem do morador no chat":"Referência"}: <i>${esc(d.ref)}</i>`:""}${d.desc?`<br>Descrição do morador: ${esc(d.desc)}`:""}${DUP[d.id]?`<br><b style="color:#f2b01e">${DUP[d.id]} chamados abertos neste mesmo local</b>`:""}<br><span class="lq${o.n}">Localização: ${o.t}</span></div>`}
 let POPX=null,REDR=false,LASTSEL=null;
 function mapInfo(){const l=flt(),com=l.filter(d=>d.lat!=null),sem=l.length-com.length,c=n=>com.filter(d=>locOrigem(d).n==n).length;
   $("mapInfo").innerHTML=`<b>${com.length}</b> de ${l.length} obras estão no mapa: ${c(2)} pelo nome da rua (aproximado), ${c(1)} só pelo bairro, ${c(3)} marcadas à mão. <b style="color:#f2b01e">${sem} sem localização</b> (não aparecem no mapa). <button class="btn sm" id="miSem">Ver as sem localização</button> <button class="btn sm" id="miCsv">Exportar pontos (CSV)</button><br><small>O Cuiabá Smart não informa coordenadas: o local vem do endereço escrito (programação, chat do chamado ou formulário). Clique num ponto para ver protocolo, serviço, chat e como ele foi localizado.</small>`;
@@ -329,11 +336,11 @@ function save(){DB.forEach(d=>{const j=ser(d);if(SNAP[d.id]!==j){d.u=Date.now();
 const sum=l=>l.reduce((a,d)=>a+(+d.custo||0),0);
 const cnt=(l,k)=>l.filter(d=>d.s==k).length;
 function opts(id,list,all){const v=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+list.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("");$(id).value=v}
-function flt(){const t=$("fT").value,s=$("fS").value,b=$("fB").value,m=$("fM").value,f=$("fF").value,a=$("fA").value,o=$("fO").value,sl=$("fL").value,v=$("fV").value,q=nz($("fQ").value);return DB.filter(d=>(!t||d.fn==t)&&(!s||d.s==s)&&(!b||d.b==b)&&(!f||d.fis==f)&&(!o||d.orig==o)&&(!sl||d.sol==sl)&&(!m||(m=="s")==!!d.midia)&&(v=="t"||(v=="x"?!!d.off:!d.off))&&(!a||(a=="g"&&agora(d))||(a=="l"&&late(d))||(a=="e"&&longa(d))||(a=="s"&&d.lat==null))&&(!q||nz([d.fn,d.serv,d.r,d.b,d.fis,d.eq,d.sol,d.nm].join(" ")).includes(q)))}
+function flt(){const t=$("fT").value,s=$("fS").value,b=$("fB").value,m=$("fM").value,f=$("fF").value,a=$("fA").value,o=$("fO").value,sl=$("fL").value,v=$("fV").value,q=nz($("fQ").value);return DB.filter(d=>(!t||d.fn==t)&&(!s||d.s==s)&&(!b||d.b==b)&&(!f||d.fis==f)&&(!o||d.orig==o)&&(!sl||(sl=="__v"?d.orig=="ve":sl=="__m"?d.orig=="sm":sl=="__e"?d.orig=="me":d.sol==sl))&&(!m||(m=="s")==!!d.midia)&&(v=="t"||(v=="x"?!!d.off:!d.off))&&(!a||(a=="g"&&agora(d))||(a=="l"&&late(d))||(a=="e"&&longa(d))||(a=="s"&&d.lat==null)||(a=="r"&&DUP[d.id]))&&(!q||nz([d.fn,d.serv,d.r,d.b,d.fis,d.eq,d.sol,d.nm].join(" ")).includes(q)))}
 function render(){
   if($("nomSt")&&typeof NOM!="undefined")nomUi();
-  const fns=[...new Set(DB.map(d=>d.fn))].sort();opts("fT",fns.map(x=>[x,x]),"Todos os serviços");opts("fO",Object.keys(ORIG).map(k=>[k,ORIG[k]]),"Todas as origens");opts("fL",[...new Set(DB.map(d=>d.sol).filter(Boolean))].sort().map(x=>[x,x]),"Todos os solicitantes");opts("fF",[...new Set(DB.map(d=>d.fis).filter(Boolean))].sort().map(x=>[x,x]),"Todos os fiscais");$("fnl").innerHTML=fns.map(x=>`<option value="${esc(x)}">`).join("");opts("fS",Object.keys(S).map(k=>[k,S[k][0]]),"Todas as situações");
-  opts("fB",[...new Set(DB.map(d=>d.b).filter(Boolean))].sort().map(b=>[b,b]),"Todos os bairros");
+  const fns=[...new Set(DB.map(d=>d.fn))].sort();opts("fT",fns.map(x=>[x,x]),"Todos os serviços");opts("fO",Object.keys(ORIG).map(k=>[k,ORIG[k]]),"Todas as origens");opts("fL",[["__v","Só vereadores"],["__m","Só moradores (Smart)"],["__e","Minhas solicitações"]].concat([...new Set(DB.map(d=>d.sol).filter(Boolean))].sort().map(x=>[x,x])),"Todos os solicitantes");opts("fF",[...new Set(DB.map(d=>d.fis).filter(Boolean))].sort().map(x=>[x,x]),"Todos os fiscais");$("fnl").innerHTML=fns.map(x=>`<option value="${esc(x)}">`).join("");opts("fS",Object.keys(S).map(k=>[k,S[k][0]]),"Todas as situações");
+  {const cb={};DB.forEach(d=>{if(d.b)cb[d.b]=(cb[d.b]||0)+1});opts("fB",Object.keys(cb).sort((x,y)=>x.localeCompare(y,"pt-BR")).map(b=>[b,b+" ("+cb[b]+")"]),"Todos os bairros")}
   dupCalc();const l=flt(),n=l.length,pc=n?Math.round(cnt(l,"c")/n*100):0,sl=DA().filter(d=>d.lat==null).length;
   $("kpis").innerHTML=[["Total no filtro",n,"#1fb97f"],["Pendentes",cnt(l,"p"),S.p[1]],["Em andamento",cnt(l,"a"),S.a[1]],["Concluídos",`${cnt(l,"c")} (${pc}%)`,S.c[1]],["Atrasadas",l.filter(late).length,"#fff"],["Divulgadas no Instagram",`${l.filter(d=>d.midia).length} de ${n}`,"#c13584"]].map(k=>`<div class="kpi" style="--c:${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
   $("lista").innerHTML=`<table><tr><th><input type="checkbox" id="selAll" title="Marcar ou desmarcar todas as desta lista"></th><th>Serviço</th><th>Local</th><th>Situação</th><th>Fiscal / contato</th><th>Coord. equipe</th><th>Mídia</th><th>Ação</th></tr>${l.map(d=>`<tr class="cl${d.off?" off":""}" data-id="${d.id}"><td><input type="checkbox" class="sk" data-id="${d.id}"${SEL.has(d.id)?" checked":""}></td><td>${d.off?'<small style="color:var(--am);font-weight:700">desativada</small><br>':""}<b>${esc(d.fn)}</b><br><small>${esc(d.serv)}</small><br><small>${ORIG[d.orig]||""}${d.sol?" · "+esc(d.sol):d.nm?" · "+esc(d.nm):""}${d.nf?" · 📷 "+d.nf:""}</small>${FT[d.id]&&FT[d.id][0]?`<img class="lt" src="${FT[d.id][0]}" alt="Foto do local">`:""}</td><td>${esc(d.r)}<br><small>${d.ref?esc(d.ref)+" · ":""}${esc(d.b)}${d.lat==null?' · <b style="color:#f2b01e">sem local</b>':d.ap?" · aproximado":""}${d.fonteEnd=="chat"?' · <b style="color:#f2b01e">endereço do chat</b>':""}</small>${DUP[d.id]?`<br><small style="color:#f2b01e;font-weight:700">${DUP[d.id]} chamados nesta rua</small>`:""}</td><td><span class="tag" style="background:${S[d.s][1]}">${S[d.s][0]}</span>${late(d)?' <b style="color:#ef5350">atrasada</b>':""}${agora(d)?' <b style="color:#29b6f6">● agora'+(d.agh?" desde "+d.agh:"")+'</b>':""}${d.dias&&d.dias.length>1?`<br><small${longa(d)?' style="color:#f2b01e;font-weight:700"':""}>${longa(d)?"⚠ ":""}${d.dias.length} programações</small>`:""}${d.abert&&d.s!="c"?`<br><small>aberto há ${ida(d)} dias</small>`:""}${d.conc?`<br><small>concluída em ${fd(d.conc)}</small>`:""}</td><td>${esc(d.fis)}<br><small>${esc(d.ct)}</small></td><td>${esc(d.eq)}</td><td><button class="btn sm mid${d.midia?" on":""}" data-id="${d.id}">${d.midia?"Divulgada":"Não divulgada"}</button></td><td style="white-space:nowrap">${d.s=="c"?"":`<button class="btn sm agb${agora(d)?" on":""}" data-id="${d.id}" title="Marcar que a equipe está nesta obra agora">${agora(d)?"● Agora":"▶ Agora"}</button> `}<button class="btn sm vm" data-id="${d.id}">${d.lat==null?"Marcar no mapa":"Ver no mapa"}</button> <button class="btn sm cc${d.s=="c"?"":" pri"}" data-id="${d.id}">${d.s=="c"?"Reabrir":"Concluir"}</button></td></tr>`).join("")||'<tr><td colspan="8">Nenhum registro. Clique em Importar programação diária.</td></tr>'}</table>`;
@@ -349,15 +356,19 @@ function render(){
   document.querySelectorAll(".sk").forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{c.checked?SEL.add(+c.dataset.id):SEL.delete(+c.dataset.id);bulkUi()}});
   if($("selAll")){const nSel=l.filter(d=>SEL.has(d.id)).length;$("selAll").checked=l.length>0&&nSel==l.length;$("selAll").indeterminate=nSel>0&&nSel<l.length;$("selAll").onchange=()=>{l.forEach(d=>$("selAll").checked?SEL.add(d.id):SEL.delete(d.id));render()}}
   bulkUi();mapInfo();
-  $("leg2").textContent=[...new Set(flt().filter(d=>d.lat!=null).map(d=>d.fn))].sort().map(f=>abv(f)+" = "+f).join(" · ")||"Sigla no ponto = serviço";
+  $("leg2").innerHTML=[...new Set(flt().filter(d=>d.lat!=null).map(d=>d.fn))].sort().map(f=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><i style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#4b5a54;border:2px solid #fff;align-items:center;justify-content:center;box-sizing:border-box">${icoSvg(f,13)}</i>${esc(f)}</span>`).join("")||"O desenho no ponto mostra o tipo de serviço";
   if(sl)$("imp2").textContent=gq?$("imp2").textContent:`${sl} sem local no mapa`;
   drawMarkers();panel();renderOS();renderInd();
 }
+const ICO={bur:'<ellipse cx="12" cy="15" rx="8" ry="3.8"/><path d="M5.5 10.5l2.2 1.6M12 7.5v3.2M18.5 10.5l-2.2 1.6"/>',bue:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',dre:'<path d="M12 3c3.2 4.2 5.2 6.8 5.2 9.7a5.2 5.2 0 0 1-10.4 0C6.8 9.8 8.8 7.2 12 3z"/>',pat:'<path d="M3 16.500h18M5.5 16.500l1.8-6h6.500l3 6M13.8 10.500V6.500h3.2"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>',pav:'<path d="M8.5 3L4 21M15.5 3L20 21M12 5v3M12 11v3M12 17v3"/>',mf:'<path d="M3 20h18M3 15.500h7V10h11M3 11h4"/>',cal:'<circle cx="12" cy="5" r="2"/><path d="M12 8.500v5.500M8.5 21l3.5-7 3.5 7M7.5 11.500L12 9.500l4.5 2"/>',pon:'<path d="M3 18h18M5 18v-4a7 7 0 0 1 14 0v4M9.5 18v-7M14.5 18v-7M12 18V8"/>',mur:'<rect x="3" y="6" width="18" height="12"/><path d="M3 10h18M3 14h18M9 6v4M15 10v4M9 14v4"/>',ref:'<path d="M14.5 5.500a4 4 0 0 0 4.8 4.800l-9.3 9.300a2.1 2.1 0 0 1-3-3l9.3-9.300z"/>',sin:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.500M12 17.200v.4"/>',equ:'<path d="M12 4l4.5 14h-9zM9.2 12h5.600M8.2 15.500h7.600M5 20h14"/>',out:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16.200v.4"/>'};
+const icoK=fn=>{const x=nz(fn);return /buraco|tapa|massa/.test(x)?"bur":/bueiro|limpeza|boca de lobo/.test(x)?"bue":/drenag|dreno|alagament/.test(x)?"dre":/patrol/.test(x)?"pat":/pavim|capa|recap/.test(x)?"pav":/meio|sarjeta/.test(x)?"mf":/calc/.test(x)?"cal":/ponte|travess/.test(x)?"pon":/muro/.test(x)?"mur":/reform/.test(x)?"ref":/sinaliz/.test(x)?"sin":/equip|abandon/.test(x)?"equ":"out"};
+const icoSvg=(fn,px)=>`<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${ICO[icoK(fn)]}</svg>`;
 function drawMarkers(){
   REDR=true;MK.forEach(m=>m.remove());MK=[];if(DM){DM.remove();DM=null}REDR=false;
   if(!MAP)return;const z=MAP.getZoom();if(sel!==LASTSEL){POPX=null;LASTSEL=sel}
-  const ic=(t,fill,ring,sz)=>L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${fill};border:${ring[1]}px ${ring[2]||"solid"} ${ring[0]};color:#fff;font:800 12px/${sz-2*ring[1]}px sans-serif;text-align:center">${t}</div>`});
-  flt().filter(d=>d.lat!=null).forEach(d=>{const sz=sel==d.id?36:28,m=L.marker([d.lat,d.lng],{icon:ic(abv(d.fn),S[d.s][1],(late(d)?["#000",4]:["#fff",2]).concat(d.ap&&d.lq=="bairro"?"dashed":"solid"),sz),title:`${d.fn}${d.prot?" · "+d.prot:""} – ${d.r||d.b}`}).addTo(MAP);
+  const ic=(t,fill,ring,sz)=>L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${fill};border:${ring[1]}px ${ring[2]||"solid"} ${ring[0]};color:#fff;font:800 12px/1 sans-serif;text-align:center;display:flex;align-items:center;justify-content:center;box-sizing:border-box">${t}</div>`});
+
+  flt().filter(d=>d.lat!=null).forEach(d=>{const sz=sel==d.id?38:z<13?22:30,m=L.marker([d.lat,d.lng],{icon:ic(icoSvg(d.fn,Math.round(sz*.62)),S[d.s][1],(late(d)?["#000",4]:["#fff",2]).concat(d.ap&&d.lq=="bairro"?"dashed":"solid"),sz),title:`${d.fn}${d.prot?" · "+d.prot:""} – ${d.r||d.b}`}).addTo(MAP);
     const nm=(d.r||"").replace(/\s*\(.*$/,"").trim()||d.b||"";if(z>=15&&nm)m.bindTooltip(esc(nm),{permanent:true,direction:"right",offset:[16,0],className:"rl"});
     if(sel==d.id&&m.bindPopup){m.bindPopup(infoHtml(d),{maxWidth:330,autoPan:true});if(POPX!=d.id)m.openPopup();m.on("popupclose",()=>{if(!REDR)POPX=d.id})}
     m.on("click",()=>{POPX=null;sel=d.id;draft=null;render()});MK.push(m)});
@@ -397,10 +408,23 @@ function initMap(){
   L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(MAP);
   MAP.on("click",e=>{if(placing){const d=DB.find(x=>x.id==placing);if(d){d.lat=e.latlng.lat;d.lng=e.latlng.lng;d.ap=0;d.lq="manual"}placing=null;$("msg").textContent="";save();render();return}startDraft(e.latlng.lat,e.latlng.lng)});
   MAP.on("zoomend",drawMarkers);fit();drawMarkers()}
-$("bb").onclick=()=>{if(!MAP)return;fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=pt-BR&limit=1&q=${encodeURIComponent($("busca").value+", Cuiabá, MT")}`).then(r=>r.json()).then(j=>{if(j[0])MAP.setView([+j[0].lat,+j[0].lon],17);else $("msg").textContent="Endereço não encontrado."}).catch(()=>{$("msg").textContent="Busca indisponível agora. Clique direto no mapa."})};
+function busObras(q){q=nz(String(q||"").trim());if(q.length<2)return[];return DA().filter(d=>nz([d.r,d.b,d.serv,d.prot,d.ref,d.desc,d.fn,d.cep].join(" ")).includes(q)).sort((x,y)=>(x.lat==null)-(y.lat==null))}
+function busLista(){const r=busObras($("busca").value);if(!$("busca").value.trim()){$("busR").innerHTML="";return r}
+  $("busR").innerHTML=r.length?`<div class="info"><b>${r.length}</b> obra(s) encontradas nas suas obras${r.length>12?" (mostrando 12)":""}:<br>`+r.slice(0,12).map(d=>`<button class="btn sm bgo" data-id="${d.id}" style="margin:2px">${esc(d.r||d.serv)}${d.b&&d.b!="Sem bairro"?" – "+esc(d.b):""} · ${esc(d.fn)} · ${S[d.s][0]}${d.lat==null?" · sem local":""}</button>`).join("")+"</div>":`<div class="info">Nenhuma obra sua com esse texto. Clique em Buscar para procurar o endereço no mapa de Cuiabá.</div>`;
+  document.querySelectorAll(".bgo").forEach(b=>b.onclick=()=>goMap(+b.dataset.id));return r}
+let busT=null;$("busca").oninput=()=>{clearTimeout(busT);busT=setTimeout(busLista,250)};
+$("bb").onclick=()=>{if(!MAP)return;const ob=busLista(),lc=ob.filter(d=>d.lat!=null);if(lc.length){if(lc.length==1)goMap(lc[0].id);else MAP.fitBounds(lc.map(d=>[d.lat,d.lng]),{padding:[40,40],maxZoom:17});return}
+  if(ob.length){$("msg").textContent="Há obras com esse texto, mas sem localização: clique em uma delas para marcar no mapa.";return}
+  fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=pt-BR&limit=1&q=${encodeURIComponent($("busca").value+", Cuiabá, MT")}`).then(r=>r.json()).then(j=>{if(j[0])MAP.setView([+j[0].lat,+j[0].lon],17);else $("msg").textContent="Endereço não encontrado."}).catch(()=>{$("msg").textContent="Busca indisponível agora. Clique direto no mapa."})};
 $("busca").onkeydown=e=>{if(e.key=="Enter")$("bb").click()};
 $("gps").onclick=()=>{if(!navigator.geolocation||!MAP){$("msg").textContent="Localização indisponível.";return}navigator.geolocation.getCurrentPosition(p=>{MAP.setView([p.coords.latitude,p.coords.longitude],18);startDraft(p.coords.latitude,p.coords.longitude)},()=>{$("msg").textContent="Permita o acesso à localização no navegador."})};
 /* importação */
+$("bdup").onclick=()=>{dupCalc();const up=[];DA().filter(d=>d.s!="c"&&DUP[d.id]).forEach(d=>{const n=DUP[d.id],novo=n>=4?"a":(d.pri=="b"?"m":d.pri||"m");if(novo!=d.pri)up.push([d,novo])});
+  const gr=DUPG.length;if(!gr){$("msg").textContent="Não encontrei chamados repetidos no mesmo local. (Eles só são detectados quando o endereço da rua está preenchido.)";return}
+  if(!up.length){$("msg").textContent=`${gr} locais com chamados repetidos; as prioridades já estão adequadas. Use o filtro Alertas > Chamados repetidos.`;return}
+  if(!confirm(`${gr} locais têm chamados repetidos. Vou subir a prioridade de ${up.length} obras: 4 ou mais chamados no local = ALTA; 2 ou 3 = no mínimo MÉDIA. Continuar?`))return;
+  up.forEach(x=>x[0].pri=x[1]);save();render();$("msg").textContent=`Prioridade atualizada em ${up.length} obras (${gr} locais repetidos). Veja em Por onde começar.`};
+$("bFilt").onclick=()=>$("bFilt").nextElementSibling.classList.toggle("open");
 $("bimp").onclick=()=>$("imp").click();
 $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{
@@ -416,24 +440,35 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
     save();render();$("msg").textContent=`Programação de ${fd(dia)}: ${n} novas e ${u} atualizadas.`;geoQueue();
   }catch(err){$("msg").textContent="Não consegui ler a planilha: "+err.message}
   e.target.value=""};
-async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0;
+const BB={a:-15.85,b:-15.35,c:-56.35,d:-55.8};
+async function cepBusca(cep){
+  try{const r=await fetch("https://brasilapi.com.br/api/cep/v2/"+cep);if(r.ok){const j=await r.json(),c=j.location&&j.location.coordinates;return{r:j.street||"",b:j.neighborhood||"",lat:c&&c.latitude!=null?+c.latitude:null,lng:c&&c.longitude!=null?+c.longitude:null}}}catch(e){}
+  try{const r=await fetch("https://viacep.com.br/ws/"+cep+"/json/");if(r.ok){const j=await r.json();if(!j.erro)return{r:j.logradouro||"",b:j.bairro||"",lat:null,lng:null}}}catch(e){}
+  return null}
+async function geoQueue(){if(gq)return;gq=true;let falhou="",ok=0,nao=0,cepOk=0;
   const q1=async q=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&viewbox=-56.35,-15.35,-55.8,-15.85&q=${encodeURIComponent(q)}`);if(!r.ok)throw new Error("erro "+r.status);const j=await r.json();return j[0]};
   const wait=()=>new Promise(r=>setTimeout(r,1100)),pend=()=>DB.filter(x=>x.lat==null&&!x.gt&&!x.off).length;
   for(let d;(d=DB.find(x=>x.lat==null&&!x.gt));){
-    $("imp2").textContent=`Localizando no mapa (faltam ${pend()}): ${d.r||d.b}...`;
+    $("imp2").textContent=`Localizando no mapa (faltam ${pend()}): ${d.r||d.cep||d.b}...`;
+    let cc=null;
+    if(d.cep&&!d.cepT){d.cepT=1;cc=await cepBusca(d.cep);if(cc){cepOk++;if(!d.r&&cc.r)d.r=cc.r;if((!d.b||d.b=="Sem bairro")&&cc.b)d.b=cc.b}}
     const rc=(d.r||"").replace(/\s*\(.*$/,"").replace(/^r\.?\s+/i,"Rua ").replace(/^av\.?\s+/i,"Avenida ").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").replace(/\s*,\s*(lateral|pr[óo]ximo|esquina|perto|em frente|ao lado).*$/i,"").replace(/\s+(esquina|esq\.?|cruzamento|cruz\.?)\s.*$/i,"").trim(),qs=[];
     const bb=d.b&&d.b!="Sem bairro"?d.b:"",rua=rc&&(d.orig!="pr"||/^(av|rua|r\.|travessa|estrada|alameda|rodovia)/i.test(rc));
     if(rua){qs.push(`${rc}, ${bb?bb+", ":""}Cuiabá, MT`);if(bb)qs.push(`${rc}, Cuiabá, MT`)}
     const nStreet=qs.length;if(bb)qs.push(`${bb}, Cuiabá, MT`);
     let hit=null,ix=-1;
     try{for(const q of qs){ix++;hit=await q1(q);await wait();if(hit)break}}catch(e){falhou=e&&e.message||"sem internet";break}
-    if(hit){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq=ix<nStreet?"rua":"bairro";ok++}else{d.gt=1;nao++}
+    const cepPonto=cc&&cc.lat!=null&&cc.lat>BB.a&&cc.lat<BB.b&&cc.lng>BB.c&&cc.lng<BB.d;
+    if(hit&&ix<nStreet){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="rua";ok++}
+    else if(cepPonto){d.lat=cc.lat;d.lng=cc.lng;d.ap=1;d.lq="cep";ok++}
+    else if(hit){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="bairro";ok++}
+    else{d.gt=1;nao++}
     save();render()}
   gq=false;$("imp2").textContent="";fit();render();
   if(falhou)$("msg").textContent="Não consegui consultar o serviço de endereços ("+falhou+"). Verifique a internet e clique em \"Localizar pendentes\".";
-  else if(ok+nao)$("msg").textContent=`Localização concluída: ${ok} pontos no mapa, ${nao} sem endereço encontrado.`}
-$("bgeo")&&($("bgeo").onclick=()=>{DB.forEach(d=>{if(d.lat==null&&d.gt&&(d.r||(d.b&&d.b!="Sem bairro"))&&d.gt!==2)d.gt=0});geoQueue()});
-["fT","fS","fB","fF","fM","fA","fO","fL","fV"].forEach(i=>$(i).onchange=()=>{sel=null;render()});$("fQ").oninput=()=>{sel=null;render()};$("pronta").onclick=()=>{$("fS").value="c";$("fM").value="n";render()};
+  else if(ok+nao)$("msg").textContent=`Localização concluída: ${ok} pontos no mapa${cepOk?" ("+cepOk+" CEPs consultados)":""}, ${nao} sem endereço encontrado.`}
+$("bgeo")&&($("bgeo").onclick=()=>{DB.forEach(d=>{if(d.lat==null&&d.gt&&(d.r||d.cep||(d.b&&d.b!="Sem bairro")))d.gt=0});geoQueue()});
+["fT","fS","fB","fF","fM","fA","fO","fL","fV"].forEach(i=>$(i).onchange=()=>{sel=null;render();if(MAP&&!$("v-mapa").hidden)try{fit()}catch(e){}});$("fQ").oninput=()=>{sel=null;render()};$("pronta").onclick=()=>{$("fS").value="c";$("fM").value="n";render()};
 $("clr").onclick=()=>{["fT","fS","fB","fF","fM","fA","fO","fL","fQ","fV"].forEach(i=>$(i).value="");render()};
 function show(v){const c=v=="cfg",m=v=="mapa";$("v-top").hidden=c;$("v-painel").hidden=v!="painel";$("v-prio").hidden=v!="prio";$("v-os").hidden=v!="os";$("v-ind").hidden=v!="ind";$("v-mapa").hidden=!m;$("v-cfg").hidden=!c;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));if(m){if(!MAP)initMap();else MAP.invalidateSize();render()}if(v=="os"||v=="ind")render()}
 document.querySelectorAll("nav a").forEach(a=>{a.onclick=()=>show(a.dataset.v);a.onkeydown=e=>{if(e.key=="Enter")show(a.dataset.v)}});
@@ -509,8 +544,12 @@ async function syncNuvem(){if(!SB)return;
   $("syncSt").textContent="Sincronizando...";
   try{
     H={apikey:SB.key,Authorization:"Bearer "+await sbTok(),"Content-Type":"application/json"};
-    const r=await fetch(U+"?select=id,dados,atualizado&limit=5000",{headers:H});if(!r.ok)throw new Error("erro "+r.status);
-    const rem=await r.json(),rm={};let ch=0;rem.forEach(x=>{rm[String(x.id)]=x});
+    const r=await fetch(U+"?select=id,atualizado&limit=10000",{headers:H});if(!r.ok)throw new Error("erro "+r.status);
+    const meta=await r.json(),rm={};let ch=0;meta.forEach(x=>{rm[String(x.id)]=x});
+    const falta=meta.filter(x=>{const id=String(x.id),loc=DB.find(d=>String(d.id)==id),tb=TOMB.find(z=>String(z.id)==id),lu=loc?(loc.u||0):tb?tb.u:0;return +x.atualizado>lu}).map(x=>String(x.id)),rem=[];
+    const cks=[];for(let i=0;i<falta.length;i+=80)cks.push(falta.slice(i,i+80));
+    for(let i=0;i<cks.length;i+=4){(await Promise.all(cks.slice(i,i+4).map(async c=>{const w=await fetch(U+"?select=id,dados,atualizado&id=in.("+c.map(x=>'"'+x+'"').join(",")+")",{headers:H});if(!w.ok)throw new Error("erro "+w.status);return w.json()}))).forEach(a=>rem.push(...a))}
+    $("syncSt").textContent="Sincronizando... ("+rem.length+" recebidas)";
     rem.forEach(x=>{const id=String(x.id),loc=DB.find(d=>String(d.id)==id),tb=TOMB.find(z=>String(z.id)==id),lu=loc?(loc.u||0):tb?tb.u:0;
       if(+x.atualizado>lu){
         if(x.dados&&x.dados.del){if(loc){DB=DB.filter(d=>d!==loc);ch++}if(!tb)TOMB.push({id:x.dados.id,u:+x.atualizado})}
@@ -518,7 +557,8 @@ async function syncNuvem(){if(!SB)return;
     const up=[];
     DB.forEach(d=>{const x=rm[String(d.id)];if(!d.u)d.u=Date.now();if(!x||d.u>+x.atualizado)up.push({id:String(d.id),dados:d,atualizado:d.u})});
     TOMB.forEach(z=>{const x=rm[String(z.id)];if(!x||z.u>+x.atualizado)up.push({id:String(z.id),dados:{id:z.id,del:1},atualizado:z.u})});
-    for(let i=0;i<up.length;i+=25){const w=await fetch(U,{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(up.slice(i,i+25))});if(!w.ok)throw new Error("erro "+w.status)}
+    const lotes=[];for(let i=0;i<up.length;i+=150)lotes.push(up.slice(i,i+150));
+    for(let i=0;i<lotes.length;i+=3){await Promise.all(lotes.slice(i,i+3).map(async l=>{const w=await fetch(U,{method:"POST",headers:Object.assign({},H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(l)});if(!w.ok)throw new Error("erro "+w.status)}));$("syncSt").textContent="Enviando para a nuvem... "+Math.min(up.length,(i+3)*150)+" de "+up.length}
     persist();if(ch){render();if(TVon)tvDraw()}
     $("syncSt").textContent="Nuvem: sincronizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   }catch(e){$("syncSt").textContent="Nuvem: falhou ("+(!SES&&/erro 40[13]/.test(e.message)?"entre com e-mail e senha em Configurações":e.message)+")"}}
@@ -594,7 +634,8 @@ $("ims").onchange=async e=>{const f=e.target.files[0];if(!f)return;
       else{n++;d={id:Date.now()+i,k,prot:o.prot,orig:hit?"ve":"sm",sol:hit||"",fn:fnDe(o.assunto,""),serv:"Chamado "+o.prot,r:"",b:"Sem bairro",s,pri:"m",eq:"",fis:"",ct:"",midia:0,custo:0,lat:null,lng:null,dias:[],gt:1,abert:o.ab,hab:o.hr,criado:o.ab};if(cl)d.conc=o.ut||today();DB.push(d)}
       if(NOM){const nm=nomeFmt(o.req);if(nm){d.nm=nm;nn++}}
       if(hit)v++;
-      if(o.um&&o.ump=="cidadao"&&!d.r){const e=endChat(o.um);if(e){d.r=e.r;if(e.b&&(!d.b||d.b=="Sem bairro"))d.b=e.b;d.fonteEnd="chat";d.ref=d.ref||e.txt;d.lat=null;d.gt=0;ec++}}});
+      if(o.um&&o.ump=="cidadao"&&!d.r){const e=endChat(o.um);if(e){d.r=e.r;if(e.b&&(!d.b||d.b=="Sem bairro"))d.b=e.b;d.fonteEnd="chat";d.ref=d.ref||e.txt;d.lat=null;d.gt=0;ec++}}
+      if(o.um&&o.ump=="cidadao"&&d.lat==null){const cp=cepDe(stripHtml(o.um));if(cp&&d.cep!=cp){d.cep=cp;d.cepT=0;d.gt=0;ec++}}});
     save();render();$("msg").textContent=`Cuiabá Smart: ${n} novos, ${u} atualizados, ${v} de vereadores${NOM?", "+nn+" nomes guardados":""}. ${NOM&&!nn?"ATENÇÃO: não encontrei nomes nesse relatório (confira se a coluna Requerente está preenchida). ":""}${!NOM&&ls.some(o=>o.req&&o.req.trim())?"O relatório tem o nome dos moradores, mas não foram guardados: ligue em Configurações > Guardar o nome de todos os solicitantes e importe de novo. ":""}${ec} endereços achados nas mensagens dos moradores (confira). `+(ec?"Localizando no mapa...":"O relatório não traz o endereço da maioria: use Importar prints.");if(ec)geoQueue();
   }catch(err){$("msg").textContent="Não consegui ler a planilha: "+err.message}
   e.target.value=""};
@@ -628,7 +669,7 @@ function aplicarChamado(c,d,bairro){
   const vs=VERT.split("\n").map(s=>s.trim()).filter(Boolean),hit=vs.find(x=>nz(c.req||"").includes(nz(x)));
   if(!d){const k=c.prot?"sm|"+c.prot:"sm|print|"+(c.ab||"")+" "+(c.hr||"")+"|"+hs((c.end||"")+(c.desc||""));d=DB.find(x=>x.k==k);
     if(!d){d={id:Date.now()+Math.floor(Math.random()*1000),k,prot:c.prot||"",orig:"sm",sol:"",fn:fnDe(c.assunto||"Outros",""),serv:"Chamado "+(c.prot||((c.ab||"")+" "+(c.hr||""))),b:"Sem bairro",s:"p",pri:"m",eq:"",fis:"",ct:"",midia:0,custo:0,lat:null,lng:null,dias:[],abert:c.ab||"",hab:c.hr||"",criado:c.ab||""};DB.push(d)}}
-  const nr=c.end||d.r||"",mudou=nr!==(d.r||"")||(bairro&&bairro!==d.b);
+  const nr=c.end||d.r||"",cp=c.cep||cepDe([c.end,c.ref,c.desc].join(" "))||d.cep||"",mudou=nr!==(d.r||"")||(bairro&&bairro!==d.b)||cp!==(d.cep||"");if(cp){d.cep=cp;d.cepT=0}
   Object.assign(d,{r:nr,ref:c.ref||d.ref||"",desc:c.desc||d.desc||""});if(bairro)d.b=bairro;if(hit){d.orig="ve";d.sol=hit}if(c.prot&&!d.prot)d.prot=c.prot;
   if(mudou||d.lat==null){d.lat=null;d.lng=null;d.gt=0;d.ap=0}
   return d}
@@ -710,8 +751,11 @@ $("btnInst").onclick=async()=>{if(!IP)return;IP.prompt();await IP.userChoice;IP=
 window.addEventListener("appinstalled",()=>{$("btnInst").hidden=true});
 if("serviceWorker"in navigator&&location.protocol!="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ===== chamados repetidos ===== */
-function dupCalc(){const g={};DA().filter(d=>d.s!="c"&&d.r&&d.r.length>3).forEach(d=>{const k=nz(d.r.replace(/\s*\(.*$/,""))+"|"+nz(d.b||"");(g[k]=g[k]||[]).push(d)});
-  DUP={};DUPG=[];Object.values(g).forEach(a=>{if(a.length>1){a.forEach(d=>DUP[d.id]=a.length);DUPG.push([a[0].r.replace(/\s*\(.*$/,"")+(a[0].b&&a[0].b!="Sem bairro"?" – "+a[0].b:""),a.length])}});DUPG.sort((x,y)=>y[1]-x[1])}
+function dupCalc(){const g={};DA().filter(d=>d.s!="c").forEach(d=>{let k;
+  const rk=(d.r||"").replace(/\s*\(.*$/,"").replace(/\s+(esquina|esq\.?|cruzamento)\s.*$/i,"").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").trim();
+  if(rk.length>3)k=nz(rk)+"|"+nz(d.b=="Sem bairro"?"":d.b||"");
+  else if(d.lat!=null&&!d.ap)k="g|"+d.lat.toFixed(3)+","+d.lng.toFixed(3);else return;(g[k]=g[k]||[]).push(d)});
+  DUP={};DUPG=[];Object.values(g).forEach(a=>{if(a.length>1){a.forEach(d=>DUP[d.id]=a.length);DUPG.push([(a[0].r||"mesmo ponto").replace(/\s*\(.*$/,"")+(a[0].b&&a[0].b!="Sem bairro"?" – "+a[0].b:""),a.length])}});DUPG.sort((x,y)=>y[1]-x[1])}
 /* ===== utilidades ===== */
 const mapaLink=d=>d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([d.r,d.b&&d.b!="Sem bairro"?d.b:"","Cuiabá MT"].filter(Boolean).join(", "))}`;
 function copiaFb(x){const a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}

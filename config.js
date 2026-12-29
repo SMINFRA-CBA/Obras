@@ -11,7 +11,7 @@
    funciona sem login, só neste computador.
    ============================================================ */
 window.CB_CONFIG = {
-  url: "https://axofmgxnlsisjcqthdum.supabase.co",
-  key: "sb_publishable_BplHB2kmugkxmJAlGgekRA_GvH7ORXg",
+  url: "",
+  key: "",
   exigirLogin: true
 };

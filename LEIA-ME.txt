@@ -130,3 +130,15 @@ Formas de trazer isso para o mapa:
    do modulo "Formularios" (menu lateral), importe esse arquivo (xlsx/csv) neste botao;
  - Colar chamado.
 Depois de importar, o botao "Localizar pendentes" tenta de novo os que falharam.
+
+
+=====================================================================
+NOVIDADES (CEP, repetidos, busca, celular)
+=====================================================================
+- CEP: se o chamado (print, formulario ou chat) tiver CEP, o programa consulta o
+  CEP (BrasilAPI/ViaCEP), preenche rua e bairro e usa o ponto do CEP se a rua nao for achada.
+- Chamados repetidos: filtro Alertas > "Chamados repetidos no mesmo local" e o botao
+  "Prioridade pelos repetidos" (4 ou mais = alta; 2 ou 3 = no minimo media).
+- Aba Mapa: a caixa de busca procura primeiro nas SUAS obras (rua, bairro, protocolo).
+- Celular: menu fixo embaixo e botao "Filtros e busca".
+- Filtro Solicitante: Só vereadores / Só moradores / Minhas solicitacoes.
