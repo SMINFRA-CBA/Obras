@@ -172,3 +172,17 @@ OPERACAO POR BAIRRO (versao 26)
 - Aba "Concluidas por bairro": mapa separado so com o que ja foi entregue, com filtro de periodo.
 - O fundo do mapa pode ser escuro (para apresentar) ou satelite. Botao "Tela cheia" para projetar.
 - O botao Desativar saiu do painel de TV; para desativar use a lista do Painel ou o painel da direita do Mapa.
+
+
+COMPLETAR ENDERECOS AUTOMATICO (versao 27)
+- O botao "Completar enderecos" agora le sozinho o chat/descricao de todos os chamados sem local, separa rua, bairro e CEP,
+  localiza no mapa e PULA sozinho os que nao trazem endereco nenhum. So sobram para voce conferir os que tem endereco escrito
+  e que o mapa nao achou. Se o servico de enderecos falhar, o programa espera e tenta de novo.
+
+
+OPERACAO: ICONES, SERVICOS E FRENTES (versao 28)
+- Na aba Operacao por bairro cada obra aparece com o seu icone no proprio endereco (ao aproximar o mapa);
+  o numero de demandas do bairro fica na borda do circulo, sem cobrir os icones.
+- Botoes de servico no topo (podem ser varios ao mesmo tempo): filtram circulos, lista e icones.
+- "Frentes de trabalho": agrupa as obras que estao a ate 300 m, 500 m ou 1 km umas das outras, para mandar uma equipe so.
+  Escolha o servico (ex.: Tapa-buraco) e clique em uma frente para ver a sequencia numerada.

@@ -136,6 +136,10 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
 .opl b{font-size:18px;display:block;line-height:1.15}.opl span{font-size:11px;color:#cfe0d8;display:block;max-width:140px;overflow:hidden;text-overflow:ellipsis}
 .opl i{position:absolute;left:-10px;top:-12px;background:var(--c);color:#06130d;font-style:normal;font-weight:800;font-size:11px;border-radius:99px;padding:1px 6px;border:2px solid #fff}
 .opn{position:absolute;right:-7px;top:-7px;background:#06130d;color:#fff;border:2px solid #fff;border-radius:99px;min-width:19px;height:19px;font:800 11px/15px sans-serif;text-align:center;box-sizing:border-box;padding:0 3px}
+.opchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.opc2{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:99px;border:1px solid var(--bd);background:var(--sf2);cursor:pointer;font-size:13px;font-weight:600;user-select:none}
+.opc2 i{width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}.opc2:first-child{padding-left:11px}
+.opc2.on{border-color:var(--gr);background:#1d3a2f;color:#fff}.opc2 b{color:var(--mu)}.opc2.on b{color:#cfe0d8}
 @media(max-width:700px){.opmap{height:430px}.opban{font-size:14px}}
 </style>
 </head>
@@ -190,7 +194,7 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
         <aside class="card panel" id="panel"></aside>
       </div>
     <div id="v-cfg" class="card" hidden>
-      <p><small>Versão do programa: <b>26</b> (abas Operação por bairro e Concluídas por bairro; TV sem botão Desativar)</small></p>
+      <p><small>Versão do programa: <b>28</b> (Operação: ícones nos endereços, filtro por serviço, frentes de trabalho)</small></p>
       <h3>Mapa</h3><p>Mapa de satélite com nomes de ruas (Esri), gratuito e sem chave. É preciso internet.</p>
       <h3>Solicitações e vereadores</h3>
       <label>Meu nome (aparece nas solicitações que eu criar)<input type="text" id="cfgMeu"></label>
@@ -285,7 +289,7 @@ function endChat(txt){const x=stripHtml(txt);if(x.length<6)return null;
   if(!m&&!b&&!b2)return null;
   const cutw=s=>s.split(/\s+(?:que|q|até|ate|passando|vira|perto|próximo|proximo|em frente|esquina|lateral|bairro|com|casa|lote|lt|quadra|qd|nº|n°|número|numero|está|esta|sendo|fica|foi)\b/i)[0].trim();
   const pre=m?m[1].replace(/^r\.$/i,"Rua").replace(/^av\.?$/i,"Av.").replace(/^tv\.$/i,"Travessa"):"";
-  return{r:m?(pre+" "+cutw(m[2])).trim():"",b:b?cutw(b[1]).split(/\s+(?:rua|avenida|av\.|travessa)\b/i)[0].trim():b2?b2[0].replace(/^jd\.?/i,"Jardim").trim():"",txt:x.slice(0,200)}}
+  return{r:m?(pre.charAt(0).toUpperCase()+pre.slice(1)+" "+cutw(m[2])).trim():"",b:b?cutw(b[1]).split(/\s+(?:rua|avenida|av\.|travessa)\b/i)[0].trim():b2?b2[0].replace(/^jd\.?/i,"Jardim").trim():"",txt:x.slice(0,200)}}
 function parseSmart(rows){
   const hi=rows.findIndex(r=>r.some(c=>nz(c)=="protocolo"));
   if(hi<0)throw new Error("não achei a coluna Protocolo");
@@ -495,13 +499,22 @@ $("bFilt").onclick=()=>$("bFilt").nextElementSibling.classList.toggle("open");
 let CEL=[],CEi=0;
 function ceShow(){const d=CEL[CEi];$("ceM").textContent="";
   if(!d){$("ce").hidden=true;save();render();geoQueue();$("msg").textContent="Endereços completados. Localizando no mapa...";return}
-  $("ceN").textContent=`Obra ${CEi+1} de ${CEL.length} sem local no mapa`;
+  $("ceN").textContent=`Obra ${CEi+1} de ${CEL.length} (com endereço escrito que o mapa não achou)`;
   $("ceI").innerHTML=infoHtml(d);$("ceR").value=ptxt(d.r);$("ceB").value=d.b&&d.b!="Sem bairro"?d.b:"";$("ceC").value=d.cep||"";$("ceR").focus()}
-$("bce").onclick=()=>{CEL=DA().filter(d=>d.lat==null).sort((x,y)=>(y.orig=="sm")-(x.orig=="sm")||String(y.abert||"").localeCompare(String(x.abert||"")));CEi=0;if(!CEL.length){$("msg").textContent="Todas as obras já têm local no mapa.";return}$("ce").hidden=false;ceShow()};
+$("bce").onclick=async()=>{if(gq){$("msg").textContent="Já estou localizando em segundo plano. Aguarde terminar.";return}
+  const r=autoEnd();save();render();
+  if(!r.lidos){$("msg").textContent="Todas as obras já têm local no mapa.";return}
+  $("msg").textContent=`Li o chat de ${r.lidos} chamados sem local: achei endereço, bairro ou CEP em ${r.com}. ${r.sem} não trazem nenhum endereço e foram pulados sozinhos. Localizando no mapa (pode levar um tempo, deixe a aba aberta)...`;
+  await geoQueue();
+  CEL=DA().filter(d=>d.lat==null&&!d.sa&&!d.pu).sort((x,y)=>(y.orig=="sm")-(x.orig=="sm")||String(y.abert||"").localeCompare(String(x.abert||"")));CEi=0;
+  const sem=DA().filter(d=>d.lat==null&&d.sa).length;
+  if(!CEL.length){$("msg").textContent=`Pronto. ${sem?sem+" chamados não trazem endereço nenhum no chat: para esses só importando o print do chamado ou marcando à mão.":"Todas as obras têm local."}`;return}
+  $("msg").textContent=`Localizei o que deu. Sobraram ${CEL.length} com endereço escrito que o mapa não achou: confira abaixo (os ${sem} sem endereço nenhum não aparecem aqui).`;
+  $("ce").hidden=false;ceShow()};
 $("ceS").onclick=()=>{const d=CEL[CEi],r=$("ceR").value.trim(),b=$("ceB").value.trim(),c=cepDe("cep "+$("ceC").value)||cepDe($("ceC").value);
   if(!r&&!b&&!c){$("ceM").textContent="Digite a rua, o bairro ou o CEP (ou clique em Pular).";return}
-  if(r)d.r=r;if(b)d.b=b;if(c){d.cep=c;d.cepT=0}d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.fonteEnd="manual";d.ref=d.ref||"";CEi++;ceShow()};
-$("ceP").onclick=()=>{CEi++;ceShow()};
+  if(r)d.r=r;if(b)d.b=b;if(c){d.cep=c;d.cepT=0}d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.fonteEnd="manual";d.ref=d.ref||"";d.sa=0;d.pu=0;d.gs="";CEi++;ceShow()};
+$("ceP").onclick=()=>{const d=CEL[CEi];if(d)d.pu=1;CEi++;ceShow()};
 $("ceX").onclick=()=>{$("ce").hidden=true;save();render();geoQueue()};
 $("bimp").onclick=()=>$("imp").click();
 $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -524,8 +537,19 @@ async function cepBusca(cep){
   try{const r=await fetch("https://viacep.com.br/ws/"+cep+"/json/");if(r.ok){const j=await r.json();if(!j.erro)return{r:j.logradouro||"",b:j.bairro||"",lat:null,lng:null}}}catch(e){}
   return null}
 const fora=d=>d.lat!=null&&d.ap&&(!(d.lat>BB.a&&d.lat<BB.b&&d.lng>BB.c&&d.lng<BB.d)||(d.lq=="rua"&&!/[a-zà-ú]{3}/i.test(d.r||"")));
+function normEnd(d){if(d.r){const m=String(d.r).match(/^(.*?)\s*[,\-–]?\s*\bbairro\s+(.+)$/i);if(m&&m[1].trim().length>2){d.r=m[1].trim();if(!d.b||d.b=="Sem bairro")d.b=m[2].trim()}}}
+function autoEnd(){let lidos=0,com=0,sem=0;
+  DA().filter(d=>d.lat==null).forEach(d=>{lidos++;normEnd(d);
+    const txt=[d.ref,d.desc].filter(ptxt).join(" . "),e=txt?endChat(txt):null,c=d.cep||cepDe(txt);
+    if(e){if(e.r&&!/[a-zà-ú]{3}/i.test(d.r||"")){d.r=e.r;d.fonteEnd=d.fonteEnd||"chat"}if(e.b&&(!d.b||d.b=="Sem bairro"))d.b=e.b}
+    if(c&&!d.cep){d.cep=c;d.cepT=0;d.fonteEnd=d.fonteEnd||"chat"}
+    normEnd(d);
+    const tem=/[a-zà-ú]{3}/i.test(ptxt(d.r))||!!d.cep||(d.b&&d.b!="Sem bairro"&&!!ptxt(d.b));
+    d.sa=tem?0:1;if(tem)com++;else{sem++;d.gt=1}
+    const sg=[d.r,d.b,d.cep].join("|");if(tem&&sg!==d.gs){d.gs=sg;d.gt=0}});
+  return{lidos,com,sem}}
 async function geoQueue(){if(gq)return;gq=true;try{await geoRun()}catch(e){$("msg").textContent="Erro ao localizar: "+(e&&e.message||e)}finally{gq=false;$("imp2").textContent=""}}
-async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0,corr=0;DB.forEach(d=>{if(fora(d)){d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.lq=""}});
+async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0,corr=0,fl=0;DB.forEach(d=>{if(fora(d)){d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.lq=""}});autoEnd();
   const nzs=s=>nz(String(s||"")).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
   const roadOk=(x,core,bb)=>{if(!x.address)return true;const a=x.address,rd=nzs(a.road||a.pedestrian||a.footway||a.path||""),cr=nzs(core);if(!rd||!cr)return false;
     const toks=cr.split(" ").filter(w=>!/^(de|da|do|das|dos|e)$/.test(w)),pal=rd.split(" ");if(!toks.every(w=>pal.includes(w)))return false;
@@ -543,7 +567,7 @@ async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0,corr=0;DB.forEach(d=>{i
     const nStreet=qs.length;if(bb)qs.push(`${bb}, Cuiabá, MT`);
     let hit=null,ix=-1;
     const core=rc.replace(/^(rua|avenida|av\.?|travessa|alameda|estrada|rodovia|r\.)\s+/i,"");
-    try{for(const q of qs){ix++;hit=await q1(q,ix<nStreet?core:null,bb);await wait();if(hit)break}}catch(e){falhou=e&&e.message||"sem internet";break}
+    try{for(const q of qs){ix++;hit=await q1(q,ix<nStreet?core:null,bb);await wait();if(hit)break}fl=0}catch(e){fl++;if(fl>=4){falhou=e&&e.message||"sem internet";break}$("imp2").textContent="Serviço de endereços ocupado, tentando de novo em instantes...";await new Promise(r=>setTimeout(r,6000*fl));continue}
     const cepPonto=cc&&cc.lat!=null&&cc.lat>BB.a&&cc.lat<BB.b&&cc.lng>BB.c&&cc.lng<BB.d;
     if(hit&&ix<nStreet){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="rua";ok++}
     else if(cepPonto){d.lat=cc.lat;d.lng=cc.lng;d.ap=1;d.lq="cep";ok++}
@@ -1021,13 +1045,14 @@ if(location.hash=="#tv")tvStart();
 
 /* ===== OPERAÇÃO POR BAIRRO / CONCLUÍDAS POR BAIRRO ===== */
 var OPCF={op:{id:"v-op",modo:"a"},oc:{id:"v-oc",modo:"c"}};
-var OPS={op:{b:null,serv:"",ord:"sc",per:"",fit:1,zs:0},oc:{b:null,serv:"",ord:"sc",per:"",fit:1,zs:0}};
+var OPS={op:{b:null,sv:new Set(),vw:"b",lk:.5,ord:"sc",per:"",fit:1,zs:0},oc:{b:null,sv:new Set(),vw:"b",lk:.5,ord:"sc",per:"",fit:1,zs:0}};
 var OPTILE="d";try{OPTILE=localStorage.getItem("cb_opt")||"d"}catch(e){}
 const opKm=(a,b)=>{const x=(b[1]-a[1])*Math.cos((a[0]+b[0])*Math.PI/360),y=b[0]-a[0];return Math.sqrt(x*x+y*y)*111.32};
 const opMed=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
 const opKmT=k=>k<1?Math.round(k*1000)+" m":k.toFixed(1).replace(".",",")+" km";
 const opBox=(c,r)=>{const dl=r/111320,dn=r/(111320*Math.cos(c[0]*Math.PI/180));return[[c[0]-dl,c[1]-dn],[c[0]+dl,c[1]+dn]]};
-function opAgg(k){const o=OPS[k],c=OPCF[k].modo=="c";let l=DA();if(o.serv)l=l.filter(d=>d.fn==o.serv);
+function opAgg(k){const o=OPS[k],c=OPCF[k].modo=="c";let l=DA();if(o.sv.size)l=l.filter(d=>o.sv.has(d.fn));
+  if(!c&&o.vw=="f")return opAggF(k,l);
   const lim=c&&o.per?ymd(new Date(Date.now()-(+o.per)*864e5)):"",g={};
   l.forEach(d=>{const nm=(d.b&&ptxt(d.b)&&d.b!="Sem bairro")?String(d.b).trim():"",key=nm?nz(nm):"~";
     const x=g[key]=g[key]||{key,nomes:{},t:{p:0,a:0,c:0},it:[],late:0,dup:0,sl:0};
@@ -1046,6 +1071,20 @@ function opAgg(k){const o=OPS[k],c=OPCF[k].modo=="c";let l=DA();if(o.serv)l=l.fi
   const ord=o.ord;a.sort((x,y)=>ord=="az"?x.nome.localeCompare(y.nome,"pt"):ord=="pe"?(y.n-x.n)||(y.score-x.score):c?(y.n-x.n):(y.score-x.score)||(y.n-x.n));
   a.sort((x,y)=>(x.key=="~")-(y.key=="~"));
   return a}
+function opFrentes(its,lk){const P=its.filter(d=>d.lat!=null),cell=lk/100,g={},ck=d=>[Math.floor(d.lat/cell),Math.floor(d.lng/cell)];
+  P.forEach((d,i)=>{const c=ck(d);(g[c[0]+","+c[1]]=g[c[0]+","+c[1]]||[]).push(i)});
+  const par=P.map((_,i)=>i),f=i=>{let r=i;while(par[r]!=r)r=par[r];while(par[i]!=r){const n=par[i];par[i]=r;i=n}return r};
+  P.forEach((d,i)=>{const c=ck(d);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)(g[(c[0]+a)+","+(c[1]+b)]||[]).forEach(j=>{if(j>i&&opKm([d.lat,d.lng],[P[j].lat,P[j].lng])<=lk)par[f(j)]=f(i)})});
+  const m={};P.forEach((d,i)=>(m[f(i)]=m[f(i)]||[]).push(d));return Object.values(m).filter(a=>a.length>=2)}
+function opAggF(k,l){const o=OPS[k],its=l.filter(d=>d.s!="c"),cl=opFrentes(its,o.lk);
+  const a=cl.map(arr=>{const x={fr:1,it:arr,n:arr.length,t:{p:0,a:0,c:0},late:0,dup:0,sl:0,nomes:{}};
+    arr.forEach(d=>{x.t[d.s]++;if(late(d))x.late++;if((DUP[d.id]||0)>1)x.dup++;const nm=d.b&&d.b!="Sem bairro"?d.b:"";if(nm)x.nomes[nm]=(x.nomes[nm]||0)+1});
+    x.pts=arr.map(d=>[d.lat,d.lng]);x.cen=[opMed(x.pts.map(p=>p[0])),opMed(x.pts.map(p=>p[1]))];
+    const ds=x.pts.map(p=>opKm(x.cen,p)).sort((p,q)=>p-q);x.r=Math.min(2500,Math.max(250,ds[Math.min(ds.length-1,Math.floor(ds.length*.9))]*1150));
+    x.score=x.n+x.late+x.dup;x.bs=Object.keys(x.nomes).sort((p,q)=>x.nomes[q]-x.nomes[p]);return x}).sort((p,q)=>(q.score-p.score)||(q.n-p.n));
+  const mx=Math.max(1,...a.map(x=>x.score));
+  a.forEach((x,i)=>{x.key="f"+i;x.pr=i;x.ratio=x.score/mx;x.col=x.ratio>=.6?"#ef5350":x.ratio>=.3?"#f2842a":"#29b6f6";x.nome="Frente "+(i+1)+(x.bs.length?" · "+x.bs.slice(0,2).join(" / "):"")});
+  a.nSolo=its.filter(d=>d.lat!=null).length-a.reduce((s,x)=>s+x.n,0);a.nSL=its.filter(d=>d.lat==null).length;return a}
 function opPerto(a,x,n){if(!x.cen)return[];return a.filter(y=>y!==x&&y.cen).map(y=>({y,km:opKm(x.cen,y.cen)})).filter(z=>z.km<=3).sort((p,q)=>p.km-q.km).slice(0,n)}
 function opRota(x){const L=x.it.filter(d=>d.lat!=null),sl=x.it.filter(d=>d.lat==null);if(!L.length)return{r:[],sl,km:0};
   const w=d=>(late(d)?2:0)+((DUP[d.id]||0)>1?1:0)+(d.s=="a"?.5:0);
@@ -1058,9 +1097,10 @@ function opTiles(k){const o=OPS[k];if(!o.map||!window.L)return;(o.tl||[]).forEac
   o.tl.forEach(t=>t.addTo(o.map));$(k+"Ti").textContent=OPTILE=="s"?"Fundo: satélite":"Fundo: mapa escuro"}
 function opBuild(k){const o=OPS[k],c=OPCF[k].modo=="c",v=$(OPCF[k].id);if(o.built)return;o.built=1;
   v.innerHTML=`<div class="kpis" id="${k}K"></div><div class="opban" id="${k}B"></div>
-  <div class="main opw" id="${k}W"><div class="card"><div class="opt"><select id="${k}Sv" aria-label="Serviço"></select>${c?`<select id="${k}Pe" aria-label="Período"><option value="">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>`:`<select id="${k}Or" aria-label="Ordenar"><option value="sc">Ordenar: prioridade</option><option value="pe">Ordenar: mais demandas</option><option value="az">Ordenar: A–Z</option></select>`}<button class="btn sm" id="${k}Ti"></button><button class="btn sm" id="${k}Tt">Ver todos os bairros</button><button class="btn sm" id="${k}Fu">Tela cheia</button></div>
-  <div class="opmap" id="${k}M">Carregando o mapa...</div><div class="leg" id="${k}L"></div></div><aside class="card panel" id="${k}S"></aside></div>`;
-  $(k+"Sv").onchange=()=>{o.serv=$(k+"Sv").value;o.b=null;o.fit=1;opDraw(k)};
+  <div class="main opw" id="${k}W"><div class="card"><div class="opt">${c?"":`<button class="btn sm" id="${k}Vb">Por bairro</button><button class="btn sm" id="${k}Vf" title="Agrupa as obras que estão perto umas das outras, para mandar uma equipe só">Frentes de trabalho</button><select id="${k}Lk" aria-label="Distância entre obras"><option value=".3">Obras a até 300 m</option><option value=".5">Obras a até 500 m</option><option value="1">Obras a até 1 km</option></select>`}${c?`<select id="${k}Pe" aria-label="Período"><option value="">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>`:`<select id="${k}Or" aria-label="Ordenar"><option value="sc">Ordenar: prioridade</option><option value="pe">Ordenar: mais demandas</option><option value="az">Ordenar: A–Z</option></select>`}<button class="btn sm" id="${k}Ti"></button><button class="btn sm" id="${k}Tt">Ver todos os bairros</button><button class="btn sm" id="${k}Fu">Tela cheia</button></div>
+  <div class="opchips" id="${k}C"></div><div class="opmap" id="${k}M">Carregando o mapa...</div><div class="leg" id="${k}L"></div></div><aside class="card panel" id="${k}S"></aside></div>`;
+  $(k+"C").onclick=e=>{const s=e.target.closest("[data-sv]");if(!s)return;const f=s.dataset.sv;if(!f)o.sv.clear();else if(o.sv.has(f))o.sv.delete(f);else o.sv.add(f);o.b=null;o.fit=1;opDraw(k)};
+  if(!c){const vw=w=>{o.vw=w;o.b=null;o.fit=1;opDraw(k)};$(k+"Vb").onclick=()=>vw("b");$(k+"Vf").onclick=()=>vw("f");$(k+"Lk").onchange=()=>{o.lk=+$(k+"Lk").value;o.b=null;o.fit=1;opDraw(k)}}
   if(c)$(k+"Pe").onchange=()=>{o.per=$(k+"Pe").value;o.b=null;o.fit=1;opDraw(k)};else $(k+"Or").onchange=()=>{o.ord=$(k+"Or").value;opDraw(k)};
   $(k+"Ti").onclick=()=>{OPTILE=OPTILE=="s"?"d":"s";try{localStorage.setItem("cb_opt",OPTILE)}catch(e){}["op","oc"].forEach(opTiles)};
   $(k+"Tt").onclick=()=>{o.b=null;o.fit=1;opDraw(k)};
@@ -1072,7 +1112,7 @@ function opBuild(k){const o=OPS[k],c=OPCF[k].modo=="c",v=$(OPCF[k].id);if(o.buil
   $(k+"S").onclick=clk;$(k+"B").onclick=clk;
   if(!window.L){$(k+"M").textContent="Não foi possível carregar o mapa. Verifique a internet.";return}
   $(k+"M").innerHTML="";$(k+"M").style.display="block";
-  o.map=L.map($(k+"M")).setView([-15.601,-56.097],12);o.lg=L.layerGroup().addTo(o.map);opTiles(k);o.map.on("zoomend",()=>{if(!o.busy)opDraw(k)})}
+  o.map=L.map($(k+"M")).setView([-15.601,-56.097],12);o.lg=L.layerGroup().addTo(o.map);opTiles(k);o.map.on("moveend",()=>{if(!o.busy)opDraw(k,1)})}
 function opSel(k,key,rolar){const o=OPS[k];o.b=o.b==key?null:key;o.fit=0;o.zs=1;opDraw(k);if(rolar&&innerWidth<=1000&&o.b)$(k+"M").scrollIntoView({behavior:"smooth",block:"start"})}
 function opVer(k,id){const o=OPS[k],d=DB.find(x=>x.id==id);if(!d||d.lat==null||!o.map)return;o.map.setView([d.lat,d.lng],18);const m=o.mk&&o.mk[id];if(m&&m.openPopup)m.openPopup();if(innerWidth<=1000)$(k+"M").scrollIntoView({behavior:"smooth",block:"start"})}
 function opShow(k){opBuild(k);const o=OPS[k];if(o.map){setTimeout(()=>{o.map.invalidateSize();opDraw(k)},60)}opDraw(k)}
@@ -1082,37 +1122,47 @@ function opItem(k,d,n){const c=OPCF[k].modo=="c",bg=late(d)?`<span class="tag" s
   return `<div class="opi">${n?`<span class="n">${n}</span>`:""}<span class="ic">${icoSvg(d.fn,20)}</span><div class="bd"><b>${esc(d.fn)}</b><small>${esc([ptxt(d.r),d.prot?"prot. "+d.prot:""].filter(Boolean).join(" · ")||"sem endereço")} · ${S[d.s][0]}${c&&d.conc?" em "+fd(d.conc):""}${d.lat==null?" · sem local no mapa":""}</small>${bg}${rp}</div><div class="ac">${d.lat!=null?`<button class="btn sm" data-ver="${d.id}">Ver</button>`:""}${ac}</div></div>`}
 function opDetail(k,x,a){const c=OPCF[k].modo=="c",tt=x.t.p+x.t.a+x.t.c,pc=Math.round(x.t.c/tt*100),sv={};x.it.forEach(d=>sv[d.fn]=(sv[d.fn]||0)+1);
   const pf=opPerto(a,x,4),rt=c?null:opRota(x),lst=c?x.it.slice().sort((p,q)=>String(q.conc||"").localeCompare(String(p.conc||""))):rt.r.concat(rt.sl);
-  return `<button class="btn sm" data-back="1">← Todos os bairros</button><h3 style="margin:10px 0 4px">${esc(x.nome)}</h3>
-  <div class="opbar" title="${tt} obras no bairro"><i style="width:${x.t.p/tt*100}%;background:#ef5350"></i><i style="width:${x.t.a/tt*100}%;background:#f2b01e"></i><i style="width:${x.t.c/tt*100}%;background:#34c26f"></i></div>
-  <small style="color:var(--mu)">${x.t.p} pendentes · ${x.t.a} em andamento · ${x.t.c} concluídas · <b style="color:#34c26f">${pc}% concluído</b></small>
+  return `<button class="btn sm" data-back="1">← ${x.fr?"Todas as frentes":"Todos os bairros"}</button><h3 style="margin:10px 0 4px">${esc(x.nome)}</h3>
+  ${x.fr?`<small style="color:var(--mu)">${x.t.p} pendentes · ${x.t.a} em andamento · passa por: ${esc(x.bs.slice(0,4).join(", ")||"bairro não informado")}</small>`:`<div class="opbar" title="${tt} obras no bairro"><i style="width:${x.t.p/tt*100}%;background:#ef5350"></i><i style="width:${x.t.a/tt*100}%;background:#f2b01e"></i><i style="width:${x.t.c/tt*100}%;background:#34c26f"></i></div>
+  <small style="color:var(--mu)">${x.t.p} pendentes · ${x.t.a} em andamento · ${x.t.c} concluídas · <b style="color:#34c26f">${pc}% concluído</b></small>`}
   <p style="margin:8px 0 2px">${Object.keys(sv).sort((p,q)=>sv[q]-sv[p]).map(f=>`<span class="opchip">${esc(f)} <b>${sv[f]}</b></span>`).join("")}</p>
   ${!c&&(x.late||x.dup)?`<p style="margin:6px 0"><small>${x.late?x.late+" atrasada(s)":""}${x.late&&x.dup?" · ":""}${x.dup?x.dup+" em local repetido":""}</small></p>`:""}
   ${pf.length?`<p style="margin:8px 0 2px"><small style="color:var(--mu)">${c?"Bairros vizinhos com obras:":"Aproveite a saída, bairros por perto:"}</small><br>${pf.map(z=>`<span class="opg" data-b="${esc(z.y.key)}">${esc(z.y.nome)} · ${opKmT(z.km)} · ${z.y.n}</span>`).join("")}</p>`:""}
   ${!c&&rt.r.length>1?`<p style="margin:8px 0"><small style="color:var(--mu)">Sequência sugerida (atrasadas e repetidas primeiro, depois a mais próxima): ≈ ${opKmT(rt.km)} no total. Os números estão no mapa.</small></p>`:""}
   <div>${lst.slice(0,60).map((d,i)=>opItem(k,d,!c&&d.lat!=null?i+1:0)).join("")}${lst.length>60?`<p><small>Mostrando 60 de ${lst.length}.</small></p>`:""}</div>`}
-function opDraw(k){const o=OPS[k],cf=OPCF[k],c=cf.modo=="c",v=$(cf.id);if(!v||v.hidden)return;opBuild(k);if(o.busy)return;o.busy=1;try{
+function opDraw(k,sm){const o=OPS[k],cf=OPCF[k],c=cf.modo=="c",v=$(cf.id);if(!v||v.hidden)return;opBuild(k);if(o.busy)return;o.busy=1;try{
   const a=opAgg(k),sel=o.b?a.find(x=>x.key==o.b):null;if(o.b&&!sel)o.b=null;
-  const fns=[...new Set(DA().map(d=>d.fn))].sort(),sig=fns.join("|");if(o.sig!==sig){o.sig=sig;$(k+"Sv").innerHTML=`<option value="">Todos os serviços</option>`+fns.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join("")}$(k+"Sv").value=o.serv;
+  if(!sm){
+  const cn={};DA().forEach(d=>{if(c?d.s=="c":d.s!="c")cn[d.fn]=(cn[d.fn]||0)+1});
+  $(k+"C").innerHTML=`<span class="opc2${o.sv.size?"":" on"}" data-sv="">Todos os serviços</span>`+Object.keys(cn).sort((p,q)=>cn[q]-cn[p]).map(f=>`<span class="opc2${o.sv.has(f)?" on":""}" data-sv="${esc(f)}"><i>${icoSvg(f,15)}</i>${esc(f)} <b>${cn[f]}</b></span>`).join("");
+  if(!c){$(k+"Vb").classList.toggle("pri",o.vw=="b");$(k+"Vf").classList.toggle("pri",o.vw=="f");$(k+"Lk").hidden=o.vw!="f";$(k+"Lk").value=String(o.lk)}
   const T=a.reduce((s,x)=>{s.n+=x.n;s.p+=x.t.p;s.a+=x.t.a;s.late+=x.late;s.dup+=x.dup;s.sl+=x.sl;return s},{n:0,p:0,a:0,late:0,dup:0,sl:0});
   const kp=(n,l,col)=>`<div class="kpi" style="--c:${col}"><b>${n}</b><span>${l}</span></div>`;
-  if(c){const l7=ymd(new Date(Date.now()-7*864e5)),l30=ymd(new Date(Date.now()-30*864e5)),cc=DA().filter(d=>d.s=="c"&&(!o.serv||d.fn==o.serv));
+  if(c){const l7=ymd(new Date(Date.now()-7*864e5)),l30=ymd(new Date(Date.now()-30*864e5)),cc=DA().filter(d=>d.s=="c"&&(!o.sv.size||o.sv.has(d.fn)));
     $(k+"K").innerHTML=kp(a.length,"bairros atendidos","#34c26f")+kp(T.n,"concluídas"+(o.per?" no período":""),"#34c26f")+kp(cc.filter(d=>d.conc&&d.conc>=l7).length,"nos últimos 7 dias","#29b6f6")+kp(cc.filter(d=>d.conc&&d.conc>=l30).length,"nos últimos 30 dias","#29b6f6")+kp(a[0]?esc(a.slice().sort((p,q)=>q.n-p.n)[0].nome):"-","bairro com mais obras","#f2b01e")+kp(T.sl,"sem local no mapa","#93a9a0");
-    $(k+"B").innerHTML=a.length?`<b>${T.n}</b> obras concluídas em <b>${a.length}</b> bairros${o.serv?" ("+esc(o.serv)+")":""}. Clique em um círculo ou em um bairro da lista para ver o que já foi entregue ali.`:`Nenhuma obra concluída${o.per?" neste período":""} ainda. Marque obras como Concluídas e elas aparecem aqui, separadas do mapa de operação.`}
-  else{$(k+"K").innerHTML=kp(a.length,"bairros com demanda","#1fb97f")+kp(T.p,"pendentes","#ef5350")+kp(T.a,"em andamento","#f2b01e")+kp(T.late,"atrasadas","#000")+kp(T.dup,"em local repetido","#f2842a")+kp(T.sl,"sem local no mapa","#93a9a0");
+    $(k+"B").innerHTML=a.length?`<b>${T.n}</b> obras concluídas em <b>${a.length}</b> bairros${o.sv.size?" ("+[...o.sv].map(esc).join(", ")+")":""}. Clique em um círculo ou em um bairro da lista para ver o que já foi entregue ali.`:`Nenhuma obra concluída${o.per?" neste período":""} ainda. Marque obras como Concluídas e elas aparecem aqui, separadas do mapa de operação.`}
+  else{$(k+"K").innerHTML=kp(a.length,o.vw=="f"?"frentes de trabalho":"bairros com demanda","#1fb97f")+kp(T.p,"pendentes","#ef5350")+kp(T.a,"em andamento","#f2b01e")+kp(T.late,"atrasadas","#000")+kp(T.dup,"em local repetido","#f2842a")+kp(T.sl,"sem local no mapa","#93a9a0");
     const pri=a.filter(x=>x.cen).sort((p,q)=>(q.score-p.score)||(q.n-p.n)),tp=pri[0];
-    if(tp){const pf=opPerto(a,tp,3);$(k+"B").innerHTML=`🎯 <b>Sugestão de operação:</b> comece por <span class="opg" data-b="${esc(tp.key)}">${esc(tp.nome)}</span> — <b>${tp.n}</b> demanda(s): ${tp.t.p} pendente(s), ${tp.t.a} em andamento${tp.late?", "+tp.late+" atrasada(s)":""}${tp.dup?", "+tp.dup+" em local repetido":""}.`+(pf.length?`<br><small>Aproveite a saída e atenda também: </small>${pf.map(z=>`<span class="opg" data-b="${esc(z.y.key)}">${esc(z.y.nome)} · ${opKmT(z.km)} · ${z.y.n}</span>`).join("")}`:"")+`<br><small>Prioridade = pendentes + atrasadas + locais repetidos (+ metade das em andamento).</small>`}
+    if(tp&&o.vw=="f"){const rt=opRota(tp);$(k+"B").innerHTML=`🚧 <b>Maior frente de trabalho:</b> <span class="opg" data-b="${esc(tp.key)}">${esc(tp.nome)}</span> — <b>${tp.n}</b> demanda(s) a até ${opKmT(o.lk)} umas das outras, percurso de ≈ ${opKmT(rt.km)}${tp.late?", "+tp.late+" atrasada(s)":""}. Uma equipe resolve tudo de uma vez.<br><small>${a.nSolo>0?a.nSolo+" obra(s) ficam isoladas (sem vizinha por perto). ":""}${a.nSL?a.nSL+" sem local no mapa. ":""}Dica: escolha o serviço nos botões acima (ex.: Tapa-buraco) para montar a frente só com ele.</small>`}
+    else if(tp){const pf=opPerto(a,tp,3);$(k+"B").innerHTML=`🎯 <b>Sugestão de operação:</b> comece por <span class="opg" data-b="${esc(tp.key)}">${esc(tp.nome)}</span> — <b>${tp.n}</b> demanda(s): ${tp.t.p} pendente(s), ${tp.t.a} em andamento${tp.late?", "+tp.late+" atrasada(s)":""}${tp.dup?", "+tp.dup+" em local repetido":""}.`+(pf.length?`<br><small>Aproveite a saída e atenda também: </small>${pf.map(z=>`<span class="opg" data-b="${esc(z.y.key)}">${esc(z.y.nome)} · ${opKmT(z.km)} · ${z.y.n}</span>`).join("")}`:"")+`<br><small>Prioridade = pendentes + atrasadas + locais repetidos (+ metade das em andamento).</small>`}
     else $(k+"B").innerHTML=a.length?`Há demandas, mas nenhuma tem local no mapa ainda. Use "Completar endereços" ou "Localizar pendentes" no Painel.`:`Nenhuma demanda pendente. 🎉`}
   // lista / detalhe
   const S2=$(k+"S");
   if(sel){S2.innerHTML=opDetail(k,sel,a)}
-  else S2.innerHTML=`<h3>${c?"Bairros com obras concluídas":"Bairros para operar"}</h3>`+(a.length?a.map(x=>`<div class="opb" data-b="${esc(x.key)}" style="--c:${x.col}"><i class="rk">${c?x.rk||(a.indexOf(x)+1):x.key=="~"?"-":x.pr+1}</i><div class="bd"><b>${esc(x.nome)}</b><div class="opbar"><i style="width:${x.t.p/(x.t.p+x.t.a+x.t.c)*100}%;background:#ef5350"></i><i style="width:${x.t.a/(x.t.p+x.t.a+x.t.c)*100}%;background:#f2b01e"></i><i style="width:${x.t.c/(x.t.p+x.t.a+x.t.c)*100}%;background:#34c26f"></i></div><small>${c?x.n+" concluída(s)":x.t.p+" pend. · "+x.t.a+" and."+(x.late?" · "+x.late+" atras.":"")+(x.dup?" · "+x.dup+" rep.":"")}${x.sl?" · "+x.sl+" sem local":""}${!x.cen&&x.key!="~"?" · sem círculo":""}</small></div><span class="sc">${x.n}<small>${c?(x.n==1?"obra":"obras"):(x.n==1?"demanda":"demandas")}</small></span></div>`).join(""):`<p><small>Nada para mostrar.</small></p>`);
+  else S2.innerHTML=`<h3>${c?"Bairros com obras concluídas":o.vw=="f"?"Frentes de trabalho (por proximidade)":"Bairros para operar"}</h3>`+(a.length?a.map(x=>`<div class="opb" data-b="${esc(x.key)}" style="--c:${x.col}"><i class="rk">${c?x.rk||(a.indexOf(x)+1):x.key=="~"?"-":x.pr+1}</i><div class="bd"><b>${esc(x.nome)}</b><div class="opbar"><i style="width:${x.t.p/(x.t.p+x.t.a+x.t.c)*100}%;background:#ef5350"></i><i style="width:${x.t.a/(x.t.p+x.t.a+x.t.c)*100}%;background:#f2b01e"></i><i style="width:${x.t.c/(x.t.p+x.t.a+x.t.c)*100}%;background:#34c26f"></i></div><small>${c?x.n+" concluída(s)":x.t.p+" pend. · "+x.t.a+" and."+(x.late?" · "+x.late+" atras.":"")+(x.dup?" · "+x.dup+" rep.":"")}${x.sl?" · "+x.sl+" sem local":""}${!x.cen&&x.key!="~"?" · sem círculo":""}</small></div><span class="sc">${x.n}<small>${c?(x.n==1?"obra":"obras"):(x.n==1?"demanda":"demandas")}</small></span></div>`).join(""):`<p><small>Nada para mostrar.</small></p>`);
   // legenda
-  $(k+"L").innerHTML=c?`<span><i class="dot" style="background:#34c26f"></i>Círculo = área do bairro; número = obras concluídas</span><span>Concluídas ficam neste mapa e saem do mapa de operação</span>`:`<span><i class="dot" style="background:#ef5350"></i>Alta prioridade</span><span><i class="dot" style="background:#f2842a"></i>Média</span><span><i class="dot" style="background:#29b6f6"></i>Baixa</span><span>Círculo = área aproximada do bairro; número = demandas; 1º, 2º, 3º = onde operar primeiro</span>`;
+  $(k+"L").innerHTML=c?`<span><i class="dot" style="background:#34c26f"></i>Círculo = área do bairro; número = obras concluídas</span><span>Concluídas ficam neste mapa e saem do mapa de operação</span>`:`<span><i class="dot" style="background:#ef5350"></i>Alta prioridade</span><span><i class="dot" style="background:#f2842a"></i>Média</span><span><i class="dot" style="background:#29b6f6"></i>Baixa</span><span>Círculo = área aproximada (${o.vw=="f"?"da frente de trabalho":"do bairro"}); número na borda = demandas; cada ícone fica no endereço da obra (aproxime o mapa)</span>`;
+  }
   // mapa
   if(o.map){o.lg.clearLayers();o.mk={};const z=o.map.getZoom();
     a.forEach(x=>{if(!x.cen)return;const dim=sel&&sel!==x,col=x.col;
       const ci=L.circle(x.cen,{radius:x.r,color:col,weight:sel===x?4:2,fillColor:col,fillOpacity:dim?.06:sel===x?.12:.26,opacity:dim?.35:.95}).addTo(o.lg);ci.on("click",()=>opSel(k,x.key));
-      if(sel!==x){const m=L.marker(x.cen,{icon:L.divIcon({className:"opl-w",iconSize:[0,0],html:`<div class="opl" style="--c:${col};${dim?"opacity:.55;":""}">${!c&&x.pr<3?`<i>${x.pr+1}º</i>`:""}<b>${x.n}</b>${z>=13?`<span>${esc(x.nome)}</span>`:""}</div>`}),zIndexOffset:400}).addTo(o.lg);m.on("click",()=>opSel(k,x.key))}});
+      if(sel!==x){const m=L.marker([x.cen[0]+x.r/111320,x.cen[1]],{icon:L.divIcon({className:"opl-w",iconSize:[0,0],html:`<div class="opl" style="--c:${col};${dim?"opacity:.55;":""}">${!c&&x.pr<3?`<i>${x.pr+1}º</i>`:""}<b>${x.n}</b>${z>=13?`<span>${esc(x.nome)}</span>`:""}</div>`}),zIndexOffset:400}).addTo(o.lg);m.on("click",()=>opSel(k,x.key))}});
+    let nn=0,mais=false;
+    if(z>=14){const bd=o.map.getBounds?o.map.getBounds():null,mine=sel?new Set(sel.it.map(d=>d.id)):null,sz=z>=16?32:26;
+      outer:for(const x of a){for(const d of x.it){if(d.lat==null||(mine&&mine.has(d.id)))continue;if(bd&&!bd.contains([d.lat,d.lng]))continue;if(++nn>700){mais=true;break outer}
+        const m=L.marker([d.lat,d.lng],{icon:icW(d.fn,S[d.s][1],late(d),d.ap&&d.lq=="bairro",sz),title:`${d.fn} – ${d.r||d.b}`,zIndexOffset:300}).addTo(o.lg);m.bindPopup(infoHtml(d),{maxWidth:330});o.mk[d.id]=m}}}
+    $(k+"L").dataset.mais=mais?"1":"";
     if(sel){const rt=c?null:opRota(sel),ord=c?sel.it.filter(d=>d.lat!=null):rt.r;
       if(rt&&rt.r.length>1)L.polyline(rt.r.map(d=>[d.lat,d.lng]),{color:"#ffffff",weight:3,opacity:.85,dashArray:"7 9"}).addTo(o.lg);
       ord.forEach((d,i)=>{const sz=38,b=icW(d.fn,S[d.s][1],late(d),d.ap&&d.lq=="bairro",sz),bh=b.options?b.options.html:b.html;
