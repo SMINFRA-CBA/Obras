@@ -186,3 +186,9 @@ OPERACAO: ICONES, SERVICOS E FRENTES (versao 28)
 - Botoes de servico no topo (podem ser varios ao mesmo tempo): filtram circulos, lista e icones.
 - "Frentes de trabalho": agrupa as obras que estao a ate 300 m, 500 m ou 1 km umas das outras, para mandar uma equipe so.
   Escolha o servico (ex.: Tapa-buraco) e clique em uma frente para ver a sequencia numerada.
+
+
+TV: MAPA DAS OCORRENCIAS (versao 29)
+- O slide "Mapa das ocorrencias" do painel de TV agora usa os mesmos icones da aba Mapa e, ao clicar (ou tocar) em um icone,
+  abre o balao com as informacoes da obra. Enquanto o balao esta aberto o painel nao troca de slide nem redesenha o mapa;
+  ele fecha sozinho depois de 1 minuto. As cores da situacao seguem o botao "Cores da situacao" da aba Mapa.

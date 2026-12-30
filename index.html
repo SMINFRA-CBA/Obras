@@ -84,7 +84,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .tvp2,.tvmore{font-size:2.3vh;color:#9db3a9;margin:.4vh 0}.tvfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:2.3vh;color:#9db3a9}
 .tvall{font:inherit;font-weight:700;background:#1fb97f;color:#06130d;border:0;border-radius:1vh;padding:1vh 1.6vw;cursor:pointer}
 .tvm{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 "Segoe UI",Arial,sans-serif;color:#06130d;border:3px solid #fff;box-sizing:border-box}
-.tvm{position:relative}.tvm.ic{background:#fff;border-width:4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.tvm .tvn{position:absolute;right:-7px;top:-9px;min-width:20px;height:20px;border-radius:10px;background:#06130d;color:#fff;font:800 13px/18px "Segoe UI",Arial,sans-serif;text-align:center;padding:0 4px;border:2px solid #fff;box-sizing:border-box}.tvm.ag{border-color:#29b6f6;animation:tvp 1.6s infinite}.tvm.ag.ic{background:#fff}.tvm.dm{opacity:.55;border-width:2px}.tvm.foc{border-color:#ffeb3b;border-width:4px;transform:scale(1.25)}
+.tvm{position:relative}#tv .leaflet-popup-content{font-size:max(15px,1.9vh);line-height:1.45;margin:1.2vh 1.6vh}#tv .leaflet-popup-content-wrapper{border-radius:1.2vh}#tv .leaflet-popup-content .info{font-size:inherit}.tvm.ic{background:#fff;border-width:4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.tvm .tvn{position:absolute;right:-7px;top:-9px;min-width:20px;height:20px;border-radius:10px;background:#06130d;color:#fff;font:800 13px/18px "Segoe UI",Arial,sans-serif;text-align:center;padding:0 4px;border:2px solid #fff;box-sizing:border-box}.tvm.ag{border-color:#29b6f6;animation:tvp 1.6s infinite}.tvm.ag.ic{background:#fff}.tvm.dm{opacity:.55;border-width:2px}.tvm.foc{border-color:#ffeb3b;border-width:4px;transform:scale(1.25)}
 @keyframes tvp{0%{box-shadow:0 0 0 0 #29b6f6cc}100%{box-shadow:0 0 0 24px #29b6f600}}
 .info{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .lq0,.lq1{color:#f2b01e;font-weight:700}.lq2{color:#9db3a9}.lq3{color:#1fb97f}
@@ -194,7 +194,7 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
         <aside class="card panel" id="panel"></aside>
       </div>
     <div id="v-cfg" class="card" hidden>
-      <p><small>Versão do programa: <b>28</b> (Operação: ícones nos endereços, filtro por serviço, frentes de trabalho)</small></p>
+      <p><small>Versão do programa: <b>29</b> (TV: mapa das ocorrências com ícones e balão clicável)</small></p>
       <h3>Mapa</h3><p>Mapa de satélite com nomes de ruas (Esri), gratuito e sem chave. É preciso internet.</p>
       <h3>Solicitações e vereadores</h3>
       <label>Meu nome (aparece nas solicitações que eu criar)<input type="text" id="cfgMeu"></label>
@@ -973,9 +973,13 @@ function tvInit(){if(!window.L)return false;
   if(!TVmap){TVmap=L.map("tvmap",{zoomControl:false,attributionControl:false});const E="https://server.arcgisonline.com/ArcGIS/rest/services/";
     L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:17,maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap);L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(TVmap)}
   TVmap.invalidateSize();TVmk.forEach(m=>m.remove());TVmk=[];return true}
-function tvMapa(){TVsig="";if(!tvInit())return;const pts=DA().filter(d=>d.lat!=null);
-  pts.forEach(d=>TVmk.push(L.marker([d.lat,d.lng],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],html:`<div style="width:26px;height:26px;border-radius:50%;background:${S[d.s][1]};border:3px solid #fff"></div>`})}).addTo(TVmap)));
-  if(pts.length)TVmap.fitBounds(pts.map(d=>[d.lat,d.lng]),{maxZoom:15,padding:[40,40]});else TVmap.setView([-15.601,-56.097],12)}
+var TVpop=false,TVmf=0,TVpopT=null;
+function tvMapa(){TVsig="";if(!window.L)return;if(TVpop&&TVmap)return;if(!tvInit())return;
+  if(!TVmap._pp){TVmap._pp=1;TVmap.on("popupopen",()=>{TVpop=true;TVlast=Date.now();clearTimeout(TVpopT);TVpopT=setTimeout(()=>{if(TVmap.closePopup)TVmap.closePopup()},60000)});TVmap.on("popupclose",()=>{TVpop=false;TVlast=Date.now();clearTimeout(TVpopT)})}
+  const pts=DA().filter(d=>d.lat!=null);
+  pts.forEach(d=>{const sz=40,m=L.marker([d.lat,d.lng],{icon:icW(d.fn,S[d.s][1],late(d),d.ap&&d.lq=="bairro",sz),title:`${d.fn}${d.prot?" · "+d.prot:""} – ${d.r||d.b}`}).addTo(TVmap);
+    m.bindPopup(infoHtml(d),{maxWidth:520,autoPan:true});TVmk.push(m)});
+  if(!TVmf){TVmf=1;if(pts.length)TVmap.fitBounds(pts.map(d=>[d.lat,d.lng]),{maxZoom:15,padding:[40,40]});else TVmap.setView([-15.601,-56.097],12)}}
 /* mapa ao vivo: obras acontecendo agora + próximas, com zoom ao clicar */
 let TVfoc=null,TVfocT=null,TVsig="",TVlast=Date.now(),TVfix=true;try{TVfix=localStorage.getItem("cb_tvfix")!="0"}catch(e){}
 const tvLoc=d=>{const r=(d.r||"").replace(/\s*\(.*$/,"").trim(),b=d.b&&d.b!="Sem bairro"?d.b:"";return esc(r||b||"local não informado")+(r&&b?" · "+esc(b):"")};
@@ -1020,12 +1024,12 @@ function tvFocus(id){TVlast=Date.now();clearTimeout(TVfocT);TVfoto=null;
 $("tvside").addEventListener("click",e=>{const x=e.target.closest(".tvx");if(x){e.stopPropagation();const d=DB.find(o=>o.id==+x.dataset.id);if(d&&confirm("Desativar esta obra? Ela some do painel, da lista e do mapa (você pode reativar em Mostrar: desativadas)."))
     {d.off=1;if(d.ag)d.ag="";if(TVfoc==d.id)TVfoc=null;save();render();tvDraw()}return}const c=e.target.closest(".tvc");if(c)return tvFocus(+c.dataset.id);if(e.target.closest("#tvAll"))tvFocus(null)});
 let TVidle=null;document.addEventListener("mousemove",()=>{if(!TVon)return;$("tv").classList.remove("idle");clearTimeout(TVidle);TVidle=setTimeout(()=>$("tv").classList.add("idle"),4000)});
-function tvDraw(){if(!TVon)return;const sl=tvSlides();TVi=((TVi%sl.length)+sl.length)%sl.length;const s=sl[TVi];
+function tvDraw(){if(!TVon)return;const sl=tvSlides();TVi=((TVi%sl.length)+sl.length)%sl.length;const s=sl[TVi];if(!s.map){TVmf=0;TVpop=false}
   $("tvT").textContent=s.t;$("tvF").innerHTML=sl.map((_,i)=>`<i class="${i==TVi?"on":""}"></i>`).join("");
   if(s.map||s.live){$("tvB").hidden=true;$("tvlv").hidden=false;$("tvside").hidden=!s.live;if(s.live)tvLive();else tvMapa()}else{$("tvlv").hidden=true;$("tvB").hidden=false;$("tvB").innerHTML=s.h}}
 const tvTick=()=>{$("tvC").textContent=new Date().toLocaleString("pt-BR",{weekday:"long",day:"2-digit",month:"long",hour:"2-digit",minute:"2-digit",second:"2-digit"})};
 async function tvStart(){TVon=true;TVi=0;TVfoc=null;TVsig="";TVlast=Date.now();TVpause=false;$("tvLogo").src=document.querySelector("header img").src;$("tv").hidden=false;document.body.style.overflow="hidden";tvDraw();tvTick();
-  clearInterval(TVt);clearInterval(TVd);clearInterval(TVc);TVc=setInterval(tvTick,1000);TVt=setInterval(()=>{if(TVpause)return;if(TVfix){if(TVi!=0&&Date.now()-TVlast>44000){TVi=0;tvDraw()}}else{TVi++;tvDraw()}},TVsec*1000);
+  clearInterval(TVt);clearInterval(TVd);clearInterval(TVc);TVc=setInterval(tvTick,1000);TVt=setInterval(()=>{if(TVpause||TVpop)return;if(TVfix){if(TVi!=0&&Date.now()-TVlast>44000){TVi=0;tvDraw()}}else{TVi++;tvDraw()}},TVsec*1000);
   TVd=setInterval(()=>{if(SB)syncNuvem();tvDraw()},20000);if(SB){clearInterval(syI);syI=setInterval(syncNuvem,20000)}
   try{WL=await navigator.wakeLock.request("screen")}catch(e){}}
 function tvStop(){TVon=false;$("tv").hidden=true;document.body.style.overflow="";clearInterval(TVt);clearInterval(TVd);clearInterval(TVc);try{WL&&WL.release()}catch(e){}WL=null;
