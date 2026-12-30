@@ -55,7 +55,7 @@ small{color:var(--mu)}.th{width:100%;border-radius:6px;margin-top:4px}
 .sf{display:flex;align-items:center;gap:12px;padding:12px 5vw;border-top:1px solid #24352f}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}.main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.ba{grid-template-columns:1fr}}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}main{min-width:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){nav{position:fixed!important;left:0;right:0;bottom:0;z-index:800;background:var(--sf);border-top:1px solid var(--bd);flex-wrap:nowrap!important;overflow-x:auto;padding:6px 8px;gap:6px;margin:0}nav a{flex:0 0 auto;white-space:nowrap;padding:10px 14px}body{padding-bottom:70px}
+@media(max-width:700px){nav{position:sticky!important;top:0;z-index:800;background:var(--sf);border-bottom:1px solid var(--bd);flex-wrap:nowrap!important;overflow-x:auto;padding:6px 8px;gap:6px;margin:0}nav a{flex:0 0 auto;white-space:nowrap;padding:10px 14px}body{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}
 #lista table,#lista tbody,#lista tr,#lista td{display:block;width:100%}#lista tr:first-child{display:none}#lista tr{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:10px}#lista td{border:0;padding:3px 0}.bar:not(.open){display:none}#bFilt{display:inline-block!important}.kpi{padding:8px}.hero p:nth-of-type(1){display:none}}
 #bFilt{display:none}
 @media(max-width:700px){#piL table,#piL tbody,#piL tr,#piL td{display:block;width:100%}#piL tr:first-child{display:none}#piL tr{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:10px}#piL td{border:0;padding:4px 0}#piL td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mu)}#piL input[type=text]{min-width:0!important;width:100%}select,input,textarea{font-size:16px}header{padding:6px 10px}.btn{font-size:14px}header img{height:42px}.wrap{padding:10px;gap:12px}#map{height:62vh}.hero h1{font-size:22px}.btn{padding:8px 10px}.kpi b{font-size:22px}}
@@ -111,6 +111,32 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
 .ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}.ind h4{margin:0 0 10px}
 @media print{body.printos>*:not(#osv){display:none!important}body.printos #osv{position:static;overflow:visible;padding:0}#osv .noprint{display:none!important}}
 @media print{header,nav,.hero,.kpis,.bar,.noprint,#v-mapa{display:none!important}body,.card{background:#fff;color:#000}.wrap{display:block;padding:0}.tw{max-height:none}th,td{border-color:#999;background:#fff;color:#000}}
+
+.opban{background:linear-gradient(100deg,#1d3a2f,#17231f 70%);border:1px solid var(--gr);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.6}
+.opban b{color:#fff}.opban small{color:var(--mu)}
+.opg{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:99px;border:1px solid var(--gr);background:#12201b;color:#e8f1ed;cursor:pointer;font-size:13px;font-weight:600}
+.opg:hover{background:var(--gr);color:#06130d}
+.opt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.opmap{z-index:0;height:600px;border-radius:8px;background:var(--sf2);display:flex;align-items:center;justify-content:center;color:var(--mu);scroll-margin-top:64px}
+.opw:fullscreen{background:var(--bg);padding:12px;overflow:auto;align-content:start}.opw:fullscreen .opmap{height:calc(100vh - 170px)}.opw:fullscreen .panel{max-height:calc(100vh - 30px)}
+.opb{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--sf2)}
+.opb:hover{border-color:var(--gr);border-left-color:var(--c)}
+.opb .rk{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--c);color:#06130d;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.opb .bd{flex:1;min-width:0}.opb .bd b{display:block;overflow-wrap:anywhere}.opb small,.opi small{color:var(--mu);display:block;line-height:1.35}
+.opb .sc{font-size:22px;font-weight:800;line-height:1}.opb .sc small{font-size:10px;font-weight:600}
+.opbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#0c1512;margin:5px 0}.opbar i{display:block;height:100%}
+.opi{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.opi .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#fff;color:#06130d;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.opi .ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.opi .bd{flex:1;min-width:0}.opi .bd b{display:block;overflow-wrap:anywhere}
+.opi .ac{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.opchip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:99px;background:var(--sf2);border:1px solid var(--bd);font-size:12px}
+.opl-w{background:none;border:0}
+.opl{position:absolute;transform:translate(-50%,-50%);background:rgba(8,16,13,.9);color:#fff;border:2px solid var(--c);border-radius:12px;padding:3px 9px;text-align:center;white-space:nowrap;box-shadow:0 2px 8px #000a;cursor:pointer;font-family:sans-serif}
+.opl b{font-size:18px;display:block;line-height:1.15}.opl span{font-size:11px;color:#cfe0d8;display:block;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.opl i{position:absolute;left:-10px;top:-12px;background:var(--c);color:#06130d;font-style:normal;font-weight:800;font-size:11px;border-radius:99px;padding:1px 6px;border:2px solid #fff}
+.opn{position:absolute;right:-7px;top:-7px;background:#06130d;color:#fff;border:2px solid #fff;border-radius:99px;min-width:19px;height:19px;font:800 11px/15px sans-serif;text-align:center;box-sizing:border-box;padding:0 3px}
+@media(max-width:700px){.opmap{height:430px}.opban{font-size:14px}}
 </style>
 </head>
 <body>
@@ -126,6 +152,8 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
     <a data-v="prio" tabindex="0">Por onde começar</a>
     <a data-v="os" tabindex="0">Ordens de serviço</a>
     <a data-v="mapa" tabindex="0">Mapa</a>
+    <a data-v="op" tabindex="0">Operação por bairro</a>
+    <a data-v="oc" tabindex="0">Concluídas por bairro</a>
     <a data-v="ind" tabindex="0">Indicadores</a>
     <a data-v="cfg" tabindex="0">Configurações</a>
   </nav>
@@ -149,18 +177,20 @@ tr.off{opacity:.55}#bulk .btn.sm{white-space:nowrap}
       <div id="v-prio" class="card" hidden></div>
       <div id="v-os" class="card" hidden></div>
       <div id="v-ind" hidden></div>
+      <div id="v-op" hidden></div>
+      <div id="v-oc" hidden></div>
       <div id="v-mapa" class="main" hidden>
         <div class="card">
-          <div class="row" style="margin-top:0"><input type="text" id="busca" placeholder="Buscar endereço em Cuiabá" style="flex:1;min-width:180px"><button class="btn sm" id="bb">Buscar</button><button class="btn sm" id="gps">Usar minha localização</button></div>
+          <div class="row" style="margin-top:0"><input type="text" id="busca" placeholder="Buscar endereço em Cuiabá" style="flex:1;min-width:180px"><button class="btn sm" id="bb">Buscar</button><button class="btn sm" id="gps">Usar minha localização</button><button class="btn sm" id="bCores"></button></div>
           <div id="busR" class="noprint"></div>
           <div id="mapInfo" class="info"></div>
           <div id="map">Carregando o mapa...</div>
-          <div class="leg"><span><i class="dot" style="background:var(--rd)"></i>Pendente</span><span><i class="dot" style="background:var(--am)"></i>Em andamento</span><span><i class="dot" style="background:var(--ok)"></i>Concluído</span><span>Contorno preto = atrasada</span><span id="leg2" style="display:flex;flex-wrap:wrap;gap:4px 0">O desenho no ponto mostra o tipo de serviço</span><span>Nomes das ruas aparecem ao aproximar</span></div>
+          <div class="leg"><span id="legS" style="display:contents"><span><i class="dot" style="background:var(--rd)"></i>Pendente</span><span><i class="dot" style="background:var(--am)"></i>Em andamento</span><span><i class="dot" style="background:var(--ok)"></i>Concluído</span><span>Contorno preto = atrasada</span></span><span id="leg2" style="display:flex;flex-wrap:wrap;gap:4px 0">O desenho no ponto mostra o tipo de serviço</span><span>Nomes das ruas aparecem ao aproximar</span></div>
         </div>
         <aside class="card panel" id="panel"></aside>
       </div>
     <div id="v-cfg" class="card" hidden>
-      <p><small>Versão do programa: <b>24</b> (botão Instalar no celular, aviso de desativadas)</small></p>
+      <p><small>Versão do programa: <b>26</b> (abas Operação por bairro e Concluídas por bairro; TV sem botão Desativar)</small></p>
       <h3>Mapa</h3><p>Mapa de satélite com nomes de ruas (Esri), gratuito e sem chave. É preciso internet.</p>
       <h3>Solicitações e vereadores</h3>
       <label>Meu nome (aparece nas solicitações que eu criar)<input type="text" id="cfgMeu"></label>
@@ -369,7 +399,7 @@ function render(){
   bulkUi();mapInfo();
   $("leg2").innerHTML=[...new Set(flt().filter(d=>d.lat!=null).map(d=>d.fn))].sort().map(f=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><i style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #9db3a9;align-items:center;justify-content:center;box-sizing:border-box">${icoSvg(f,14)}</i>${esc(f)}</span>`).join("")||"O desenho no ponto mostra o tipo de serviço";
   if(sl)$("imp2").textContent=gq?$("imp2").textContent:`${sl} sem local no mapa`;
-  drawMarkers();panel();renderOS();renderInd();
+  drawMarkers();panel();renderOS();renderInd();opRefresh();
 }
 const ICO={
 bur:'<rect x="1.5" y="9" width="21" height="13" rx="3" fill="#6b7280"/><ellipse cx="12" cy="16" rx="7" ry="3.6" fill="#1f2937"/><path d="M6.5 13.500l2 1.200M17.5 13.500l-2 1.2" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round"/><path d="M12 1.500l4.5 7h-9z" fill="#fbbf24" stroke="#92400e" stroke-width=".8" stroke-linejoin="round"/>',
@@ -387,7 +417,8 @@ equ:'<path d="M12 2.500l5.5 16.500h-11z" fill="#f97316"/><path d="M9.3 10.500h5.
 out:'<circle cx="12" cy="12" r="10" fill="#6366f1"/><path d="M12 10.500v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.5" fill="#fff"/>'};
 const icoK=fn=>{const x=nz(fn);return /buraco|tapa|massa/.test(x)?"bur":/bueiro|limpeza|boca de lobo/.test(x)?"bue":/drenag|dreno|alagament/.test(x)?"dre":/patrol/.test(x)?"pat":/pavim|capa|recap/.test(x)?"pav":/meio|sarjeta/.test(x)?"mf":/calc/.test(x)?"cal":/ponte|travess/.test(x)?"pon":/muro/.test(x)?"mur":/reform/.test(x)?"ref":/sinaliz/.test(x)?"sin":/equip|abandon/.test(x)?"equ":"out"};
 const icoSvg=(fn,px)=>`<svg width="${px}" height="${px}" viewBox="0 0 24 24" style="display:block">${ICO[icoK(fn)]}</svg>`;
-const icW=(fn,col,late,dash,sz)=>L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;border:4px ${dash?"dashed":"solid"} ${col};${late?"box-shadow:0 0 0 2px #000;":""}display:flex;align-items:center;justify-content:center;box-sizing:border-box;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">${icoSvg(fn,Math.round(sz*.56))}</div>`});
+let CORES=false;try{CORES=localStorage.getItem("cb_cores")=="1"}catch(e){}
+const icW=(fn,col,late,dash,sz)=>L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;border:${CORES?4:3}px ${dash?"dashed":"solid"} ${CORES?col:(dash?"#8a9a93":"#fff")};${late&&CORES?"box-shadow:0 0 0 2px #000;":""}display:flex;align-items:center;justify-content:center;box-sizing:border-box;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">${icoSvg(fn,Math.round(sz*.56))}</div>`});
 function drawMarkers(){
   REDR=true;MK.forEach(m=>m.remove());MK=[];if(DM){DM.remove();DM=null}REDR=false;
   if(!MAP)return;const z=MAP.getZoom();if(sel!==LASTSEL){POPX=null;LASTSEL=sel}
@@ -494,11 +525,16 @@ async function cepBusca(cep){
   return null}
 const fora=d=>d.lat!=null&&d.ap&&(!(d.lat>BB.a&&d.lat<BB.b&&d.lng>BB.c&&d.lng<BB.d)||(d.lq=="rua"&&!/[a-zà-ú]{3}/i.test(d.r||"")));
 async function geoQueue(){if(gq)return;gq=true;try{await geoRun()}catch(e){$("msg").textContent="Erro ao localizar: "+(e&&e.message||e)}finally{gq=false;$("imp2").textContent=""}}
-async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0;DB.forEach(d=>{if(fora(d)){d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.lq=""}});
-  const q1=async q=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&viewbox=-56.35,-15.35,-55.8,-15.85&bounded=1&q=${encodeURIComponent(q)}`);if(!r.ok)throw new Error("erro "+r.status);const j=await r.json();return j.find(x=>+x.lat>-15.85&&+x.lat<-15.35&&+x.lon>-56.35&&+x.lon<-55.8)};
-  const wait=()=>new Promise(r=>setTimeout(r,1100)),pend=()=>DB.filter(x=>x.lat==null&&!x.gt&&!x.off).length;
-  for(let d;(d=DB.find(x=>x.lat==null&&!x.gt&&!x.off));){
-    $("imp2").textContent=`Localizando no mapa (faltam ${pend()}): ${d.r||d.cep||d.b}...`;
+async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0,corr=0;DB.forEach(d=>{if(fora(d)){d.lat=null;d.lng=null;d.gt=0;d.ap=0;d.lq=""}});
+  const nzs=s=>nz(String(s||"")).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const roadOk=(x,core,bb)=>{if(!x.address)return true;const a=x.address,rd=nzs(a.road||a.pedestrian||a.footway||a.path||""),cr=nzs(core);if(!rd||!cr)return false;
+    const toks=cr.split(" ").filter(w=>!/^(de|da|do|das|dos|e)$/.test(w)),pal=rd.split(" ");if(!toks.every(w=>pal.includes(w)))return false;
+    if(cr.replace(/ /g,"").length<=3&&bb){const sb=nzs([a.suburb,a.neighbourhood,a.city_district,a.quarter].filter(Boolean).join(" ")),nb=nzs(bb);if(!sb||!(sb.includes(nb)||nb.includes(sb)))return false}
+    return true};
+  const q1=async(q,core,bb)=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&viewbox=-56.35,-15.35,-55.8,-15.85&bounded=1&q=${encodeURIComponent(q)}`);if(!r.ok)throw new Error("erro "+r.status);const j=(await r.json()).filter(x=>+x.lat>-15.85&&+x.lat<-15.35&&+x.lon>-56.35&&+x.lon<-55.8);return core?j.find(x=>roadOk(x,core,bb)):j[0]};
+  const wait=()=>new Promise(r=>setTimeout(r,1100)),pend=()=>DB.filter(x=>(x.lat==null&&!x.gt&&!x.off)||needRev(x)).length;
+  for(let d;(d=DB.find(x=>(x.lat==null&&!x.gt&&!x.off)||needRev(x)));){
+    const rev=d.lat!=null;$("imp2").textContent=`${rev?"Conferindo os endereços já marcados":"Localizando no mapa"} (faltam ${pend()}): ${d.r||d.cep||d.b}...`;
     let cc=null;
     if(d.cep&&!d.cepT){d.cepT=1;cc=await cepBusca(d.cep);if(cc){cepOk++;if(!d.r&&cc.r)d.r=cc.r;if((!d.b||d.b=="Sem bairro")&&cc.b)d.b=cc.b}}
     const rc=(d.r||"").replace(/\s*\(.*$/,"").replace(/^r\.?\s+/i,"Rua ").replace(/^av\.?\s+/i,"Avenida ").replace(/\s+(q|n|nº|n°|numero|número|casa|lote|lt|quadra|qd)\s.*$/i,"").replace(/\s*,?\s*(n[ºo°.]\s*)?\d+\s*$/i,"").replace(/\s*,\s*(lateral|pr[óo]ximo|esquina|perto|em frente|ao lado).*$/i,"").replace(/\s+(esquina|esq\.?|cruzamento|cruz\.?)\s.*$/i,"").trim(),qs=[];
@@ -506,22 +542,27 @@ async function geoRun(){let falhou="",ok=0,nao=0,cepOk=0;DB.forEach(d=>{if(fora(
     if(rua){qs.push(`${rc}, ${bb?bb+", ":""}Cuiabá, MT`);if(bb)qs.push(`${rc}, Cuiabá, MT`)}
     const nStreet=qs.length;if(bb)qs.push(`${bb}, Cuiabá, MT`);
     let hit=null,ix=-1;
-    try{for(const q of qs){ix++;hit=await q1(q);await wait();if(hit)break}}catch(e){falhou=e&&e.message||"sem internet";break}
+    const core=rc.replace(/^(rua|avenida|av\.?|travessa|alameda|estrada|rodovia|r\.)\s+/i,"");
+    try{for(const q of qs){ix++;hit=await q1(q,ix<nStreet?core:null,bb);await wait();if(hit)break}}catch(e){falhou=e&&e.message||"sem internet";break}
     const cepPonto=cc&&cc.lat!=null&&cc.lat>BB.a&&cc.lat<BB.b&&cc.lng>BB.c&&cc.lng<BB.d;
     if(hit&&ix<nStreet){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="rua";ok++}
     else if(cepPonto){d.lat=cc.lat;d.lng=cc.lng;d.ap=1;d.lq="cep";ok++}
     else if(hit){d.lat=+hit.lat;d.lng=+hit.lon;d.ap=1;d.lq="bairro";ok++}
-    else{d.gt=1;nao++}
+    else{d.gt=1;nao++;if(rev){d.lat=null;d.lng=null;d.ap=0;d.lq=""}}
+    if(rev&&d.lq!="rua")corr++;d.gv=2;
     if((ok+nao)%10==0)save();renderSoon()}
   save();
   gq=false;$("imp2").textContent="";fit();render();
   if(falhou)$("msg").textContent="Não consegui consultar o serviço de endereços ("+falhou+"). Verifique a internet e clique em \"Localizar pendentes\".";
-  else if(ok+nao)$("msg").textContent=`Localização concluída: ${ok} pontos no mapa${cepOk?" ("+cepOk+" CEPs consultados)":""}, ${nao} sem endereço encontrado.`}
-setTimeout(()=>{if(DB.some(fora))geoQueue()},2500);
+  else if(ok+nao)$("msg").textContent=`Localização concluída: ${ok} pontos no mapa${cepOk?" ("+cepOk+" CEPs consultados)":""}, ${nao} sem endereço encontrado.${corr?" Corrigi "+corr+" pontos que estavam em rua errada ou que o nome da rua não confere (agora ficam no centro do bairro ou em Sem localização).":""}`}
+const coresUi=()=>{$("bCores").textContent=CORES?"Cores da situação: LIGADAS":"Cores da situação: desligadas";$("bCores").classList.toggle("pri",CORES);$("legS").style.display=CORES?"contents":"none"};
+$("bCores").onclick=()=>{CORES=!CORES;try{localStorage.setItem("cb_cores",CORES?"1":"0")}catch(e){}coresUi();render()};coresUi();
+const needRev=d=>!d.off&&d.lat!=null&&d.ap&&d.lq=="rua"&&d.gv!=2;
+setTimeout(()=>{if(DB.some(d=>fora(d)||needRev(d)))geoQueue()},2500);
 $("bgeo")&&($("bgeo").onclick=()=>{DB.forEach(d=>{if(d.lat==null&&d.gt&&(d.r||d.cep||(d.b&&d.b!="Sem bairro")))d.gt=0});geoQueue()});
 ["fT","fS","fB","fF","fM","fA","fO","fL","fV"].forEach(i=>$(i).onchange=()=>{sel=null;LCAP=120;render();if(MAP&&!$("v-mapa").hidden)try{fit()}catch(e){}});$("fQ").oninput=()=>{sel=null;LCAP=120;render()};$("pronta").onclick=()=>{$("fS").value="c";$("fM").value="n";render()};
 $("clr").onclick=()=>{["fT","fS","fB","fF","fM","fA","fO","fL","fQ","fV"].forEach(i=>$(i).value="");render()};
-function show(v){const c=v=="cfg",m=v=="mapa";$("v-top").hidden=c;$("v-painel").hidden=v!="painel";$("v-prio").hidden=v!="prio";$("v-os").hidden=v!="os";$("v-ind").hidden=v!="ind";$("v-mapa").hidden=!m;$("v-cfg").hidden=!c;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));if(m){if(!MAP)initMap();else MAP.invalidateSize();render()}if(v=="os"||v=="ind")render()}
+function show(v){const c=v=="cfg",m=v=="mapa";$("v-top").hidden=c||v=="op"||v=="oc";$("v-painel").hidden=v!="painel";$("v-prio").hidden=v!="prio";$("v-os").hidden=v!="os";$("v-ind").hidden=v!="ind";$("v-mapa").hidden=!m;$("v-op").hidden=v!="op";$("v-oc").hidden=v!="oc";$("v-cfg").hidden=!c;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));if(m){if(!MAP)initMap();else MAP.invalidateSize();render()}if(v=="os"||v=="ind")render();if(v=="op"||v=="oc")opShow(v)}
 document.querySelectorAll("nav a").forEach(a=>{a.onclick=()=>show(a.dataset.v);a.onkeydown=e=>{if(e.key=="Enter")show(a.dataset.v)}});
 async function baixar(txt,tipo,nome){const blob=new Blob([txt],{type:tipo}),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
   if(ios){try{const f=new File([blob],nome,{type:tipo});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nome});return}}catch(e){if(e&&e.name=="AbortError")return}}
@@ -930,7 +971,7 @@ function tvFit(l){const pts=l.filter(d=>d.lat!=null),all=pts.length?pts:DA().fil
   if(all.length)TVmap.fitBounds(all.map(d=>[d.lat,d.lng]),{maxZoom:16,padding:[70,70]});else TVmap.setView([-15.601,-56.097],12)}
 function tvLive(){
   const ag=DA().filter(agora),MA=4,nA=Math.min(ag.length,MA),px=tvProx(Math.min(4,Math.max(1,5-nA))),hoje=today();
-  const card=(d,n,k,tag)=>`<div class="tvc${TVfoc==d.id?" on":""}" data-id="${d.id}" style="--c:${k}"><em class="ic">${icoSvg(d.fn,30)}<b class="tn">${n}</b></em><div><b>${esc(d.fn)}</b><span>${tvLoc(d)}</span><small>${[d.eq?"Equipe: "+esc(d.eq):"",d.fis?esc(d.fis):"",tag,tvFotos(d).length?"📷 "+tvFotos(d).length:"",d.lat==null?"sem local no mapa":""].filter(Boolean).join(" · ")}</small><button class="tvx" data-id="${d.id}" title="Tirar esta obra do painel">Desativar</button></div></div>`;
+  const card=(d,n,k,tag)=>`<div class="tvc${TVfoc==d.id?" on":""}" data-id="${d.id}" style="--c:${k}"><em class="ic">${icoSvg(d.fn,30)}<b class="tn">${n}</b></em><div><b>${esc(d.fn)}</b><span>${tvLoc(d)}</span><small>${[d.eq?"Equipe: "+esc(d.eq):"",d.fis?esc(d.fis):"",tag,tvFotos(d).length?"📷 "+tvFotos(d).length:"",d.lat==null?"sem local no mapa":""].filter(Boolean).join(" · ")}</small></div></div>`;
   $("tvside").innerHTML=`<div class="tvsh"><span>EM EXECUÇÃO AGORA</span><b>${ag.length}</b></div>`+(ag.length?ag.slice(0,MA).map((d,i)=>card(d,i+1,"#29b6f6",d.agh?"desde "+d.agh:"")).join("")+(ag.length>MA?`<p class="tvmore">+ ${ag.length-MA} em execução</p>`:""):`<p class="tvp2">Nenhuma obra marcada como acontecendo agora.</p>`)
     +`<div class="tvsh"><span>PRÓXIMAS</span><b>${px.length}</b></div>`+(px.length?px.map((d,i)=>card(d,String.fromCharCode(65+i),S[d.s][1],d.os?"OS emitida":"")).join(""):`<p class="tvp2">Nada na fila.</p>`)
     +`<div class="tvfoot"><span>${DA().filter(d=>d.conc==hoje).length} concluídas hoje</span>${TVfoc?'<button class="tvall" id="tvAll">Ver todas</button>':'<small>clique numa obra para aproximar</small>'}</div>`;
@@ -977,6 +1018,110 @@ $("cfgTv").value=TVsec;$("cfgTv").onchange=()=>{TVsec=Math.min(120,Math.max(5,+$
 function show2(v){}
 render();
 if(location.hash=="#tv")tvStart();
+
+/* ===== OPERAÇÃO POR BAIRRO / CONCLUÍDAS POR BAIRRO ===== */
+var OPCF={op:{id:"v-op",modo:"a"},oc:{id:"v-oc",modo:"c"}};
+var OPS={op:{b:null,serv:"",ord:"sc",per:"",fit:1,zs:0},oc:{b:null,serv:"",ord:"sc",per:"",fit:1,zs:0}};
+var OPTILE="d";try{OPTILE=localStorage.getItem("cb_opt")||"d"}catch(e){}
+const opKm=(a,b)=>{const x=(b[1]-a[1])*Math.cos((a[0]+b[0])*Math.PI/360),y=b[0]-a[0];return Math.sqrt(x*x+y*y)*111.32};
+const opMed=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const opKmT=k=>k<1?Math.round(k*1000)+" m":k.toFixed(1).replace(".",",")+" km";
+const opBox=(c,r)=>{const dl=r/111320,dn=r/(111320*Math.cos(c[0]*Math.PI/180));return[[c[0]-dl,c[1]-dn],[c[0]+dl,c[1]+dn]]};
+function opAgg(k){const o=OPS[k],c=OPCF[k].modo=="c";let l=DA();if(o.serv)l=l.filter(d=>d.fn==o.serv);
+  const lim=c&&o.per?ymd(new Date(Date.now()-(+o.per)*864e5)):"",g={};
+  l.forEach(d=>{const nm=(d.b&&ptxt(d.b)&&d.b!="Sem bairro")?String(d.b).trim():"",key=nm?nz(nm):"~";
+    const x=g[key]=g[key]||{key,nomes:{},t:{p:0,a:0,c:0},it:[],late:0,dup:0,sl:0};
+    if(nm)x.nomes[nm]=(x.nomes[nm]||0)+1;x.t[d.s]=(x.t[d.s]||0)+1;
+    const inMode=c?(d.s=="c"&&(!lim||(d.conc&&d.conc>=lim))):d.s!="c";if(!inMode)return;
+    x.it.push(d);if(late(d))x.late++;if((DUP[d.id]||0)>1)x.dup++;if(d.lat==null)x.sl++});
+  const a=Object.values(g).filter(x=>x.it.length);
+  a.forEach(x=>{x.nome=x.key=="~"?"Sem bairro informado":Object.keys(x.nomes).sort((p,q)=>x.nomes[q]-x.nomes[p])[0];
+    x.n=x.it.length;x.score=c?x.n:x.t.p+x.t.a*.5+x.late+x.dup;x.cen=null;x.r=0;
+    x.pts=x.it.filter(d=>d.lat!=null).map(d=>[d.lat,d.lng]);
+    if(x.pts.length&&x.key!="~"){const cen=[opMed(x.pts.map(p=>p[0])),opMed(x.pts.map(p=>p[1]))],ds=x.pts.map(p=>opKm(cen,p)).sort((p,q)=>p-q);
+      x.cen=cen;x.r=Math.min(2000,Math.max(250,ds[Math.min(ds.length-1,Math.floor(ds.length*.85))]*1150))}});
+  const mx=Math.max(1,...a.map(x=>x.score));
+  a.slice().sort((x,y)=>(y.score-x.score)||(y.n-x.n)).forEach((x,i)=>{x.pr=i;x.ratio=x.score/mx});
+  a.forEach(x=>{x.col=c?"#34c26f":x.ratio>=.6?"#ef5350":x.ratio>=.3?"#f2842a":"#29b6f6"});
+  const ord=o.ord;a.sort((x,y)=>ord=="az"?x.nome.localeCompare(y.nome,"pt"):ord=="pe"?(y.n-x.n)||(y.score-x.score):c?(y.n-x.n):(y.score-x.score)||(y.n-x.n));
+  a.sort((x,y)=>(x.key=="~")-(y.key=="~"));
+  return a}
+function opPerto(a,x,n){if(!x.cen)return[];return a.filter(y=>y!==x&&y.cen).map(y=>({y,km:opKm(x.cen,y.cen)})).filter(z=>z.km<=3).sort((p,q)=>p.km-q.km).slice(0,n)}
+function opRota(x){const L=x.it.filter(d=>d.lat!=null),sl=x.it.filter(d=>d.lat==null);if(!L.length)return{r:[],sl,km:0};
+  const w=d=>(late(d)?2:0)+((DUP[d.id]||0)>1?1:0)+(d.s=="a"?.5:0);
+  let cur=L.slice().sort((p,q)=>(w(q)-w(p))||(q.lat-p.lat))[0];const r=[cur],rest=L.filter(d=>d!==cur);let km=0;
+  while(rest.length){let bi=0,bd=1e9;rest.forEach((d,i)=>{const e=opKm([cur.lat,cur.lng],[d.lat,d.lng]);if(e<bd){bd=e;bi=i}});km+=bd;cur=rest.splice(bi,1)[0];r.push(cur)}
+  return{r,sl,km}}
+function opTiles(k){const o=OPS[k];if(!o.map||!window.L)return;(o.tl||[]).forEach(t=>{try{t.remove()}catch(e){}});const E="https://server.arcgisonline.com/ArcGIS/rest/services/";
+  o.tl=OPTILE=="s"?[L.tileLayer(E+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:17,maxZoom:19,attribution:"Imagens © Esri"}),L.tileLayer(E+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}),L.tileLayer(E+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19})]
+   :[L.tileLayer(E+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"Esri, HERE, Garmin"}),L.tileLayer(E+"Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19})];
+  o.tl.forEach(t=>t.addTo(o.map));$(k+"Ti").textContent=OPTILE=="s"?"Fundo: satélite":"Fundo: mapa escuro"}
+function opBuild(k){const o=OPS[k],c=OPCF[k].modo=="c",v=$(OPCF[k].id);if(o.built)return;o.built=1;
+  v.innerHTML=`<div class="kpis" id="${k}K"></div><div class="opban" id="${k}B"></div>
+  <div class="main opw" id="${k}W"><div class="card"><div class="opt"><select id="${k}Sv" aria-label="Serviço"></select>${c?`<select id="${k}Pe" aria-label="Período"><option value="">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>`:`<select id="${k}Or" aria-label="Ordenar"><option value="sc">Ordenar: prioridade</option><option value="pe">Ordenar: mais demandas</option><option value="az">Ordenar: A–Z</option></select>`}<button class="btn sm" id="${k}Ti"></button><button class="btn sm" id="${k}Tt">Ver todos os bairros</button><button class="btn sm" id="${k}Fu">Tela cheia</button></div>
+  <div class="opmap" id="${k}M">Carregando o mapa...</div><div class="leg" id="${k}L"></div></div><aside class="card panel" id="${k}S"></aside></div>`;
+  $(k+"Sv").onchange=()=>{o.serv=$(k+"Sv").value;o.b=null;o.fit=1;opDraw(k)};
+  if(c)$(k+"Pe").onchange=()=>{o.per=$(k+"Pe").value;o.b=null;o.fit=1;opDraw(k)};else $(k+"Or").onchange=()=>{o.ord=$(k+"Or").value;opDraw(k)};
+  $(k+"Ti").onclick=()=>{OPTILE=OPTILE=="s"?"d":"s";try{localStorage.setItem("cb_opt",OPTILE)}catch(e){}["op","oc"].forEach(opTiles)};
+  $(k+"Tt").onclick=()=>{o.b=null;o.fit=1;opDraw(k)};
+  if(document.fullscreenEnabled)$(k+"Fu").onclick=()=>{const w=$(k+"W");if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen()};else $(k+"Fu").hidden=true;
+  const clk=e=>{const t=e.target,bk=t.closest("[data-back]");if(bk){o.b=null;o.fit=1;opDraw(k);return}
+    const a=t.closest("[data-act]");if(a){const d=DB.find(x=>x.id==+a.dataset.id);if(d)setSit(d,a.dataset.act);return}
+    const vv=t.closest("[data-ver]");if(vv){opVer(k,+vv.dataset.ver);return}
+    const g=t.closest("[data-b]");if(g)opSel(k,g.dataset.b,true)};
+  $(k+"S").onclick=clk;$(k+"B").onclick=clk;
+  if(!window.L){$(k+"M").textContent="Não foi possível carregar o mapa. Verifique a internet.";return}
+  $(k+"M").innerHTML="";$(k+"M").style.display="block";
+  o.map=L.map($(k+"M")).setView([-15.601,-56.097],12);o.lg=L.layerGroup().addTo(o.map);opTiles(k);o.map.on("zoomend",()=>{if(!o.busy)opDraw(k)})}
+function opSel(k,key,rolar){const o=OPS[k];o.b=o.b==key?null:key;o.fit=0;o.zs=1;opDraw(k);if(rolar&&innerWidth<=1000&&o.b)$(k+"M").scrollIntoView({behavior:"smooth",block:"start"})}
+function opVer(k,id){const o=OPS[k],d=DB.find(x=>x.id==id);if(!d||d.lat==null||!o.map)return;o.map.setView([d.lat,d.lng],18);const m=o.mk&&o.mk[id];if(m&&m.openPopup)m.openPopup();if(innerWidth<=1000)$(k+"M").scrollIntoView({behavior:"smooth",block:"start"})}
+function opShow(k){opBuild(k);const o=OPS[k];if(o.map){setTimeout(()=>{o.map.invalidateSize();opDraw(k)},60)}opDraw(k)}
+function opRefresh(){if(typeof OPCF=="undefined")return;["op","oc"].forEach(k=>{const v=$(OPCF[k].id);if(v&&!v.hidden&&OPS[k].built)opDraw(k)})}
+function opItem(k,d,n){const c=OPCF[k].modo=="c",bg=late(d)?`<span class="tag" style="background:#ef5350">atrasada</span> `:"",rp=(DUP[d.id]||0)>1?`<span class="tag" style="background:#f2b01e">${DUP[d.id]} no mesmo local</span> `:"",
+  ac=c?`<button class="btn sm" data-act="p" data-id="${d.id}">Reabrir</button>`:(d.s=="p"?`<button class="btn sm" data-act="a" data-id="${d.id}">Iniciar</button>`:"")+`<button class="btn sm pri" data-act="c" data-id="${d.id}">Concluir</button>`;
+  return `<div class="opi">${n?`<span class="n">${n}</span>`:""}<span class="ic">${icoSvg(d.fn,20)}</span><div class="bd"><b>${esc(d.fn)}</b><small>${esc([ptxt(d.r),d.prot?"prot. "+d.prot:""].filter(Boolean).join(" · ")||"sem endereço")} · ${S[d.s][0]}${c&&d.conc?" em "+fd(d.conc):""}${d.lat==null?" · sem local no mapa":""}</small>${bg}${rp}</div><div class="ac">${d.lat!=null?`<button class="btn sm" data-ver="${d.id}">Ver</button>`:""}${ac}</div></div>`}
+function opDetail(k,x,a){const c=OPCF[k].modo=="c",tt=x.t.p+x.t.a+x.t.c,pc=Math.round(x.t.c/tt*100),sv={};x.it.forEach(d=>sv[d.fn]=(sv[d.fn]||0)+1);
+  const pf=opPerto(a,x,4),rt=c?null:opRota(x),lst=c?x.it.slice().sort((p,q)=>String(q.conc||"").localeCompare(String(p.conc||""))):rt.r.concat(rt.sl);
+  return `<button class="btn sm" data-back="1">← Todos os bairros</button><h3 style="margin:10px 0 4px">${esc(x.nome)}</h3>
+  <div class="opbar" title="${tt} obras no bairro"><i style="width:${x.t.p/tt*100}%;background:#ef5350"></i><i style="width:${x.t.a/tt*100}%;background:#f2b01e"></i><i style="width:${x.t.c/tt*100}%;background:#34c26f"></i></div>
+  <small style="color:var(--mu)">${x.t.p} pendentes · ${x.t.a} em andamento · ${x.t.c} concluídas · <b style="color:#34c26f">${pc}% concluído</b></small>
+  <p style="margin:8px 0 2px">${Object.keys(sv).sort((p,q)=>sv[q]-sv[p]).map(f=>`<span class="opchip">${esc(f)} <b>${sv[f]}</b></span>`).join("")}</p>
+  ${!c&&(x.late||x.dup)?`<p style="margin:6px 0"><small>${x.late?x.late+" atrasada(s)":""}${x.late&&x.dup?" · ":""}${x.dup?x.dup+" em local repetido":""}</small></p>`:""}
+  ${pf.length?`<p style="margin:8px 0 2px"><small style="color:var(--mu)">${c?"Bairros vizinhos com obras:":"Aproveite a saída, bairros por perto:"}</small><br>${pf.map(z=>`<span class="opg" data-b="${esc(z.y.key)}">${esc(z.y.nome)} · ${opKmT(z.km)} · ${z.y.n}</span>`).join("")}</p>`:""}
+  ${!c&&rt.r.length>1?`<p style="margin:8px 0"><small style="color:var(--mu)">Sequência sugerida (atrasadas e repetidas primeiro, depois a mais próxima): ≈ ${opKmT(rt.km)} no total. Os números estão no mapa.</small></p>`:""}
+  <div>${lst.slice(0,60).map((d,i)=>opItem(k,d,!c&&d.lat!=null?i+1:0)).join("")}${lst.length>60?`<p><small>Mostrando 60 de ${lst.length}.</small></p>`:""}</div>`}
+function opDraw(k){const o=OPS[k],cf=OPCF[k],c=cf.modo=="c",v=$(cf.id);if(!v||v.hidden)return;opBuild(k);if(o.busy)return;o.busy=1;try{
+  const a=opAgg(k),sel=o.b?a.find(x=>x.key==o.b):null;if(o.b&&!sel)o.b=null;
+  const fns=[...new Set(DA().map(d=>d.fn))].sort(),sig=fns.join("|");if(o.sig!==sig){o.sig=sig;$(k+"Sv").innerHTML=`<option value="">Todos os serviços</option>`+fns.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join("")}$(k+"Sv").value=o.serv;
+  const T=a.reduce((s,x)=>{s.n+=x.n;s.p+=x.t.p;s.a+=x.t.a;s.late+=x.late;s.dup+=x.dup;s.sl+=x.sl;return s},{n:0,p:0,a:0,late:0,dup:0,sl:0});
+  const kp=(n,l,col)=>`<div class="kpi" style="--c:${col}"><b>${n}</b><span>${l}</span></div>`;
+  if(c){const l7=ymd(new Date(Date.now()-7*864e5)),l30=ymd(new Date(Date.now()-30*864e5)),cc=DA().filter(d=>d.s=="c"&&(!o.serv||d.fn==o.serv));
+    $(k+"K").innerHTML=kp(a.length,"bairros atendidos","#34c26f")+kp(T.n,"concluídas"+(o.per?" no período":""),"#34c26f")+kp(cc.filter(d=>d.conc&&d.conc>=l7).length,"nos últimos 7 dias","#29b6f6")+kp(cc.filter(d=>d.conc&&d.conc>=l30).length,"nos últimos 30 dias","#29b6f6")+kp(a[0]?esc(a.slice().sort((p,q)=>q.n-p.n)[0].nome):"-","bairro com mais obras","#f2b01e")+kp(T.sl,"sem local no mapa","#93a9a0");
+    $(k+"B").innerHTML=a.length?`<b>${T.n}</b> obras concluídas em <b>${a.length}</b> bairros${o.serv?" ("+esc(o.serv)+")":""}. Clique em um círculo ou em um bairro da lista para ver o que já foi entregue ali.`:`Nenhuma obra concluída${o.per?" neste período":""} ainda. Marque obras como Concluídas e elas aparecem aqui, separadas do mapa de operação.`}
+  else{$(k+"K").innerHTML=kp(a.length,"bairros com demanda","#1fb97f")+kp(T.p,"pendentes","#ef5350")+kp(T.a,"em andamento","#f2b01e")+kp(T.late,"atrasadas","#000")+kp(T.dup,"em local repetido","#f2842a")+kp(T.sl,"sem local no mapa","#93a9a0");
+    const pri=a.filter(x=>x.cen).sort((p,q)=>(q.score-p.score)||(q.n-p.n)),tp=pri[0];
+    if(tp){const pf=opPerto(a,tp,3);$(k+"B").innerHTML=`🎯 <b>Sugestão de operação:</b> comece por <span class="opg" data-b="${esc(tp.key)}">${esc(tp.nome)}</span> — <b>${tp.n}</b> demanda(s): ${tp.t.p} pendente(s), ${tp.t.a} em andamento${tp.late?", "+tp.late+" atrasada(s)":""}${tp.dup?", "+tp.dup+" em local repetido":""}.`+(pf.length?`<br><small>Aproveite a saída e atenda também: </small>${pf.map(z=>`<span class="opg" data-b="${esc(z.y.key)}">${esc(z.y.nome)} · ${opKmT(z.km)} · ${z.y.n}</span>`).join("")}`:"")+`<br><small>Prioridade = pendentes + atrasadas + locais repetidos (+ metade das em andamento).</small>`}
+    else $(k+"B").innerHTML=a.length?`Há demandas, mas nenhuma tem local no mapa ainda. Use "Completar endereços" ou "Localizar pendentes" no Painel.`:`Nenhuma demanda pendente. 🎉`}
+  // lista / detalhe
+  const S2=$(k+"S");
+  if(sel){S2.innerHTML=opDetail(k,sel,a)}
+  else S2.innerHTML=`<h3>${c?"Bairros com obras concluídas":"Bairros para operar"}</h3>`+(a.length?a.map(x=>`<div class="opb" data-b="${esc(x.key)}" style="--c:${x.col}"><i class="rk">${c?x.rk||(a.indexOf(x)+1):x.key=="~"?"-":x.pr+1}</i><div class="bd"><b>${esc(x.nome)}</b><div class="opbar"><i style="width:${x.t.p/(x.t.p+x.t.a+x.t.c)*100}%;background:#ef5350"></i><i style="width:${x.t.a/(x.t.p+x.t.a+x.t.c)*100}%;background:#f2b01e"></i><i style="width:${x.t.c/(x.t.p+x.t.a+x.t.c)*100}%;background:#34c26f"></i></div><small>${c?x.n+" concluída(s)":x.t.p+" pend. · "+x.t.a+" and."+(x.late?" · "+x.late+" atras.":"")+(x.dup?" · "+x.dup+" rep.":"")}${x.sl?" · "+x.sl+" sem local":""}${!x.cen&&x.key!="~"?" · sem círculo":""}</small></div><span class="sc">${x.n}<small>${c?(x.n==1?"obra":"obras"):(x.n==1?"demanda":"demandas")}</small></span></div>`).join(""):`<p><small>Nada para mostrar.</small></p>`);
+  // legenda
+  $(k+"L").innerHTML=c?`<span><i class="dot" style="background:#34c26f"></i>Círculo = área do bairro; número = obras concluídas</span><span>Concluídas ficam neste mapa e saem do mapa de operação</span>`:`<span><i class="dot" style="background:#ef5350"></i>Alta prioridade</span><span><i class="dot" style="background:#f2842a"></i>Média</span><span><i class="dot" style="background:#29b6f6"></i>Baixa</span><span>Círculo = área aproximada do bairro; número = demandas; 1º, 2º, 3º = onde operar primeiro</span>`;
+  // mapa
+  if(o.map){o.lg.clearLayers();o.mk={};const z=o.map.getZoom();
+    a.forEach(x=>{if(!x.cen)return;const dim=sel&&sel!==x,col=x.col;
+      const ci=L.circle(x.cen,{radius:x.r,color:col,weight:sel===x?4:2,fillColor:col,fillOpacity:dim?.06:sel===x?.12:.26,opacity:dim?.35:.95}).addTo(o.lg);ci.on("click",()=>opSel(k,x.key));
+      if(sel!==x){const m=L.marker(x.cen,{icon:L.divIcon({className:"opl-w",iconSize:[0,0],html:`<div class="opl" style="--c:${col};${dim?"opacity:.55;":""}">${!c&&x.pr<3?`<i>${x.pr+1}º</i>`:""}<b>${x.n}</b>${z>=13?`<span>${esc(x.nome)}</span>`:""}</div>`}),zIndexOffset:400}).addTo(o.lg);m.on("click",()=>opSel(k,x.key))}});
+    if(sel){const rt=c?null:opRota(sel),ord=c?sel.it.filter(d=>d.lat!=null):rt.r;
+      if(rt&&rt.r.length>1)L.polyline(rt.r.map(d=>[d.lat,d.lng]),{color:"#ffffff",weight:3,opacity:.85,dashArray:"7 9"}).addTo(o.lg);
+      ord.forEach((d,i)=>{const sz=38,b=icW(d.fn,S[d.s][1],late(d),d.ap&&d.lq=="bairro",sz),bh=b.options?b.options.html:b.html;
+        const m=L.marker([d.lat,d.lng],{icon:L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div style="position:relative">${bh}${c?"":`<b class="opn">${i+1}</b>`}</div>`}),title:`${d.fn} – ${d.r||d.b}`,zIndexOffset:900}).addTo(o.lg);
+        m.bindPopup(infoHtml(d),{maxWidth:330});o.mk[d.id]=m});
+      if(o.zs){o.zs=0;const pts=ord.map(d=>[d.lat,d.lng]);if(sel.cen){const bx=opBox(sel.cen,sel.r);pts.push(bx[0],bx[1])}if(pts.length)o.map.fitBounds(pts,{padding:[40,40],maxZoom:17})}}
+    else if(o.fit){o.fit=0;const pts=[];a.forEach(x=>{if(x.cen){const bx=opBox(x.cen,x.r);pts.push(bx[0],bx[1])}});if(pts.length)o.map.fitBounds(pts,{padding:[30,30],maxZoom:14})}}
+  }finally{o.busy=0}}
+document.addEventListener("fullscreenchange",()=>{["op","oc"].forEach(k=>{const m=OPS[k].map;if(m)setTimeout(()=>m.invalidateSize(),150)})});
 </script>
 </body>
 </html>

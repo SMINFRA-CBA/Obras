@@ -161,3 +161,14 @@ O relatorio do Smart so traz a ULTIMA mensagem de cada chamado, e a maioria nao 
 endereco. Para completar: (1) "Importar prints de chamados" (le o formulario e o chat);
 (2) "Completar endereços": fila que mostra cada chamado sem local e voce digita rua,
 bairro ou CEP; (3) CEP no chat/formulario e consultado automaticamente.
+
+
+OPERACAO POR BAIRRO (versao 26)
+- Aba "Operacao por bairro": cada bairro vira um circulo no mapa (cor = prioridade: vermelho alta, laranja media, azul baixa).
+  Prioridade = pendentes + atrasadas + locais repetidos + metade das em andamento.
+- No topo aparece a sugestao de onde comecar e quais bairros vizinhos aproveitar na mesma saida.
+- Clique em um bairro para ver as obras numeradas na ordem sugerida (atrasadas e repetidas primeiro, depois a mais proxima),
+  com botoes Iniciar e Concluir.
+- Aba "Concluidas por bairro": mapa separado so com o que ja foi entregue, com filtro de periodo.
+- O fundo do mapa pode ser escuro (para apresentar) ou satelite. Botao "Tela cheia" para projetar.
+- O botao Desativar saiu do painel de TV; para desativar use a lista do Painel ou o painel da direita do Mapa.
